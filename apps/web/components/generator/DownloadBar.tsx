@@ -53,7 +53,7 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
 
   const icon = (format: Format) =>
     state?.format === format && state.status === 'done' ? (
-      <Check className="size-5" aria-hidden="true" />
+      <Check className="size-5 motion-safe:animate-pop" aria-hidden="true" />
     ) : (
       <Download className="size-5" aria-hidden="true" />
     );
@@ -65,7 +65,7 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
           type="button"
           onClick={() => download('png')}
           disabled={!ready || state?.status === 'busy'}
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-(--radius-input) bg-accent px-4 font-semibold whitespace-nowrap text-white shadow-sm hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-(--radius-input) bg-accent px-4 font-semibold whitespace-nowrap text-white shadow-sm hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
         >
           {icon('png')}
           {state?.format === 'png' && state.status === 'done'

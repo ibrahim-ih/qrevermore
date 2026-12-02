@@ -55,7 +55,10 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 - `lib/brand.ts`: name, tagline, contact e-mail, repository and logo, from `NEXT_PUBLIC_BRAND_*`,
   `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_REPOSITORY_URL` (placeholders when empty). The logo
   is `app/icon.svg` (same drawing in `components/Logo.tsx` and `LOGO_SVG`); the PNG icons live in
-  `public/icons/` and `app/apple-icon.png`, `app/favicon.ico`.
+  `public/icons/` and `app/apple-icon.png`, `app/favicon.ico`, regenerated from `app/icon.svg` by
+  `pnpm --filter @qrevermore/web icons`.
+- Colors (`app/globals.css`): `brand` #059669 (logo, theme color), `accent` #047857 for actions
+  and links (AA with white text), `accent-hover`, `accent-on-dark` for accent text in dark mode.
 - SEO: `sitemap.xml` (`lib/seo/sitemap.ts`, add your pages there), hreflang alternates and
   canonical URLs (`lib/alternates.ts`), `robots.txt` (`lib/seo/crawlers.ts`), JSON-LD helpers
   (`lib/seo/jsonld.ts`), `llms.txt`, the web app manifest and one Open Graph image (`/og.png`,

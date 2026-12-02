@@ -77,7 +77,9 @@ export function LanguageSwitcher({ placement = 'down' }: { placement?: 'down' | 
               className="flex min-h-11 items-center justify-between gap-2 px-4 text-sm text-zinc-700 hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-none dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus-visible:bg-zinc-800"
             >
               <span>{l.nativeName}</span>
-              {l.code === current && <Check className="size-4 text-accent" aria-hidden="true" />}
+              {l.code === current && (
+                <Check className="size-4 text-accent dark:text-accent-on-dark" aria-hidden="true" />
+              )}
             </Link>
           </li>
         ))}

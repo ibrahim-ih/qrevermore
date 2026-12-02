@@ -13,3 +13,5 @@ All notable changes to this project are documented here. The format follows
   and PNG export, all in the browser.
 - QR generator on the home page: type picker, one form per type, live preview, PNG and SVG
   downloads, in six languages.
+- Brand and design system: emerald accent, logo (a QR finder pattern holding the infinity
+  sign), app icons, paper-like preview card, light and dark themes.

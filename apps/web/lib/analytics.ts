@@ -6,7 +6,8 @@
  */
 export type AnalyticsEvent =
   | { name: 'language_changed'; props: { from: string; to: string; method: 'button' | 'auto' } }
-  | { name: 'tool_used'; props: { tool: string } }
+  | { name: 'qr_type_selected'; props: { type: string } }
+  | { name: 'qr_downloaded'; props: { type: string; format: 'png' | 'svg' } }
   | { name: 'cloud_job'; props: { task: string; status: 'done' | 'error'; ms: number } };
 
 export interface AnalyticsConfig {

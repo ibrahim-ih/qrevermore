@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Contador de caracteres grátis online",
-    "description": "Conte caracteres, palavras e linhas enquanto digita. Grátis, sem cadastro, e seu texto nunca sai do seu aparelho."
+    "title": "Códigos QR grátis que nunca expiram",
+    "description": "Crie códigos QR grátis para links, Wi-Fi, contatos e textos. Estáticos, nunca expiram: sem cadastro, sem marca d’água, feitos no seu dispositivo."
   },
   "a11y": {
     "skipToContent": "Ir para o conteúdo"
@@ -26,49 +26,109 @@
     "terms": "Termos de uso",
     "legal": "Aviso legal",
     "legalNav": "Informações legais",
-    "tagline": "{name} · Uma pequena ferramenta privada que roda no seu navegador.",
+    "tagline": "{name} · Códigos QR grátis que funcionam para sempre, feitos no seu navegador.",
     "github": "Código-fonte"
   },
   "home": {
     "hero": {
-      "title": "Conte caracteres, palavras e linhas",
-      "subtitle": "Digite ou cole seu texto: as contagens se atualizam enquanto você digita.",
-      "free": "Grátis · Sem cadastro · Seu texto fica no seu aparelho"
+      "title": "Códigos QR grátis que funcionam para sempre",
+      "subtitle": "Crie um código QR para um link, uma rede Wi-Fi, um contato ou um texto. Fica pronto enquanto você digita.",
+      "free": "Grátis · Sem cadastro · Sem marca d’água · Seus dados ficam no seu dispositivo"
     },
     "how": {
       "title": "Como funciona?",
-      "step1": "Digite ou cole seu texto na caixa.",
-      "step2": "Veja as contagens: caracteres, caracteres sem espaços, palavras e linhas.",
-      "step3": "Esvazie a caixa quando terminar. Nada é salvo nem enviado."
+      "step1": "Escolha o que o código abre: um link, uma rede Wi-Fi, um cartão de contato ou um texto.",
+      "step2": "Preencha o formulário: a prévia é atualizada enquanto você digita.",
+      "step3": "Baixe em PNG ou SVG e depois imprima ou compartilhe onde quiser."
     },
     "faq": {
       "title": "Perguntas frequentes",
-      "q1": "Meu texto é enviado para algum lugar?",
-      "a1": "Não. A contagem acontece no seu navegador, então seu texto nunca sai do seu aparelho.",
-      "q2": "Como os caracteres são contados?",
-      "a2": "Cada letra, número, espaço, sinal de pontuação e emoji conta como um caractere, mesmo que ocupe vários bytes.",
-      "q3": "É grátis?",
-      "a3": "Sim: grátis, sem cadastro, sem anúncios e sem limite."
+      "q1": "Esses códigos QR expiram?",
+      "a1": "Não. Eles são estáticos: o que você digita fica guardado dentro do próprio código, sem redirecionamento. Funcionam para sempre, mesmo que este site desapareça.",
+      "q2": "Meus dados são enviados para algum lugar?",
+      "a2": "Não. O código é criado no seu navegador. Seus links, sua senha do Wi-Fi e seus dados de contato nunca saem do seu dispositivo.",
+      "q3": "É grátis mesmo?",
+      "a3": "Sim: grátis, sem cadastro, sem marca d’água, sem anúncios e sem limites, inclusive para uso comercial.",
+      "q4": "PNG ou SVG?",
+      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. O SVG fica nítido em qualquer tamanho: ideal para gráficas e grandes formatos."
     }
   },
-  "tool": {
-    "label": "Seu texto",
-    "placeholder": "Digite ou cole seu texto aqui…",
-    "local": "Roda no seu navegador: seu texto nunca é enviado.",
-    "clear": "Limpar",
-    "stats": {
-      "characters": "Caracteres",
-      "charactersNoSpaces": "Sem espaços",
-      "words": "Palavras",
-      "lines": "Linhas"
+  "generator": {
+    "label": "Gerador de códigos QR",
+    "typesLabel": "O que o código deve abrir?",
+    "types": {
+      "url": "Link",
+      "text": "Texto",
+      "wifi": "Wi-Fi",
+      "vcard": "Contato"
+    },
+    "url": {
+      "label": "Site ou link",
+      "placeholder": "exemplo.com.br/cardapio",
+      "hint": "Se você não colocar https://, nós adicionamos."
+    },
+    "text": {
+      "label": "Seu texto",
+      "placeholder": "Digite o texto que vai no código…"
+    },
+    "wifi": {
+      "ssid": "Nome da rede",
+      "password": "Senha",
+      "security": "Segurança",
+      "securityWpa": "WPA, WPA2 ou WPA3 (a maioria das redes)",
+      "securityWep": "WEP (redes antigas)",
+      "securityNone": "Nenhuma (rede aberta)",
+      "hidden": "Rede oculta",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha",
+      "privacy": "Sua senha do Wi-Fi nunca sai do seu dispositivo."
+    },
+    "vcard": {
+      "firstName": "Nome",
+      "lastName": "Sobrenome",
+      "organization": "Empresa",
+      "title": "Cargo",
+      "mobile": "Celular",
+      "workPhone": "Telefone comercial",
+      "email": "E-mail",
+      "website": "Site",
+      "address": "Endereço",
+      "street": "Rua",
+      "postalCode": "CEP / código postal",
+      "city": "Cidade",
+      "country": "País",
+      "note": "Observação"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Preencha o formulário para criar seu código.",
+      "INVALID_URL": "Digite um link válido, como exemplo.com.br.",
+      "MISSING_SSID": "Digite o nome da rede.",
+      "MISSING_PASSWORD": "Digite a senha ou escolha uma rede aberta.",
+      "MISSING_NAME": "Digite um nome ou uma empresa.",
+      "CONTENT_TOO_LONG": "Conteúdo demais para um único código QR. Encurte ou use um link para uma página.",
+      "INVALID_COLOR": "Esta cor não é válida."
+    },
+    "preview": {
+      "blank": "Seu código QR aparece aqui enquanto você digita.",
+      "static": "Código estático: funciona para sempre, mesmo offline.",
+      "size": "{size} × {size} módulos",
+      "label": {
+        "url": "Código QR para {value}",
+        "text": "Código QR com o texto: {value}",
+        "wifi": "Código QR da rede Wi-Fi {value}",
+        "vcard": "Código QR do cartão de contato de {value}"
+      }
+    },
+    "download": {
+      "png": "Baixar PNG",
+      "svg": "Baixar SVG",
+      "done": "Baixado",
+      "error": "O download falhou. Tente de novo.",
+      "local": "Feito no seu dispositivo: nada é enviado."
     }
   },
   "cloud": {
-    "soon": "As funções de servidor chegam em breve. Tudo nesta página roda no seu aparelho.",
-    "run": "Verificar no servidor",
-    "running": "Verificando…",
-    "result": "Contagem do servidor: {count, plural, one {# caractere} other {# caracteres}}",
-    "error": "Não foi possível conectar ao servidor. Tente de novo mais tarde."
+    "soon": "Em breve: códigos dinâmicos (mudar o link depois de imprimir) e estatísticas de leitura. Os códigos criados aqui são estáticos e funcionam para sempre."
   },
   "notFound": {
     "title": "Página não encontrada",

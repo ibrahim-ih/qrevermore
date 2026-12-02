@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Free online character counter",
-    "description": "Count characters, words and lines as you type. Free, no sign-up, and your text never leaves your device."
+    "title": "Free QR codes that never expire",
+    "description": "Make free QR codes for links, Wi-Fi, contacts and text. Static codes that never expire: no sign-up, no watermark, made on your device."
   },
   "a11y": {
     "skipToContent": "Skip to content"
@@ -26,49 +26,109 @@
     "terms": "Terms",
     "legal": "Legal notice",
     "legalNav": "Legal",
-    "tagline": "{name} · A small, private tool that runs in your browser.",
+    "tagline": "{name} · Free QR codes that work forever, made in your browser.",
     "github": "Source code"
   },
   "home": {
     "hero": {
-      "title": "Count characters, words and lines",
-      "subtitle": "Type or paste your text: the counts update as you type.",
-      "free": "Free · No sign-up · Your text stays on your device"
+      "title": "Free QR codes that work forever",
+      "subtitle": "Make a QR code for a link, a Wi-Fi network, a contact or some text. It's ready as you type.",
+      "free": "Free · No sign-up · No watermark · Your data stays on your device"
     },
     "how": {
       "title": "How does it work?",
-      "step1": "Type or paste your text in the box.",
-      "step2": "Read the counts: characters, characters without spaces, words and lines.",
-      "step3": "Clear the box when you are done. Nothing is saved or sent."
+      "step1": "Choose what the code opens: a link, a Wi-Fi network, a contact card or text.",
+      "step2": "Fill in the form: the preview updates as you type.",
+      "step3": "Download it as PNG or SVG, then print it or share it anywhere."
     },
     "faq": {
       "title": "Frequently asked questions",
-      "q1": "Is my text sent anywhere?",
-      "a1": "No. The counting runs in your browser, so your text never leaves your device.",
-      "q2": "How are characters counted?",
-      "a2": "Each letter, digit, space, punctuation mark and emoji counts as one character, even when it takes several bytes.",
-      "q3": "Is it free?",
-      "a3": "Yes: free, with no sign-up, no ads and no limit."
+      "q1": "Do these QR codes expire?",
+      "a1": "No. They are static: what you type is stored inside the code itself, not behind a redirect. They keep working forever, even if this site disappears.",
+      "q2": "Is my data sent anywhere?",
+      "a2": "No. The code is made in your browser. Your links, Wi-Fi password and contact details never leave your device.",
+      "q3": "Is it really free?",
+      "a3": "Yes: free, with no sign-up, no watermark, no ads and no limit, including for commercial use.",
+      "q4": "PNG or SVG?",
+      "a4": "PNG works everywhere, on screens and for most printing. SVG stays sharp at any size: best for print shops and large formats."
     }
   },
-  "tool": {
-    "label": "Your text",
-    "placeholder": "Type or paste your text here…",
-    "local": "Runs in your browser: your text is never sent.",
-    "clear": "Clear",
-    "stats": {
-      "characters": "Characters",
-      "charactersNoSpaces": "Without spaces",
-      "words": "Words",
-      "lines": "Lines"
+  "generator": {
+    "label": "QR code generator",
+    "typesLabel": "What should the code open?",
+    "types": {
+      "url": "Link",
+      "text": "Text",
+      "wifi": "Wi-Fi",
+      "vcard": "Contact"
+    },
+    "url": {
+      "label": "Website or link",
+      "placeholder": "example.com/menu",
+      "hint": "https:// is added if you leave it out."
+    },
+    "text": {
+      "label": "Your text",
+      "placeholder": "Type the text to put in the code…"
+    },
+    "wifi": {
+      "ssid": "Network name",
+      "password": "Password",
+      "security": "Security",
+      "securityWpa": "WPA, WPA2 or WPA3 (most networks)",
+      "securityWep": "WEP (older networks)",
+      "securityNone": "None (open network)",
+      "hidden": "Hidden network",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "privacy": "Your Wi-Fi password never leaves your device."
+    },
+    "vcard": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "organization": "Company",
+      "title": "Job title",
+      "mobile": "Mobile phone",
+      "workPhone": "Work phone",
+      "email": "Email",
+      "website": "Website",
+      "address": "Address",
+      "street": "Street",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "note": "Note"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Fill in the form to make your code.",
+      "INVALID_URL": "Enter a valid link, like example.com.",
+      "MISSING_SSID": "Enter the network name.",
+      "MISSING_PASSWORD": "Enter the password, or choose an open network.",
+      "MISSING_NAME": "Enter a name or a company.",
+      "CONTENT_TOO_LONG": "Too much content for one QR code. Shorten it, or link to a page instead.",
+      "INVALID_COLOR": "This color is not valid."
+    },
+    "preview": {
+      "blank": "Your QR code appears here as you type.",
+      "static": "Static code: it works forever, even offline.",
+      "size": "{size} × {size} modules",
+      "label": {
+        "url": "QR code for {value}",
+        "text": "QR code with text: {value}",
+        "wifi": "QR code for the Wi-Fi network {value}",
+        "vcard": "QR code for the contact card of {value}"
+      }
+    },
+    "download": {
+      "png": "Download PNG",
+      "svg": "Download SVG",
+      "done": "Downloaded",
+      "error": "The download failed. Please try again.",
+      "local": "Made on your device: nothing is uploaded."
     }
   },
   "cloud": {
-    "soon": "Server features are coming soon. Everything on this page runs on your device.",
-    "run": "Check on the server",
-    "running": "Checking…",
-    "result": "Server count: {count, plural, one {# character} other {# characters}}",
-    "error": "The server could not be reached. Try again later."
+    "soon": "Dynamic codes (change the link after printing) and scan statistics are coming soon. The codes made here are static and work forever."
   },
   "notFound": {
     "title": "Page not found",

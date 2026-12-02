@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Kostenloser Zeichenzähler online",
-    "description": "Zähle Zeichen, Wörter und Zeilen beim Tippen. Kostenlos, ohne Anmeldung, und dein Text verlässt nie dein Gerät."
+    "title": "Kostenlose QR-Codes, die nie ablaufen",
+    "description": "Kostenlose QR-Codes für Links, WLAN, Kontakte und Text. Statisch, sie laufen nie ab: ohne Anmeldung, ohne Wasserzeichen, auf Ihrem Gerät erstellt."
   },
   "a11y": {
     "skipToContent": "Zum Inhalt springen"
@@ -26,49 +26,109 @@
     "terms": "Nutzungsbedingungen",
     "legal": "Impressum",
     "legalNav": "Rechtliches",
-    "tagline": "{name} · Ein kleines, privates Tool, das in deinem Browser läuft.",
+    "tagline": "{name} · Kostenlose QR-Codes, die für immer funktionieren, erstellt in Ihrem Browser.",
     "github": "Quellcode"
   },
   "home": {
     "hero": {
-      "title": "Zeichen, Wörter und Zeilen zählen",
-      "subtitle": "Tippe oder füge deinen Text ein: Die Zähler aktualisieren sich beim Tippen.",
-      "free": "Kostenlos · Ohne Anmeldung · Dein Text bleibt auf deinem Gerät"
+      "title": "Kostenlose QR-Codes, die für immer funktionieren",
+      "subtitle": "Erstellen Sie einen QR-Code für einen Link, ein WLAN, einen Kontakt oder einen Text. Er ist fertig, während Sie tippen.",
+      "free": "Kostenlos · Ohne Anmeldung · Ohne Wasserzeichen · Ihre Daten bleiben auf Ihrem Gerät"
     },
     "how": {
       "title": "Wie funktioniert es?",
-      "step1": "Tippe oder füge deinen Text in das Feld ein.",
-      "step2": "Lies die Zähler ab: Zeichen, Zeichen ohne Leerzeichen, Wörter und Zeilen.",
-      "step3": "Leere das Feld, wenn du fertig bist. Nichts wird gespeichert oder gesendet."
+      "step1": "Wählen Sie, was der Code öffnet: einen Link, ein WLAN, eine Visitenkarte oder einen Text.",
+      "step2": "Füllen Sie das Formular aus: Die Vorschau aktualisiert sich beim Tippen.",
+      "step3": "Laden Sie ihn als PNG oder SVG herunter und drucken oder teilen Sie ihn, wo Sie möchten."
     },
     "faq": {
       "title": "Häufige Fragen",
-      "q1": "Wird mein Text irgendwohin gesendet?",
-      "a1": "Nein. Gezählt wird in deinem Browser, dein Text verlässt also nie dein Gerät.",
-      "q2": "Wie werden Zeichen gezählt?",
-      "a2": "Jeder Buchstabe, jede Ziffer, jedes Leer- und Satzzeichen und jedes Emoji zählt als ein Zeichen, auch wenn es mehrere Bytes belegt.",
-      "q3": "Ist es kostenlos?",
-      "a3": "Ja: kostenlos, ohne Anmeldung, ohne Werbung und ohne Limit."
+      "q1": "Laufen diese QR-Codes ab?",
+      "a1": "Nein. Sie sind statisch: Was Sie eingeben, steckt im Code selbst, ohne Weiterleitung. Sie funktionieren für immer, auch wenn diese Website verschwindet.",
+      "q2": "Werden meine Daten irgendwohin gesendet?",
+      "a2": "Nein. Der Code wird in Ihrem Browser erstellt. Ihre Links, Ihr WLAN-Passwort und Ihre Kontaktdaten verlassen nie Ihr Gerät.",
+      "q3": "Ist es wirklich kostenlos?",
+      "a3": "Ja: kostenlos, ohne Anmeldung, ohne Wasserzeichen, ohne Werbung und ohne Limit, auch für die gewerbliche Nutzung.",
+      "q4": "PNG oder SVG?",
+      "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG bleibt in jeder Größe scharf: ideal für Druckereien und große Formate."
     }
   },
-  "tool": {
-    "label": "Dein Text",
-    "placeholder": "Tippe oder füge deinen Text hier ein…",
-    "local": "Läuft in deinem Browser: Dein Text wird nie gesendet.",
-    "clear": "Leeren",
-    "stats": {
-      "characters": "Zeichen",
-      "charactersNoSpaces": "Ohne Leerzeichen",
-      "words": "Wörter",
-      "lines": "Zeilen"
+  "generator": {
+    "label": "QR-Code-Generator",
+    "typesLabel": "Was soll der Code öffnen?",
+    "types": {
+      "url": "Link",
+      "text": "Text",
+      "wifi": "WLAN",
+      "vcard": "Kontakt"
+    },
+    "url": {
+      "label": "Website oder Link",
+      "placeholder": "beispiel.de/menue",
+      "hint": "https:// wird ergänzt, wenn Sie es weglassen."
+    },
+    "text": {
+      "label": "Ihr Text",
+      "placeholder": "Geben Sie den Text für den Code ein…"
+    },
+    "wifi": {
+      "ssid": "Netzwerkname",
+      "password": "Passwort",
+      "security": "Sicherheit",
+      "securityWpa": "WPA, WPA2 oder WPA3 (die meisten Netzwerke)",
+      "securityWep": "WEP (ältere Netzwerke)",
+      "securityNone": "Keine (offenes Netzwerk)",
+      "hidden": "Verstecktes Netzwerk",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "privacy": "Ihr WLAN-Passwort verlässt nie Ihr Gerät."
+    },
+    "vcard": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "organization": "Firma",
+      "title": "Position",
+      "mobile": "Mobiltelefon",
+      "workPhone": "Telefon geschäftlich",
+      "email": "E-Mail",
+      "website": "Website",
+      "address": "Adresse",
+      "street": "Straße",
+      "postalCode": "Postleitzahl",
+      "city": "Ort",
+      "country": "Land",
+      "note": "Notiz"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Füllen Sie das Formular aus, um Ihren Code zu erstellen.",
+      "INVALID_URL": "Geben Sie einen gültigen Link ein, zum Beispiel beispiel.de.",
+      "MISSING_SSID": "Geben Sie den Netzwerknamen ein.",
+      "MISSING_PASSWORD": "Geben Sie das Passwort ein oder wählen Sie ein offenes Netzwerk.",
+      "MISSING_NAME": "Geben Sie einen Namen oder eine Firma ein.",
+      "CONTENT_TOO_LONG": "Zu viel Inhalt für einen QR-Code. Kürzen Sie ihn oder verlinken Sie stattdessen eine Seite.",
+      "INVALID_COLOR": "Diese Farbe ist ungültig."
+    },
+    "preview": {
+      "blank": "Ihr QR-Code erscheint hier, während Sie tippen.",
+      "static": "Statischer Code: Er funktioniert für immer, auch offline.",
+      "size": "{size} × {size} Module",
+      "label": {
+        "url": "QR-Code für {value}",
+        "text": "QR-Code mit dem Text: {value}",
+        "wifi": "QR-Code für das WLAN {value}",
+        "vcard": "QR-Code für die Visitenkarte von {value}"
+      }
+    },
+    "download": {
+      "png": "PNG herunterladen",
+      "svg": "SVG herunterladen",
+      "done": "Heruntergeladen",
+      "error": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen."
     }
   },
   "cloud": {
-    "soon": "Serverfunktionen folgen bald. Alles auf dieser Seite läuft auf deinem Gerät.",
-    "run": "Auf dem Server prüfen",
-    "running": "Wird geprüft…",
-    "result": "Zählung des Servers: {count, plural, one {# Zeichen} other {# Zeichen}}",
-    "error": "Der Server ist nicht erreichbar. Versuch es später noch einmal."
+    "soon": "Dynamische Codes (Link nach dem Druck ändern) und Scan-Statistiken kommen bald. Die hier erstellten Codes sind statisch und funktionieren für immer."
   },
   "notFound": {
     "title": "Seite nicht gefunden",

@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Contador de caracteres gratis en línea",
-    "description": "Cuenta caracteres, palabras y líneas mientras escribes. Gratis, sin registro, y tu texto nunca sale de tu dispositivo."
+    "title": "Códigos QR gratis que nunca caducan",
+    "description": "Crea códigos QR gratis para enlaces, wifi, contactos y textos. Estáticos, nunca caducan: sin registro ni marca de agua, hechos en tu dispositivo."
   },
   "a11y": {
     "skipToContent": "Ir al contenido"
@@ -26,49 +26,109 @@
     "terms": "Condiciones de uso",
     "legal": "Aviso legal",
     "legalNav": "Información legal",
-    "tagline": "{name} · Una pequeña herramienta privada que funciona en tu navegador.",
+    "tagline": "{name} · Códigos QR gratis que funcionan para siempre, hechos en tu navegador.",
     "github": "Código fuente"
   },
   "home": {
     "hero": {
-      "title": "Cuenta caracteres, palabras y líneas",
-      "subtitle": "Escribe o pega tu texto: los contadores se actualizan mientras escribes.",
-      "free": "Gratis · Sin registro · Tu texto se queda en tu dispositivo"
+      "title": "Códigos QR gratis que funcionan para siempre",
+      "subtitle": "Crea un código QR para un enlace, una red wifi, un contacto o un texto. Está listo mientras escribes.",
+      "free": "Gratis · Sin registro · Sin marca de agua · Tus datos se quedan en tu dispositivo"
     },
     "how": {
       "title": "¿Cómo funciona?",
-      "step1": "Escribe o pega tu texto en el cuadro.",
-      "step2": "Lee los contadores: caracteres, caracteres sin espacios, palabras y líneas.",
-      "step3": "Vacía el cuadro cuando termines. No se guarda ni se envía nada."
+      "step1": "Elige qué abre el código: un enlace, una red wifi, una tarjeta de contacto o un texto.",
+      "step2": "Rellena el formulario: la vista previa se actualiza mientras escribes.",
+      "step3": "Descárgalo en PNG o SVG y luego imprímelo o compártelo donde quieras."
     },
     "faq": {
       "title": "Preguntas frecuentes",
-      "q1": "¿Se envía mi texto a algún sitio?",
-      "a1": "No. El recuento se hace en tu navegador, así que tu texto nunca sale de tu dispositivo.",
-      "q2": "¿Cómo se cuentan los caracteres?",
-      "a2": "Cada letra, número, espacio, signo de puntuación y emoji cuenta como un carácter, aunque ocupe varios bytes.",
-      "q3": "¿Es gratis?",
-      "a3": "Sí: gratis, sin registro, sin anuncios y sin límites."
+      "q1": "¿Caducan estos códigos QR?",
+      "a1": "No. Son estáticos: lo que escribes se guarda dentro del propio código, sin redirección. Funcionan para siempre, aunque este sitio desaparezca.",
+      "q2": "¿Se envían mis datos a algún sitio?",
+      "a2": "No. El código se crea en tu navegador. Tus enlaces, tu contraseña wifi y tus datos de contacto nunca salen de tu dispositivo.",
+      "q3": "¿De verdad es gratis?",
+      "a3": "Sí: gratis, sin registro, sin marca de agua, sin anuncios y sin límites, también para uso comercial.",
+      "q4": "¿PNG o SVG?",
+      "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. El SVG se ve nítido a cualquier tamaño: ideal para imprentas y grandes formatos."
     }
   },
-  "tool": {
-    "label": "Tu texto",
-    "placeholder": "Escribe o pega tu texto aquí…",
-    "local": "Funciona en tu navegador: tu texto nunca se envía.",
-    "clear": "Borrar",
-    "stats": {
-      "characters": "Caracteres",
-      "charactersNoSpaces": "Sin espacios",
-      "words": "Palabras",
-      "lines": "Líneas"
+  "generator": {
+    "label": "Generador de códigos QR",
+    "typesLabel": "¿Qué debe abrir el código?",
+    "types": {
+      "url": "Enlace",
+      "text": "Texto",
+      "wifi": "Wifi",
+      "vcard": "Contacto"
+    },
+    "url": {
+      "label": "Sitio web o enlace",
+      "placeholder": "ejemplo.es/menu",
+      "hint": "Si no pones https://, lo añadimos."
+    },
+    "text": {
+      "label": "Tu texto",
+      "placeholder": "Escribe el texto que irá en el código…"
+    },
+    "wifi": {
+      "ssid": "Nombre de la red",
+      "password": "Contraseña",
+      "security": "Seguridad",
+      "securityWpa": "WPA, WPA2 o WPA3 (la mayoría de redes)",
+      "securityWep": "WEP (redes antiguas)",
+      "securityNone": "Ninguna (red abierta)",
+      "hidden": "Red oculta",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "privacy": "Tu contraseña wifi nunca sale de tu dispositivo."
+    },
+    "vcard": {
+      "firstName": "Nombre",
+      "lastName": "Apellidos",
+      "organization": "Empresa",
+      "title": "Cargo",
+      "mobile": "Teléfono móvil",
+      "workPhone": "Teléfono del trabajo",
+      "email": "Correo electrónico",
+      "website": "Sitio web",
+      "address": "Dirección",
+      "street": "Calle",
+      "postalCode": "Código postal",
+      "city": "Ciudad",
+      "country": "País",
+      "note": "Nota"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Rellena el formulario para crear tu código.",
+      "INVALID_URL": "Escribe un enlace válido, como ejemplo.es.",
+      "MISSING_SSID": "Escribe el nombre de la red.",
+      "MISSING_PASSWORD": "Escribe la contraseña o elige una red abierta.",
+      "MISSING_NAME": "Escribe un nombre o una empresa.",
+      "CONTENT_TOO_LONG": "Demasiado contenido para un solo código QR. Acórtalo o pon un enlace a una página.",
+      "INVALID_COLOR": "Este color no es válido."
+    },
+    "preview": {
+      "blank": "Tu código QR aparece aquí mientras escribes.",
+      "static": "Código estático: funciona para siempre, incluso sin conexión.",
+      "size": "{size} × {size} módulos",
+      "label": {
+        "url": "Código QR hacia {value}",
+        "text": "Código QR con el texto: {value}",
+        "wifi": "Código QR de la red wifi {value}",
+        "vcard": "Código QR de la tarjeta de contacto de {value}"
+      }
+    },
+    "download": {
+      "png": "Descargar PNG",
+      "svg": "Descargar SVG",
+      "done": "Descargado",
+      "error": "La descarga ha fallado. Inténtalo de nuevo.",
+      "local": "Hecho en tu dispositivo: no se sube nada."
     }
   },
   "cloud": {
-    "soon": "Las funciones de servidor llegarán pronto. Todo lo que hay en esta página funciona en tu dispositivo.",
-    "run": "Comprobar en el servidor",
-    "running": "Comprobando…",
-    "result": "Recuento del servidor: {count, plural, one {# carácter} other {# caracteres}}",
-    "error": "No se pudo conectar con el servidor. Inténtalo más tarde."
+    "soon": "Pronto llegarán los códigos dinámicos (cambiar el enlace después de imprimir) y las estadísticas de escaneo. Los códigos creados aquí son estáticos y funcionan para siempre."
   },
   "notFound": {
     "title": "Página no encontrada",

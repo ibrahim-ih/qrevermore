@@ -43,9 +43,10 @@ test('a link code previews, then downloads as a PNG that scans', async ({ page }
   ).toBeVisible();
 
   const download = await downloadPng(page);
+  // The button confirms for 2 s: check it before the (slower) decoding below.
+  await expect(page.getByRole('button', { name: 'Downloaded' })).toBeVisible();
   expect(download.suggestedFilename()).toBe('qrevermore-url-qrevermore-com.png');
   expect(await scan(page, download)).toBe('https://qrevermore.com/menu');
-  await expect(page.getByRole('button', { name: 'Downloaded' })).toBeVisible();
 });
 
 test('the SVG download is a standalone, labelled image', async ({ page }) => {

@@ -40,7 +40,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           {t('home.hero.title')}
         </h1>
         <p className="text-pretty text-zinc-600 dark:text-zinc-400">{t('home.hero.subtitle')}</p>
-        <p className="text-sm font-medium text-indigo-900 dark:text-indigo-200">
+        <p className="text-sm font-medium text-accent dark:text-accent-on-dark">
           {t('home.hero.free')}
         </p>
       </div>

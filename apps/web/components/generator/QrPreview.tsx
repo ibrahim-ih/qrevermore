@@ -31,7 +31,7 @@ export function QrPreview({ result, label }: QrPreviewProps) {
 
   return (
     <figure className="flex items-center gap-4 lg:flex-col lg:gap-3">
-      <div className="aspect-square w-28 shrink-0 rounded-(--radius-card) border border-zinc-200 bg-white p-1.5 shadow-md sm:w-36 lg:w-full lg:p-2 dark:border-zinc-700">
+      <div className="aspect-square w-28 shrink-0 rounded-(--radius-card) bg-white p-1.5 shadow-(--shadow-card) ring-1 ring-zinc-900/5 sm:w-36 lg:w-full lg:p-3 dark:ring-white/10">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element -- a generated data URL, nothing to optimize
           <img

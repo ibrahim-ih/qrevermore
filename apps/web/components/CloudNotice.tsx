@@ -10,7 +10,7 @@ export function CloudNotice() {
   return (
     <p
       role="note"
-      className="flex items-start gap-2 rounded-(--radius-card) border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-50"
+      className="flex items-start gap-2 rounded-(--radius-card) border border-zinc-200 bg-zinc-50 p-3 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
     >
       <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>{t('cloud.soon')}</span>

@@ -55,7 +55,7 @@ export function LanguageSuggestion({ text }: { text: LanguageSuggestionText }) {
   return (
     <div
       role="status"
-      className="border-b border-indigo-200 bg-indigo-50 text-sm text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-100"
+      className="border-b border-emerald-200 bg-emerald-50 text-sm text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-100"
     >
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2">
         <p className="flex-1">
@@ -63,7 +63,7 @@ export function LanguageSuggestion({ text }: { text: LanguageSuggestionText }) {
           <span
             lang="en"
             dir="ltr"
-            className="block text-indigo-800 sm:ms-2 sm:inline dark:text-indigo-300"
+            className="block text-emerald-800 sm:ms-2 sm:inline dark:text-emerald-300"
           >
             ({text.showingEn} · {backLink(text.switchBackEn, 'en')})
           </span>
@@ -72,7 +72,7 @@ export function LanguageSuggestion({ text }: { text: LanguageSuggestionText }) {
           type="button"
           onClick={() => setVisible(false)}
           aria-label={text.dismiss}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-accent dark:hover:bg-indigo-900"
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-accent dark:hover:bg-emerald-900"
         >
           <X className="size-4" aria-hidden="true" />
         </button>

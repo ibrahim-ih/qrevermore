@@ -6,6 +6,6 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0]
+### Added
 
-First version of the template.
+- Project setup: workspace, web app, API skeleton, CI, languages, SEO, legal pages.

@@ -1,5 +1,5 @@
-import { base } from '@starter/config/eslint';
-import { next } from '@starter/config/eslint-next';
+import { base } from '@qrevermore/config/eslint';
+import { next } from '@qrevermore/config/eslint-next';
 
 export default [
   {

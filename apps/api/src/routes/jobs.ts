@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type { JobCreated, JobView } from '@starter/types';
+import type { JobCreated, JobView } from '@qrevermore/types';
 import type { FastifyPluginAsync, FastifyReply } from 'fastify';
 
 import { type ApiContext, UUID, publicStatus } from '../context.ts';

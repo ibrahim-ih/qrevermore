@@ -2,7 +2,7 @@ import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { JobView } from '@starter/types';
+import type { JobView } from '@qrevermore/types';
 import type { FastifyInstance } from 'fastify';
 
 import { buildApp } from '../src/app.ts';
@@ -10,7 +10,7 @@ import { loadEnv } from '../src/env.ts';
 
 /** A test app with its own storage folder and a clock the test can move. */
 export async function testApp(vars: Record<string, string> = {}, redisPrefix?: string) {
-  const dir = await mkdtemp(path.join(tmpdir(), 'web-tool-test-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'qrevermore-test-'));
   const clock = { now: Date.UTC(2026, 10, 30, 12) };
   const app = await buildApp({
     env: loadEnv({ NODE_ENV: 'test', STORAGE_LOCAL_DIR: dir, ...vars }),

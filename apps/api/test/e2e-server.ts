@@ -14,7 +14,7 @@ const env = loadEnv({
   PORT: process.env.PORT ?? '4000',
   CORS_ORIGINS: process.env.CORS_ORIGINS ?? 'http://localhost:3000',
   LOG_LEVEL: 'warn',
-  STORAGE_LOCAL_DIR: await mkdtemp(path.join(tmpdir(), 'web-tool-e2e-')),
+  STORAGE_LOCAL_DIR: await mkdtemp(path.join(tmpdir(), 'qrevermore-e2e-')),
   RATE_LIMIT_PER_MINUTE: '10000',
   FREE_DAILY_QUOTA: '10000',
 });

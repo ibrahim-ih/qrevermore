@@ -25,7 +25,7 @@ describe('site metadata', () => {
   it('fits the search snippet lengths in every language', async () => {
     for (const locale of LOCALE_CODES) {
       const { metadata } = await loadMessages(locale);
-      // The layout prefixes the title with the brand name: "My Tool — <title>".
+      // The layout prefixes the title with the brand name: "QRevermore — <title>".
       expect([...metadata.title].length, locale).toBeLessThanOrEqual(45);
       expect([...metadata.description].length, locale).toBeLessThanOrEqual(155);
     }

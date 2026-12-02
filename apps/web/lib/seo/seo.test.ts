@@ -46,7 +46,7 @@ describe('JSON-LD', () => {
         { position: 2, item: 'http://localhost:3000/ar/x' },
       ],
     });
-    expect(webApplication('en', '/', 'My Tool', 'd')).toMatchObject({
+    expect(webApplication('en', '/', 'QRevermore', 'd')).toMatchObject({
       '@type': 'WebApplication',
       isAccessibleForFree: true,
       offers: { price: '0' },

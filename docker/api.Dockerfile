@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # API image. Build from the repo root:
-#   docker build -f docker/api.Dockerfile -t web-tool-api .
+#   docker build -f docker/api.Dockerfile -t qrevermore-api .
 
 # Base image pinned by digest (multi-arch manifest list).
 ARG NODE_IMAGE=node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
@@ -21,11 +21,11 @@ COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY packages/config/package.json packages/config/
 COPY packages/types/package.json packages/types/
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter @starter/api...
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter @qrevermore/api...
 
 COPY packages packages
 COPY apps/api apps/api
-RUN pnpm --filter @starter/api build
+RUN pnpm --filter @qrevermore/api build
 
 RUN mkdir -p /prod/apps/api /prod/apps/web \
  && cp package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc /prod/ \
@@ -33,7 +33,7 @@ RUN mkdir -p /prod/apps/api /prod/apps/web \
  && cp apps/web/package.json /prod/apps/web/ \
  && for p in config types; do mkdir -p /prod/packages/$p && cp packages/$p/package.json /prod/packages/$p/; done \
  && cd /prod \
- && pnpm install --frozen-lockfile --prod --ignore-scripts --no-optional --filter @starter/api
+ && pnpm install --frozen-lockfile --prod --ignore-scripts --no-optional --filter @qrevermore/api
 
 # ---------------------------------------------------------------------------------------------
 # Runtime: Node and the bundle. Runs as the unprivileged `node` user; only the jobs folder and
@@ -51,9 +51,9 @@ COPY --from=app /repo/apps/api/dist apps/api/dist
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=4000 \
-    STORAGE_LOCAL_DIR=/var/lib/web-tool/jobs
+    STORAGE_LOCAL_DIR=/var/lib/qrevermore/jobs
 
-RUN mkdir -p /var/lib/web-tool/jobs && chown node:node /var/lib/web-tool/jobs
+RUN mkdir -p /var/lib/qrevermore/jobs && chown node:node /var/lib/qrevermore/jobs
 USER node
 WORKDIR /app/apps/api
 EXPOSE 4000

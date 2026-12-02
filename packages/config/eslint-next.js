@@ -48,8 +48,8 @@ export function next(dir) {
       files,
       languageOptions: { globals: { ...globals.browser } },
       settings: { next: { rootDir: dir } },
-      plugins: { starter: { rules: { 'logical-tailwind': rtlRule } } },
-      rules: { 'starter/logical-tailwind': 'error' },
+      plugins: { qrevermore: { rules: { 'logical-tailwind': rtlRule } } },
+      rules: { 'qrevermore/logical-tailwind': 'error' },
     },
   ];
 }

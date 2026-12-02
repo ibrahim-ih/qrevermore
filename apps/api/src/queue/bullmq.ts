@@ -1,4 +1,4 @@
-import { isErrorCode } from '@starter/types';
+import { isErrorCode } from '@qrevermore/types';
 import { type Job, Queue, UnrecoverableError, Worker } from 'bullmq';
 import { Redis } from 'ioredis';
 

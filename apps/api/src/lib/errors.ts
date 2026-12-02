@@ -1,4 +1,4 @@
-import type { ErrorCode } from '@starter/types';
+import type { ErrorCode } from '@qrevermore/types';
 
 /** HTTP status for each error code. */
 const STATUS: Record<ErrorCode, number> = {

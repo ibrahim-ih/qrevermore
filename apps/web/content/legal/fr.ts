@@ -4,7 +4,7 @@ const fr: LegalContent = {
   privacy: {
     title: 'Politique de confidentialité',
     description:
-      'Ce que {name} fait de vos données : outil sur votre appareil, fonctions serveur optionnelles effacées en une heure, un cookie fonctionnel, aucun pistage.',
+      'Ce que {name} fait de vos données : outil sur votre appareil, fonctions serveur en option effacées en une heure, un cookie fonctionnel, aucun pistage.',
     intro:
       '{name} n’a pas de comptes, ne demande aucune adresse e-mail et ne vend rien. Cette page explique précisément ce que deviennent les contenus que vous saisissez et le peu de données dont le service a besoin pour fonctionner. {name} est un projet open source personnel, sans activité commerciale ; son code est public sur {repo}.',
     sections: [

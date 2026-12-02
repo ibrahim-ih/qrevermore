@@ -1,4 +1,4 @@
-import type { ErrorCode } from '@starter/types';
+import type { ErrorCode } from '@qrevermore/types';
 
 import type { TaskName } from '../lib/tasks.ts';
 

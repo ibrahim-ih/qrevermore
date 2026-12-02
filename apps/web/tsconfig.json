@@ -1,5 +1,5 @@
 {
-  "extends": "@starter/config/tsconfig.next.json",
+  "extends": "@qrevermore/config/tsconfig.next.json",
   "compilerOptions": {
     "types": ["node"],
     "paths": { "@/*": ["./*"] }

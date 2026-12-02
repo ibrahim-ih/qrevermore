@@ -1,4 +1,4 @@
-import type { HealthResponse } from '@starter/types';
+import type { HealthResponse } from '@qrevermore/types';
 import type { FastifyPluginAsync } from 'fastify';
 
 import type { ApiContext } from '../context.ts';

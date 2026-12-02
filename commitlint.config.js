@@ -10,6 +10,7 @@ export default {
         'web',
         'api',
         'types',
+        'qr',
         'tool',
         'legal',
         'seo',

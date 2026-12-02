@@ -1,0 +1,23 @@
+{
+  "name": "@qrevermore/qr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QR code engine: payload builders, matrix encoding, SVG rendering and PNG export.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@qrevermore/config": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "24.19.4",
+    "jsqr": "1.4.0"
+  },
+  "dependencies": {
+    "uqr": "0.1.3"
+  }
+}

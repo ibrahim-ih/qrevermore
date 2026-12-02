@@ -110,7 +110,7 @@ describe('logs', () => {
     const app = await buildApp({
       env: loadEnv({
         NODE_ENV: 'test',
-        STORAGE_LOCAL_DIR: await mkdtemp(path.join(tmpdir(), 'web-tool-log-')),
+        STORAGE_LOCAL_DIR: await mkdtemp(path.join(tmpdir(), 'qrevermore-log-')),
       }),
       logger: { level: 'info', stream },
     });

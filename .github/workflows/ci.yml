@@ -75,7 +75,7 @@ jobs:
         run: pnpm js-budget
 
       - name: Install Playwright browser
-        run: pnpm --filter @starter/web exec playwright install --with-deps chromium
+        run: pnpm --filter @qrevermore/web exec playwright install --with-deps chromium
 
       - name: E2E tests
         run: pnpm test:e2e
@@ -116,7 +116,7 @@ jobs:
         run: pnpm build
 
       - name: Install Playwright browser
-        run: pnpm --filter @starter/web exec playwright install --with-deps chromium
+        run: pnpm --filter @qrevermore/web exec playwright install --with-deps chromium
 
       - name: E2E tests
         run: pnpm test:e2e
@@ -149,16 +149,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build (production settings)
-        run: pnpm --filter @starter/web build
+        run: pnpm --filter @qrevermore/web build
         env:
           NEXT_PUBLIC_ENV: production
           NEXT_TELEMETRY_DISABLED: '1'
 
       - name: Install Playwright browser
-        run: pnpm --filter @starter/web exec playwright install --with-deps chromium
+        run: pnpm --filter @qrevermore/web exec playwright install --with-deps chromium
 
       - name: Lighthouse
-        run: pnpm --filter @starter/web lighthouse
+        run: pnpm --filter @qrevermore/web lighthouse
 
       - name: Upload Lighthouse reports
         if: always()
@@ -183,7 +183,7 @@ jobs:
         with:
           context: .
           file: docker/api.Dockerfile
-          tags: web-tool-api:local
+          tags: qrevermore-api:local
           load: true
           cache-from: type=gha,scope=api-image
           cache-to: type=gha,mode=max,scope=api-image

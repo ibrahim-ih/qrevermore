@@ -36,7 +36,7 @@ const EnvSchema = z
       .default('')
       .pipe(z.union([z.literal(''), z.url({ protocol: /^rediss?$/ })])),
     STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
-    STORAGE_LOCAL_DIR: z.string().min(1).default(path.join(tmpdir(), 'web-tool-jobs')),
+    STORAGE_LOCAL_DIR: z.string().min(1).default(path.join(tmpdir(), 'qrevermore-jobs')),
     /** HMAC key for download links. Must be changed in production. */
     SIGNING_SECRET: z.string().min(8).default(DEFAULT_SECRET),
     FILE_TTL_SECONDS: int(60, 3600),

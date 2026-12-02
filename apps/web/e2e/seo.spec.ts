@@ -17,7 +17,7 @@ test.describe('without JavaScript', () => {
 
   test('the home page is complete as static HTML', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('My Tool — Free online character counter');
+    await expect(page).toHaveTitle('QRevermore — Free online character counter');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Count characters, words and lines',
     );
@@ -32,7 +32,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Privacy' }).click();
     await expect(page).toHaveURL(/\/privacy$/);
-    await page.getByRole('link', { name: 'My Tool home' }).click();
+    await page.getByRole('link', { name: 'QRevermore home' }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 });
@@ -60,7 +60,7 @@ test('every page has valid structured data, a canonical URL and its alternates',
 
 test('translated pages are written in their language, with every alternate', async ({ page }) => {
   await page.goto('/fr');
-  await expect(page).toHaveTitle('My Tool — Compteur de caractères gratuit en ligne');
+  await expect(page).toHaveTitle('QRevermore — Compteur de caractères gratuit en ligne');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.getByRole('heading', { level: 2, name: 'Questions fréquentes' })).toBeVisible();
   for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {
@@ -115,7 +115,7 @@ test('sitemap, llms.txt and the Open Graph image', async ({ request, page }) => 
   const llms = await request.get('/llms.txt');
   expect(llms.headers()['content-type']).toContain('text/plain');
   const text = await llms.text();
-  expect(text).toContain('# My Tool');
+  expect(text).toContain('# QRevermore');
   expect(text).toContain('[Privacy policy](http://localhost:3000/privacy)');
 
   const og = await request.get('/og.png');
@@ -145,7 +145,7 @@ test('the logo is served as favicon, touch icon and app icons', async ({ request
     name: string;
     icons: Array<{ src: string; purpose?: string }>;
   };
-  expect(manifest.name).toBe('My Tool');
+  expect(manifest.name).toBe('QRevermore');
   expect(manifest.icons.map((i) => i.src)).toContain('/icons/maskable-512.png');
   await page.goto('/');
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);

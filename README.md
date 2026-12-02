@@ -1,16 +1,19 @@
-# Web tool starter
+# QRevermore
 
-A starter for small, local-first web tools: the tool runs in the browser, the site is a static
-export on Cloudflare Pages, and an optional API handles the work a browser can't do, behind a
-feature flag. Six languages, SEO, security headers, legal pages and CI are already in place, so a
-new project starts with its tool, not its plumbing.
+**Beautiful QR codes that work forever. Free, private, no sign-up.**
 
-The example tool is a character counter (`apps/web/components/CharCounter.tsx`). Replace it with
-yours.
+QRevermore is a free QR code generator that runs entirely in the browser. Codes are static: the
+content lives inside the code itself, so they keep working forever, with no redirect, no expiry
+and no account. Nothing you type or upload (links, Wi-Fi passwords, contact cards, logos) leaves
+your device.
 
-Starting a new project from this template: [`docs/new-project.md`](docs/new-project.md).
+Site: [qrevermore.com](https://qrevermore.com) (not live yet). Available in English, French,
+Spanish, German, Portuguese and Arabic.
 
-## What's included
+> Status: in development. The QR generator is being built; the page still shows a placeholder
+> tool.
+
+## Stack
 
 - **Web** (`apps/web`): Next.js 16 static export, React 19, Tailwind CSS 4, light and dark theme.
 - **Languages**: English (default, no URL prefix), French, Spanish, German, Portuguese and Arabic
@@ -36,7 +39,7 @@ Starting a new project from this template: [`docs/new-project.md`](docs/new-proj
 ## Quick start
 
 ```bash
-nvm use && corepack enable && pnpm install
+nvm use && corepack enable && pnpm install   # or: fnm use
 cp .env.example .env
 pnpm dev            # web → http://localhost:3000 · api → http://localhost:4000/v1/health
 ```

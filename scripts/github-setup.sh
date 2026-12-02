@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time GitHub setup of a repository made from this template (docs/new-project.md).
+# One-time GitHub setup of the repository (labels, milestones, branch protection).
 # Requires: gh CLI authenticated with admin rights on the repo.
 # Usage: scripts/github-setup.sh <owner>/<repo>
 set -euo pipefail
@@ -27,7 +27,7 @@ for (const l of labels) console.log([l.name, l.color, l.description].join("\t"))
 done
 
 echo "→ Milestones"
-for title in "v0.1.0" "v1.0.0 — Launch" "v2.0.0 — Server"; do
+for title in "v1.0.0 — MVP" "v1.1.0 — Extras" "v2.0.0 — Dynamic codes"; do
   if gh api "repos/$REPO/milestones?state=all&per_page=100" --jq '.[].title' | grep -Fxq "$title"; then
     echo "   $title (exists)"
   else

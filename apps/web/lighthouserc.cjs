@@ -1,6 +1,6 @@
 // Lighthouse CI: SEO must score 100 on the main page types.
 // Run against a production build made with NEXT_PUBLIC_ENV=production, otherwise every page is
-// (rightly) noindex and the crawlability audit fails: `pnpm --filter @starter/web lighthouse`.
+// (rightly) noindex and the crawlability audit fails: `pnpm --filter @qrevermore/web lighthouse`.
 // Chrome is the Chromium that Playwright already installs for the e2e tests.
 // lhci loads its config with require(), hence CommonJS here.
 // eslint-disable-next-line @typescript-eslint/no-require-imports

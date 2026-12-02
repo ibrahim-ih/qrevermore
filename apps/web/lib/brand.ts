@@ -1,24 +1,27 @@
 /**
  * Everything that names the product, in one place: change these (or set the variables in
- * .env / the hosting dashboard) when starting a new project from the template. Read directly from
+ * .env / the hosting dashboard). Read directly from
  * `process.env` (inlined at build) so client components can import this file without Zod.
  */
 const env = (value: string | undefined, fallback: string) => value?.trim() || fallback;
 
 export const BRAND = {
   /** Product name: header, titles, manifest, structured data, legal pages. */
-  name: env(process.env.NEXT_PUBLIC_BRAND_NAME, 'My Tool'),
+  name: env(process.env.NEXT_PUBLIC_BRAND_NAME, 'QRevermore'),
   /** Short name for the home screen icon (12 characters or fewer). */
-  shortName: env(process.env.NEXT_PUBLIC_BRAND_SHORT_NAME, 'My Tool'),
+  shortName: env(process.env.NEXT_PUBLIC_BRAND_SHORT_NAME, 'QRevermore'),
   /** One English sentence: web app manifest, llms.txt, Open Graph image. */
   tagline: env(
     process.env.NEXT_PUBLIC_BRAND_TAGLINE,
-    'A small, private tool that runs in your browser.',
+    'Beautiful QR codes that work forever. Free, private, no sign-up.',
   ),
   /** Public source code (footer, legal pages, structured data). */
-  repository: env(process.env.NEXT_PUBLIC_REPOSITORY_URL, 'https://github.com/your-name/my-tool'),
+  repository: env(
+    process.env.NEXT_PUBLIC_REPOSITORY_URL,
+    'https://github.com/ibrahim-ih/qrevermore',
+  ),
   /** Contact address for privacy requests, legal notices and security reports. */
-  email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contact@example.com'),
+  email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contact@qrevermore.com'),
   /** Accent color of the manifest and the Open Graph image (Tailwind's `--color-accent`). */
   themeColor: '#4f46e5',
 } as const;

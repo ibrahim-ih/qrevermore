@@ -1,4 +1,4 @@
-// Bundles the API into dist/server.js. Workspace packages (@starter/*) ship TypeScript
+// Bundles the API into dist/server.js. Workspace packages (@qrevermore/*) ship TypeScript
 // source, so they are bundled in; every other dependency stays external (installed at runtime).
 import { readFile } from 'node:fs/promises';
 

@@ -191,7 +191,7 @@ importers:
       '@commitlint/config-conventional':
         specifier: 21.3.0
         version: 21.3.0
-      '@starter/config':
+      '@qrevermore/config':
         specifier: workspace:*
         version: link:packages/config
       '@types/node':
@@ -246,10 +246,10 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@starter/config':
+      '@qrevermore/config':
         specifier: workspace:*
         version: link:../../packages/config
-      '@starter/types':
+      '@qrevermore/types':
         specifier: workspace:*
         version: link:../../packages/types
       esbuild:
@@ -264,12 +264,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@qrevermore/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       '@sentry/browser':
         specifier: 11.21.0
         version: 11.21.0
-      '@starter/types':
-        specifier: workspace:*
-        version: link:../../packages/types
       lucide-react:
         specifier: 1.84.0
         version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
@@ -298,7 +298,7 @@ importers:
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
-      '@starter/config':
+      '@qrevermore/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@tailwindcss/postcss':
@@ -340,7 +340,7 @@ importers:
 
   packages/types:
     devDependencies:
-      '@starter/config':
+      '@qrevermore/config':
         specifier: workspace:*
         version: link:../config
 

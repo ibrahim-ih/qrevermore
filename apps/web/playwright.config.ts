@@ -31,7 +31,7 @@ export default defineConfig({
     {
       // The API for the server features (NEXT_PUBLIC_API_URL defaults to :4000/v1): the real app
       // with an in-process queue (apps/api/test/e2e-server.ts).
-      command: 'pnpm --filter @starter/api exec tsx test/e2e-server.ts',
+      command: 'pnpm --filter @qrevermore/api exec tsx test/e2e-server.ts',
       url: 'http://127.0.0.1:4000/v1/health',
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,

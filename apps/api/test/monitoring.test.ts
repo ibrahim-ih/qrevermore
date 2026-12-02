@@ -19,7 +19,7 @@ describe('error monitoring', () => {
     const app = await buildApp({
       env: loadEnv({
         NODE_ENV: 'test',
-        STORAGE_LOCAL_DIR: await mkdtemp(path.join(tmpdir(), 'web-tool-test-')),
+        STORAGE_LOCAL_DIR: await mkdtemp(path.join(tmpdir(), 'qrevermore-test-')),
       }),
       logger: false,
       report: (error) => reported.push(error),

@@ -4,7 +4,7 @@ const es: LegalContent = {
   privacy: {
     title: 'Política de privacidad',
     description:
-      'Qué hace {name} con tus datos: la herramienta funciona en tu dispositivo, lo enviado al servidor se borra en una hora, una cookie funcional, sin rastreo.',
+      'Qué hace {name} con tus datos: todo funciona en tu dispositivo, lo enviado al servidor se borra en una hora, una cookie funcional, sin rastreo.',
     intro:
       '{name} no tiene cuentas, no pide ningún correo electrónico y no vende nada. Esta página explica exactamente qué ocurre con lo que introduces y con los pocos datos que el servicio necesita para funcionar. {name} es un proyecto de código abierto personal y sin ánimo de lucro; su código es público en {repo}.',
     sections: [

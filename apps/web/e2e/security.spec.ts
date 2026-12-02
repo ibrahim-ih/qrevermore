@@ -35,17 +35,13 @@ test('pages are served with the security headers', async ({ request }) => {
   }
 });
 
-test('using the tool, locally and on the server, breaks no CSP rule', async ({ page }) => {
+test('making and downloading a code breaks no CSP rule', async ({ page }) => {
   const violations = await watchCsp(page);
   await page.goto('/');
-  await page.getByRole('textbox', { name: 'Your text' }).fill('Hello world');
-  await expect(page.locator('[data-stat="words"]')).toHaveText('2');
-  if (CLOUD) {
-    // The API on another origin: job creation, progress stream and result download.
-    await page.getByRole('button', { name: 'Check on the server' }).click();
-    await expect(page.getByText('Server count: 11 characters')).toBeVisible({ timeout: 30_000 });
-  } else {
-    await expect(page.getByText(/Server features are coming soon/)).toBeVisible();
-  }
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com');
+  await expect(page.getByTestId('qr-preview')).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PNG' }).click();
+  await download;
   expect(violations).toEqual([]);
 });

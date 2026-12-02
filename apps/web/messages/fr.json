@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Compteur de caractères gratuit en ligne",
-    "description": "Comptez les caractères, les mots et les lignes pendant la saisie. Gratuit, sans inscription, et votre texte ne quitte jamais votre appareil."
+    "title": "QR codes gratuits qui n’expirent jamais",
+    "description": "QR codes gratuits pour liens, Wi-Fi, contacts et textes. Statiques, ils n’expirent jamais : sans inscription ni filigrane, créés sur votre appareil."
   },
   "a11y": {
     "skipToContent": "Aller au contenu"
@@ -26,49 +26,109 @@
     "terms": "Conditions d’utilisation",
     "legal": "Mentions légales",
     "legalNav": "Informations légales",
-    "tagline": "{name} · Un petit outil privé qui fonctionne dans votre navigateur.",
+    "tagline": "{name} · Des QR codes gratuits qui marchent pour toujours, créés dans votre navigateur.",
     "github": "Code source"
   },
   "home": {
     "hero": {
-      "title": "Comptez les caractères, les mots et les lignes",
-      "subtitle": "Tapez ou collez votre texte : les compteurs se mettent à jour pendant la saisie.",
-      "free": "Gratuit · Sans inscription · Votre texte reste sur votre appareil"
+      "title": "Des QR codes gratuits qui marchent pour toujours",
+      "subtitle": "Créez un QR code pour un lien, un réseau Wi-Fi, un contact ou un texte. Il est prêt pendant que vous tapez.",
+      "free": "Gratuit · Sans inscription · Sans filigrane · Vos données restent sur votre appareil"
     },
     "how": {
       "title": "Comment ça marche ?",
-      "step1": "Tapez ou collez votre texte dans la zone.",
-      "step2": "Lisez les compteurs : caractères, caractères sans espaces, mots et lignes.",
-      "step3": "Videz la zone quand vous avez terminé. Rien n’est enregistré ni envoyé."
+      "step1": "Choisissez ce que le code ouvre : un lien, un réseau Wi-Fi, une fiche contact ou un texte.",
+      "step2": "Remplissez le formulaire : l’aperçu se met à jour pendant que vous tapez.",
+      "step3": "Téléchargez-le en PNG ou en SVG, puis imprimez-le ou partagez-le où vous voulez."
     },
     "faq": {
       "title": "Questions fréquentes",
-      "q1": "Mon texte est-il envoyé quelque part ?",
-      "a1": "Non. Le comptage se fait dans votre navigateur : votre texte ne quitte jamais votre appareil.",
-      "q2": "Comment les caractères sont-ils comptés ?",
-      "a2": "Chaque lettre, chiffre, espace, signe de ponctuation et emoji compte pour un caractère, même s’il occupe plusieurs octets.",
-      "q3": "Est-ce gratuit ?",
-      "a3": "Oui : gratuit, sans inscription, sans publicité et sans limite."
+      "q1": "Ces QR codes expirent-ils ?",
+      "a1": "Non. Ils sont statiques : ce que vous saisissez est stocké dans le code lui-même, sans redirection. Ils fonctionnent pour toujours, même si ce site disparaît.",
+      "q2": "Mes données sont-elles envoyées quelque part ?",
+      "a2": "Non. Le code est créé dans votre navigateur. Vos liens, votre mot de passe Wi-Fi et vos coordonnées ne quittent jamais votre appareil.",
+      "q3": "C’est vraiment gratuit ?",
+      "a3": "Oui : gratuit, sans inscription, sans filigrane, sans publicité et sans limite, y compris pour un usage commercial.",
+      "q4": "PNG ou SVG ?",
+      "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG reste net à toutes les tailles : idéal pour les imprimeurs et les grands formats."
     }
   },
-  "tool": {
-    "label": "Votre texte",
-    "placeholder": "Tapez ou collez votre texte ici…",
-    "local": "Fonctionne dans votre navigateur : votre texte n’est jamais envoyé.",
-    "clear": "Effacer",
-    "stats": {
-      "characters": "Caractères",
-      "charactersNoSpaces": "Sans espaces",
-      "words": "Mots",
-      "lines": "Lignes"
+  "generator": {
+    "label": "Générateur de QR code",
+    "typesLabel": "Que doit ouvrir le code ?",
+    "types": {
+      "url": "Lien",
+      "text": "Texte",
+      "wifi": "Wi-Fi",
+      "vcard": "Contact"
+    },
+    "url": {
+      "label": "Site web ou lien",
+      "placeholder": "exemple.fr/menu",
+      "hint": "https:// est ajouté si vous l’oubliez."
+    },
+    "text": {
+      "label": "Votre texte",
+      "placeholder": "Tapez le texte à mettre dans le code…"
+    },
+    "wifi": {
+      "ssid": "Nom du réseau",
+      "password": "Mot de passe",
+      "security": "Sécurité",
+      "securityWpa": "WPA, WPA2 ou WPA3 (la plupart des réseaux)",
+      "securityWep": "WEP (anciens réseaux)",
+      "securityNone": "Aucune (réseau ouvert)",
+      "hidden": "Réseau masqué",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "privacy": "Votre mot de passe Wi-Fi ne quitte jamais votre appareil."
+    },
+    "vcard": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "organization": "Entreprise",
+      "title": "Fonction",
+      "mobile": "Téléphone mobile",
+      "workPhone": "Téléphone professionnel",
+      "email": "E-mail",
+      "website": "Site web",
+      "address": "Adresse",
+      "street": "Rue",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "country": "Pays",
+      "note": "Note"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Remplissez le formulaire pour créer votre code.",
+      "INVALID_URL": "Saisissez un lien valide, comme exemple.fr.",
+      "MISSING_SSID": "Saisissez le nom du réseau.",
+      "MISSING_PASSWORD": "Saisissez le mot de passe, ou choisissez un réseau ouvert.",
+      "MISSING_NAME": "Saisissez un nom ou une entreprise.",
+      "CONTENT_TOO_LONG": "Trop de contenu pour un seul QR code. Raccourcissez-le, ou mettez plutôt un lien vers une page.",
+      "INVALID_COLOR": "Cette couleur n’est pas valide."
+    },
+    "preview": {
+      "blank": "Votre QR code apparaît ici pendant que vous tapez.",
+      "static": "Code statique : il marche pour toujours, même hors ligne.",
+      "size": "{size} × {size} modules",
+      "label": {
+        "url": "QR code vers {value}",
+        "text": "QR code contenant le texte : {value}",
+        "wifi": "QR code du réseau Wi-Fi {value}",
+        "vcard": "QR code de la fiche contact de {value}"
+      }
+    },
+    "download": {
+      "png": "Télécharger en PNG",
+      "svg": "Télécharger en SVG",
+      "done": "Téléchargé",
+      "error": "Le téléchargement a échoué. Réessayez.",
+      "local": "Créé sur votre appareil : rien n’est envoyé."
     }
   },
   "cloud": {
-    "soon": "Les fonctions serveur arrivent bientôt. Tout ce qui se trouve sur cette page fonctionne sur votre appareil.",
-    "run": "Vérifier sur le serveur",
-    "running": "Vérification…",
-    "result": "Décompte du serveur : {count, plural, one {# caractère} other {# caractères}}",
-    "error": "Le serveur est injoignable. Réessayez plus tard."
+    "soon": "Les codes dynamiques (changer le lien après impression) et les statistiques de scan arrivent bientôt. Les codes créés ici sont statiques et marchent pour toujours."
   },
   "notFound": {
     "title": "Page introuvable",

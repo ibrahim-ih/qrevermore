@@ -2,8 +2,8 @@ import { Clock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 /**
- * Shown while server features are off (NEXT_PUBLIC_CLOUD_ENABLED=false, lib/flags.ts): says they
- * are coming, and that nothing leaves the device in the meantime.
+ * Says that dynamic codes and scan statistics are coming, and that the codes made today are
+ * static and work forever. Shown until the server features ship (NEXT_PUBLIC_CLOUD_ENABLED).
  */
 export function CloudNotice() {
   const t = useTranslations();

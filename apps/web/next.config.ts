@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Workspace packages ship TypeScript source.
-  transpilePackages: ['@qrevermore/types'],
+  transpilePackages: ['@qrevermore/types', '@qrevermore/qr'],
   // `next dev` only (an export has no server): the same headers as _headers, and English pages
   // without prefix like on Pages.
   ...(dev && {

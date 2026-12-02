@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-import { CLOUD } from './flags.ts';
-
 /** JSON-LD blocks of a page, flattened. */
 function jsonLd(html: string) {
   return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(
@@ -17,15 +15,15 @@ test.describe('without JavaScript', () => {
 
   test('the home page is complete as static HTML', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('QRevermore — Free online character counter');
+    await expect(page).toHaveTitle('QRevermore — Free QR codes that never expire');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Count characters, words and lines',
+      'Free QR codes that work forever',
     );
-    await expect(page.getByRole('textbox', { name: 'Your text' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Website or link' })).toBeVisible();
     for (const h2 of ['How does it work?', 'Frequently asked questions']) {
       await expect(page.getByRole('heading', { level: 2, name: h2 })).toBeVisible();
     }
-    await expect(page.getByText('Is my text sent anywhere?')).toBeVisible();
+    await expect(page.getByText('Do these QR codes expire?')).toBeVisible();
   });
 
   test('pages link to each other with plain links (crawlable)', async ({ page }) => {
@@ -60,7 +58,7 @@ test('every page has valid structured data, a canonical URL and its alternates',
 
 test('translated pages are written in their language, with every alternate', async ({ page }) => {
   await page.goto('/fr');
-  await expect(page).toHaveTitle('QRevermore — Compteur de caractères gratuit en ligne');
+  await expect(page).toHaveTitle('QRevermore — QR codes gratuits qui n’expirent jamais');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.getByRole('heading', { level: 2, name: 'Questions fréquentes' })).toBeVisible();
   for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {
@@ -78,22 +76,12 @@ test('unknown pages are 404 in their language', async ({ page, request }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seite nicht gefunden');
 });
 
-test('the tool counts as you type, and says where it runs', async ({ page }) => {
+test('the home page says the codes are free, static and private', async ({ page }) => {
   await page.goto('/');
-  const box = page.getByRole('textbox', { name: 'Your text' });
-  await box.fill('Hello big\nworld 👍');
-  await expect(page.locator('[data-stat="characters"]')).toHaveText('17');
-  await expect(page.locator('[data-stat="charactersNoSpaces"]')).toHaveText('14');
-  await expect(page.locator('[data-stat="words"]')).toHaveText('4');
-  await expect(page.locator('[data-stat="lines"]')).toHaveText('2');
-  await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(box).toHaveValue('');
-  await expect(page.locator('[data-stat="words"]')).toHaveText('0');
-  await expect(page.getByText('Runs in your browser: your text is never sent.')).toBeVisible();
-  await expect(page.getByText(/Server features are coming soon/)).toHaveCount(CLOUD ? 0 : 1);
-  await expect(page.getByRole('button', { name: 'Check on the server' })).toHaveCount(
-    CLOUD ? 1 : 0,
-  );
+  await expect(
+    page.getByText('Made on your device: nothing is uploaded.').filter({ visible: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/Dynamic codes .* are coming soon/)).toBeVisible();
 });
 
 test('staging is never indexed', async ({ request }) => {

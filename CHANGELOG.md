@@ -9,3 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Project setup: workspace, web app, API skeleton, CI, languages, SEO, legal pages.
+- QR engine (`packages/qr`): payload builders for links, text, Wi-Fi and vCard, SVG rendering
+  and PNG export, all in the browser.
+- QR generator on the home page: type picker, one form per type, live preview, PNG and SVG
+  downloads, in six languages.

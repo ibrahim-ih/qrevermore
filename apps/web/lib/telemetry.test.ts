@@ -13,7 +13,7 @@ const page = {
 };
 
 describe('analytics requests', () => {
-  const event = { name: 'tool_used', props: { tool: 'char-counter' } } as const;
+  const event = { name: 'qr_downloaded', props: { type: 'wifi', format: 'png' } } as const;
 
   it('are off until a provider, host and site are set', () => {
     expect(analyticsEnabled({ provider: '', host: '', site: '' })).toBe(false);
@@ -36,8 +36,8 @@ describe('analytics requests', () => {
       hostname: 'example.com',
       url: '/fr/privacy',
       referrer: 'https://www.google.com/search',
-      name: 'tool_used',
-      data: { tool: 'char-counter' },
+      name: 'qr_downloaded',
+      data: { type: 'wifi', format: 'png' },
     });
     expect(request?.init.credentials).toBeUndefined();
   });

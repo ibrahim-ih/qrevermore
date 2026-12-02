@@ -31,14 +31,26 @@ test('keyboard users can skip to the content and open the language menu', async 
   await expect(summary).toBeFocused();
 });
 
-test('the tool with text in it has no accessibility violations (RTL)', async ({ page }) => {
+test('the generator with an error, then a code, has no accessibility violations (RTL)', async ({
+  page,
+}) => {
+  const audit = async () => {
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(
+      results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
+    ).toEqual([]);
+  };
   await page.goto('/ar');
-  await page.getByRole('textbox', { name: 'نصّك' }).fill('مرحبا بالعالم');
-  await expect(page.locator('[data-stat="words"]')).toHaveText('2');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(
-    results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
-  ).toEqual([]);
+  await page.getByRole('radio', { name: 'Wi-Fi' }).check();
+  await page.getByRole('textbox', { name: 'اسم الشبكة' }).fill('بيت');
+  const password = page.getByLabel('كلمة المرور', { exact: true });
+  await password.focus();
+  await password.blur();
+  await expect(page.getByText('أدخل كلمة المرور، أو اختر شبكة مفتوحة.')).toHaveCount(2);
+  await audit();
+  await password.fill('كلمة سر');
+  await expect(page.getByTestId('qr-preview')).toBeVisible();
+  await audit();
 });

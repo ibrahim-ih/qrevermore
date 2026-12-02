@@ -15,3 +15,12 @@
 :lang(ar) {
   --font-sans: var(--font-noto-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Small screens: the generator's preview sticks at the top and its download bar at the bottom.
+   Keep its fields clear of both when they get focus or are scrolled to (WCAG 2.4.11, focus not
+   obscured). */
+@media (width < 64rem) {
+  [data-generator] :is(input, select, textarea, button) {
+    scroll-margin-block: 10rem 7.5rem;
+  }
+}

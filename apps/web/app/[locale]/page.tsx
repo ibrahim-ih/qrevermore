@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { CharCounter } from '@/components/CharCounter.tsx';
+import { CloudNotice } from '@/components/CloudNotice.tsx';
+import { Generator } from '@/components/generator/Generator.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
@@ -24,10 +25,10 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
   const steps = [t('home.how.step1'), t('home.how.step2'), t('home.how.step3')];
-  const faq = [1, 2, 3].map((n) => ({ q: t(`home.faq.q${n}`), a: t(`home.faq.a${n}`) }));
+  const faq = [1, 2, 3, 4].map((n) => ({ q: t(`home.faq.q${n}`), a: t(`home.faq.a${n}`) }));
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:py-10">
+    <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-4 py-6 sm:py-10">
       <JsonLd
         data={[
           webApplication(locale as Locale, '/', BRAND.name, t('metadata.description')),
@@ -43,8 +44,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           {t('home.hero.free')}
         </p>
       </div>
-      <CharCounter />
-      <div className="mt-10 flex w-full flex-col gap-10">
+      <Generator />
+      <div className="mt-6 flex w-full max-w-3xl flex-col gap-10">
+        <CloudNotice />
         <Section id="how-it-works" title={t('home.how.title')}>
           <ol className="flex list-decimal flex-col gap-2 ps-5">
             {steps.map((step) => (

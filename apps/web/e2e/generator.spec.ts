@@ -128,7 +128,7 @@ test('a contact card scans as a vCard', async ({ page }) => {
 
 test('Arabic text scans back in Arabic, on the Arabic page', async ({ page }) => {
   await page.goto('/ar');
-  await page.getByRole('radio', { name: 'نص' }).check();
+  await page.getByRole('radio', { name: 'نص', exact: true }).check();
   await page.getByRole('textbox', { name: 'نصّك' }).fill('مرحبا بكم');
   await expect(page.getByTestId('qr-preview')).toBeVisible();
   const pending = page.waitForEvent('download');

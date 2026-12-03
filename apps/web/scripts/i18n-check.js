@@ -28,6 +28,7 @@ const DYNAMIC_PREFIXES = [
   'generator.customize.advanced.ec',
   'generator.scan.issue.',
   'generator.scan.fix.',
+  'generator.customize.frame.cta.',
   'generator.errors.',
   'generator.preview.label.',
   'home.faq.q',

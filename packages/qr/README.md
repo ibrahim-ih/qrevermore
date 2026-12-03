@@ -11,14 +11,14 @@ const png = await svgToPng(svg, 1024); // browser only
 const name = qrFileName(content, 'png'); // qrevermore-wifi-home.png
 ```
 
-| Module        | Role                                                                                        |
-| ------------- | ------------------------------------------------------------------------------------------- |
-| `payload/`    | One builder per content type (URL, text, Wi-Fi, vCard 3.0) and `buildPayload()`             |
-| `encode.ts`   | Payload → module matrix with [`uqr`](https://github.com/unjs/uqr), error correction L/M/Q/H |
-| `svg.ts`      | Matrix → SVG: colors, eye color, quiet zone (2–8), size, accessible name                    |
-| `png.ts`      | SVG → PNG blob through a canvas (64–4096 px)                                                |
-| `filename.ts` | `qrevermore-<type>-<slug>.<ext>`                                                            |
-| `errors.ts`   | `QrError` with a code the UI translates                                                     |
+| Module        | Role                                                                                                     |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| `payload/`    | One builder per content type (URL, text, Wi-Fi, vCard 3.0, email, SMS, phone, WhatsApp, location, event) |
+| `encode.ts`   | Payload → module matrix with [`uqr`](https://github.com/unjs/uqr), error correction L/M/Q/H              |
+| `svg.ts`      | Matrix → SVG: colors, eye color, quiet zone (2–8), size, accessible name                                 |
+| `png.ts`      | SVG → PNG blob through a canvas (64–4096 px)                                                             |
+| `filename.ts` | `qrevermore-<type>-<slug>.<ext>`                                                                         |
+| `errors.ts`   | `QrError` with a code the UI translates                                                                  |
 
 Text outside the QR numeric and alphanumeric sets is stored as UTF-8 bytes (no ECI header), which
 phone cameras read correctly for Arabic, accents and emoji.

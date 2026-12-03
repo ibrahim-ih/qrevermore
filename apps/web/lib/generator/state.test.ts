@@ -79,3 +79,39 @@ describe('contentOf', () => {
     });
   });
 });
+
+describe('new content types', () => {
+  it('maps each form to engine content', () => {
+    const state = {
+      ...INITIAL_STATE,
+      email: { to: 'a@b.co', subject: 'Hi', body: '' },
+      whatsapp: { number: '+33 6', message: 'x' },
+      location: { query: 'Paris', format: 'geo' as const },
+    };
+    expect(contentOf({ ...state, type: 'email' })).toEqual({
+      type: 'email',
+      to: 'a@b.co',
+      subject: 'Hi',
+      body: '',
+    });
+    expect(contentOf({ ...state, type: 'whatsapp' })).toMatchObject({
+      type: 'whatsapp',
+      number: '+33 6',
+    });
+    expect(contentOf({ ...state, type: 'location' })).toEqual({
+      type: 'location',
+      query: 'Paris',
+      format: 'geo',
+    });
+    expect(contentOf({ ...state, type: 'phone' })).toEqual({ type: 'phone', number: '' });
+    expect(contentOf({ ...state, type: 'sms' })).toEqual({ type: 'sms', number: '', message: '' });
+    expect(contentOf({ ...state, type: 'event' })).toMatchObject({ type: 'event', allDay: false });
+  });
+
+  it('ignores options when deciding whether a form is blank', () => {
+    expect(isBlank({ ...INITIAL_STATE, type: 'location' })).toBe(true);
+    expect(
+      isBlank({ ...INITIAL_STATE, type: 'event', event: { ...INITIAL_STATE.event, allDay: true } }),
+    ).toBe(true);
+  });
+});

@@ -84,6 +84,7 @@ await writeFile(
       exclude: [
         '/_next/*',
         '/icons/*',
+        '/og/*',
         ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).flatMap((l) => [`/${l}`, `/${l}/*`]),
         ...files.map((f) => `/${f}`),
       ],

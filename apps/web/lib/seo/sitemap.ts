@@ -1,3 +1,5 @@
+import { CONTENT_TYPES } from '@qrevermore/qr';
+
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 
 import { localizedPath } from '../alternates.ts';
@@ -13,7 +15,7 @@ export interface SitemapPage {
 }
 
 /** Last change to the home page content. Update it with the content. */
-export const SITE_UPDATED = '2026-12-02';
+export const SITE_UPDATED = '2026-12-03';
 
 /**
  * Every indexable page and the languages it exists in. Add your pages here; a page that exists
@@ -22,6 +24,12 @@ export const SITE_UPDATED = '2026-12-02';
 export async function sitemapPages(): Promise<SitemapPage[]> {
   const pages: SitemapPage[] = [
     { path: '/', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
+    ...CONTENT_TYPES.map((type) => ({
+      path: `/${type}`,
+      locales: [...LOCALE_CODES],
+      lastModified: SITE_UPDATED,
+    })),
+    { path: '/contact', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
     ...['/privacy', '/terms', '/legal'].map((path) => ({
       path,
       locales: [...LOCALE_CODES],

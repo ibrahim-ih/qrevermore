@@ -27,7 +27,8 @@
     "legal": "Aviso legal",
     "legalNav": "Información legal",
     "tagline": "{name} · Códigos QR gratis que funcionan para siempre, hechos en tu navegador.",
-    "github": "Código fuente"
+    "github": "Código fuente",
+    "contact": "Contacto"
   },
   "home": {
     "hero": {
@@ -335,5 +336,18 @@
       "description": "Editor, alojamiento y contacto de {name}, según exige la ley francesa.",
       "intro": "La ley francesa exige este aviso. Está redactado en francés, el idioma de la ley que aplica."
     }
+  },
+  "contact": {
+    "title": "Contacto",
+    "description": "¿Una pregunta, una idea o un código QR que no funciona? Escríbenos por correo o informa de un error en GitHub. Respondemos a todos los mensajes.",
+    "h1": "Contacto",
+    "intro": "¿Una pregunta, una idea o un código QR que no se escanea? Leemos todos los mensajes y respondemos lo antes posible.",
+    "emailTitle": "Por correo",
+    "emailText": "Escríbenos a {email}. Cuéntanos qué has probado y, si es un problema de escaneo, qué móvil usaste.",
+    "emailButton": "Escribir un correo",
+    "issuesTitle": "Errores e ideas",
+    "issuesText": "{name} es de código abierto. Puedes informar de un error o proponer una función públicamente en GitHub.",
+    "issuesButton": "Abrir una issue en GitHub",
+    "privacy": "Tu correo solo se usa para responderte y nunca se comparte. No envíes el contenido de tus códigos QR si es privado: nunca necesitamos tu contraseña wifi."
   }
 }

@@ -27,7 +27,8 @@
     "legal": "Impressum",
     "legalNav": "Rechtliches",
     "tagline": "{name} · Kostenlose QR-Codes, die für immer funktionieren, erstellt in Ihrem Browser.",
-    "github": "Quellcode"
+    "github": "Quellcode",
+    "contact": "Kontakt"
   },
   "home": {
     "hero": {
@@ -335,5 +336,18 @@
       "description": "Herausgeber, Hosting und Kontakt von {name}, wie es das französische Recht verlangt.",
       "intro": "Das französische Recht schreibt diese Angaben vor. Sie sind auf Französisch verfasst, in der Sprache des Gesetzes, dem sie folgen."
     }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Eine Frage, eine Idee oder ein QR-Code, der nicht funktioniert? Schreiben Sie uns per E-Mail oder melden Sie einen Fehler auf GitHub.",
+    "h1": "Kontakt",
+    "intro": "Eine Frage, eine Idee oder ein QR-Code, der sich nicht scannen lässt? Wir lesen jede Nachricht und antworten so schnell wie möglich.",
+    "emailTitle": "Per E-Mail",
+    "emailText": "Schreiben Sie uns an {email}. Sagen Sie uns, was Sie versucht haben, und bei Scanproblemen, welches Handy Sie genutzt haben.",
+    "emailButton": "E-Mail schreiben",
+    "issuesTitle": "Fehler und Ideen",
+    "issuesText": "{name} ist Open Source. Fehler und Wünsche können Sie öffentlich auf GitHub melden.",
+    "issuesButton": "Issue auf GitHub eröffnen",
+    "privacy": "Ihre E-Mail dient nur dazu, Ihnen zu antworten, und wird nie weitergegeben. Senden Sie keine privaten QR-Inhalte: Ihr WLAN-Passwort brauchen wir nie."
   }
 }

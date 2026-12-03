@@ -27,7 +27,8 @@
     "legal": "Mentions légales",
     "legalNav": "Informations légales",
     "tagline": "{name} · Des QR codes gratuits qui marchent pour toujours, créés dans votre navigateur.",
-    "github": "Code source"
+    "github": "Code source",
+    "contact": "Contact"
   },
   "home": {
     "hero": {
@@ -335,5 +336,18 @@
       "description": "Éditeur, hébergeur et contact de {name}, conformément à la loi française.",
       "intro": "Ces mentions sont exigées par la loi française."
     }
+  },
+  "contact": {
+    "title": "Nous contacter",
+    "description": "Une question, une idée ou un QR code qui ne marche pas ? Écrivez-nous par e-mail ou signalez un bug sur GitHub. Nous répondons à chaque message.",
+    "h1": "Nous contacter",
+    "intro": "Une question, une idée ou un QR code qui ne se scanne pas ? Nous lisons chaque message et répondons dès que possible.",
+    "emailTitle": "Par e-mail",
+    "emailText": "Écrivez-nous à {email}. Dites-nous ce que vous avez essayé et, pour un problème de scan, le téléphone utilisé.",
+    "emailButton": "Écrire un e-mail",
+    "issuesTitle": "Bugs et idées",
+    "issuesText": "{name} est open source. Vous pouvez signaler un bug ou proposer une fonctionnalité publiquement sur GitHub.",
+    "issuesButton": "Ouvrir une issue sur GitHub",
+    "privacy": "Votre e-mail sert uniquement à vous répondre et n’est jamais partagé. N’envoyez pas le contenu de vos QR codes s’il est privé : nous n’avons jamais besoin de votre mot de passe Wi-Fi."
   }
 }

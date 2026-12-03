@@ -27,3 +27,13 @@ All notable changes to this project are documented here. The format follows
   structured data and its own Open Graph image, and a contact page.
 - Four guides in six languages: print size, colors that scan, static vs dynamic codes, Wi-Fi
   QR code security.
+
+### Changed
+
+- Privacy policy and terms describe the QR generator: codes made on the device, local history,
+  design links, the exact analytics events, no codes leading to scams.
+
+### Security
+
+- Stricter content security policy (no WebAssembly, workers or media) and a documented review
+  (`docs/security.md`).

@@ -4,7 +4,7 @@ const de: LegalContent = {
   privacy: {
     title: 'Datenschutzerklärung',
     description:
-      'Was {name} mit deinen Daten macht: Das Tool läuft auf deinem Gerät, Serverfunktionen löschen Ergebnisse nach einer Stunde, ein Cookie, kein Tracking.',
+      'Was {name} mit deinen Daten macht: QR-Codes entstehen auf deinem Gerät, nichts wird an uns gesendet, ein Funktions-Cookie, kein Tracking.',
     intro:
       '{name} hat keine Konten, fragt nach keiner E-Mail-Adresse und verkauft nichts. Hier steht genau, was mit deinen Eingaben geschieht und welche wenigen Daten der Dienst zum Betrieb braucht. {name} ist ein privates, nicht kommerzielles Open-Source-Projekt; der Code ist öffentlich unter {repo}.',
     sections: [
@@ -34,12 +34,13 @@ const de: LegalContent = {
         body: [
           '{name} verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist rein funktional, deshalb gibt es kein Cookie-Banner. Es gibt keine Werbe- oder Tracking-Cookies.',
           'Dein Browser speichert außerdem dein helles oder dunkles Design, nur auf deinem Gerät. Du kannst es jederzeit in den Browsereinstellungen löschen. Dort bleiben auch die 10 zuletzt heruntergeladenen Codes, damit du sie wieder öffnen kannst; sie verlassen nie dein Gerät, und die Schaltfläche „Verlauf löschen“ entfernt sie.',
+          'Wenn du einen Link zu einem Design kopierst, stehen Inhalt und Stil hinter dem # der Adresse. Browser senden diesen Teil nie an einen Server, und der Link lässt WLAN-Passwörter und Logos weg.',
         ],
       },
       {
         heading: 'Reichweitenmessung und Fehlerberichte',
         body: [
-          'Wir können Seitenaufrufe und die Nutzung von Funktionen (zum Beispiel „das Tool wurde verwendet“) mit einem Analysedienst zählen, der keine Cookies setzt, keine IP-Adressen speichert und uns nur zusammengefasste Zahlen liefert. Deine Eingaben und alles, was dich identifizieren könnte, werden nie übertragen.',
+          'Wir zählen Seitenaufrufe und einige anonyme Ereignisse mit einem Analysedienst ohne Cookies, der keine IP-Adressen speichert und uns nur zusammengefasste Zahlen liefert: den gewählten Codetyp, einen Download (mit Format, ob ein Logo dabei ist und dem verwendeten Stil), einen Code, der eventuell nicht scannbar ist (mit Grund), und einen Sprachwechsel. Der Inhalt deiner Codes, dein Logo und alles, was dich identifizieren könnte, werden nie gesendet.',
           'Tritt auf der Website oder dem Server ein Fehler auf, kann ein technischer Bericht (Fehler, Seite, Browserversion) an unseren Dienst zur Fehlerüberwachung gesendet werden, damit wir ihn beheben können. Diese Berichte enthalten nichts von deinen Eingaben und keine IP-Adresse.',
         ],
       },
@@ -68,9 +69,9 @@ const de: LegalContent = {
   terms: {
     title: 'Nutzungsbedingungen',
     description:
-      'Die Regeln für {name}: ein kostenloses Tool ohne Konto, deine Rechte an deinen Inhalten, faire Nutzung des Servers und unsere Grenzen.',
+      'Die Regeln für {name}: ein kostenloser QR-Code-Generator ohne Konto, deine Rechte an deinen Codes, faire Nutzung und unsere Grenzen.',
     intro:
-      '{name} ist ein kostenloses Online-Tool ohne Konto und ohne Abo. Wenn du es nutzt, akzeptierst du diese bewusst einfach gehaltenen Bedingungen.',
+      '{name} ist ein kostenloser Online-QR-Code-Generator ohne Konto und ohne Abo. Mit der Nutzung akzeptierst du diese einfachen Bedingungen.',
     sections: [
       {
         heading: 'Der Dienst',
@@ -92,6 +93,7 @@ const de: LegalContent = {
           {
             list: [
               'rechtswidrige oder fremde Rechte verletzende Inhalte verarbeiten;',
+              'Codes erstellen, die zu Betrug, Schadsoftware, Phishing oder anderen schädlichen Inhalten führen;',
               'die Grenzen umgehen, den Server überlasten oder Anfragen massenhaft automatisieren;',
               'den Dienst, seine Sicherheit oder die Daten anderer angreifen.',
             ],
@@ -103,6 +105,7 @@ const de: LegalContent = {
         heading: 'Keine Gewährleistung',
         body: [
           'Wir geben unser Bestes für genaue und zuverlässige Ergebnisse, aber der Dienst wird so bereitgestellt, wie er ist, ohne Gewähr für Verfügbarkeit oder Ergebnisse.',
+          'Jeder Code wird vor dem Download auf deinem Gerät nachgelesen, aber Handys und Scanner-Apps sind verschieden: Teste deinen Code auf einigen Handys, bevor du ihn in großer Zahl druckst.',
           'Soweit gesetzlich zulässig, haften wir nicht für mittelbare Schäden, Datenverluste oder entgangenen Gewinn aus der Nutzung des Dienstes. Deine Rechte als Verbraucher bleiben von diesen Bedingungen unberührt.',
         ],
       },
@@ -122,24 +125,25 @@ const de: LegalContent = {
   },
   local: {
     privacy: {
-      0: [
-        'Das Tool läuft vollständig in deinem Browser: Was du eintippst oder öffnest, wird auf deinem Gerät verarbeitet und nie an uns gesendet. Es wird nichts hochgeladen, also gibt es für uns nichts zu speichern, anzusehen oder zu löschen.',
-        'Funktionen, die einen Server bräuchten, sind als „bald verfügbar“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
+      '0': [
+        'QR-Codes entstehen vollständig in deinem Browser. Links, Texte, WLAN-Passwörter, Kontaktdaten und Logos, die du eingibst, werden auf deinem Gerät verarbeitet und nie an uns gesendet. Auch Logos werden auf deinem Gerät in ein Bild umgewandelt. Nichts wird hochgeladen, also gibt es für uns nichts zu speichern, anzusehen oder zu löschen.',
+        'Die Codes sind statisch: Was du eingibst, steckt im Code selbst, ohne Weiterleitung. Das Scannen deiner Codes läuft nie über uns, und wir sehen nicht, wer sie scannt.',
+        'Funktionen, die einen Server bräuchten (nach dem Druck änderbare Codes, Scan-Statistiken), sind als „bald verfügbar“ angekündigt, und bis dahin wird nichts irgendwohin gesendet.',
       ],
-      1: [
+      '1': [
         '{name} hat keinen Server, der deine Eingaben empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten auszuliefern und vor Angriffen zu schützen.',
       ],
-      5: [
+      '5': [
         'Nach der DSGVO beruhen Statistiken und Fehlerberichte auf unserem berechtigten Interesse an einem zuverlässigen Dienst. Deine Eingaben im Tool verarbeiten wir nie.',
         'Da wir weder Konten noch Profile führen, haben wir nichts, was dich identifiziert. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Du kannst dich auch bei deiner Datenschutzbehörde beschweren (in Frankreich bei der CNIL).',
       ],
     },
     terms: {
-      0: [
-        '{name} läuft in deinem Browser. Der Dienst ist kostenlos, ohne Registrierung, ohne Werbung, ohne kostenpflichtige Optionen und ohne Limit.',
-        'Funktionen, die einen Server brauchen, folgen bald.',
+      '0': [
+        '{name} erstellt QR-Codes in deinem Browser. Er ist kostenlos, ohne Anmeldung, Werbung, Wasserzeichen oder kostenpflichtige Optionen und ohne Limit.',
+        'Nach dem Druck änderbare Codes und Scan-Statistiken kommen bald.',
       ],
-      1: [
+      '1': [
         'Alle Rechte an deinen Eingaben bleiben bei dir, wir beanspruchen keine. Du bist dafür verantwortlich, sie verwenden zu dürfen. Deine Inhalte bleiben auf deinem Gerät: Wir erhalten sie nie.',
       ],
     },

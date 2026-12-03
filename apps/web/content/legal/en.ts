@@ -4,7 +4,7 @@ const en: LegalContent = {
   privacy: {
     title: 'Privacy policy',
     description:
-      'How {name} handles your data: the tool runs on your device, optional server features delete results within an hour, one functional cookie, no tracking.',
+      'How {name} handles your data: QR codes are made on your device, nothing you enter is sent to us, one functional cookie, no tracking, no account.',
     intro:
       '{name} has no accounts, asks for no email address and sells nothing. This page explains exactly what happens to what you enter and to the little data the service needs to run. {name} is a personal, non-commercial open-source project; its code is public at {repo}.',
     sections: [
@@ -34,12 +34,13 @@ const en: LegalContent = {
         body: [
           '{name} uses one cookie, NEXT_LOCALE, and only if you choose a language with the language button. It remembers that choice for one year. It is strictly functional, which is why there is no cookie banner. There are no advertising or tracking cookies.',
           'Your browser also keeps your light or dark theme on your device only. You can clear it at any time from your browser settings. The last 10 codes you download are also kept there, so you can reopen them; they never leave your device, and the “Clear history” button removes them.',
+          'When you copy a link to a design, the content and style are written after the # in the address. Browsers never send that part to any server, and the link leaves out Wi-Fi passwords and logos.',
         ],
       },
       {
         heading: 'Audience measurement and error reports',
         body: [
-          'We may count page visits and the use of features (for example “the tool was used”) with an analytics service that uses no cookies, does not store IP addresses and gives us only aggregated numbers. What you enter in the tool and anything that could identify you are never sent.',
+          'We count page visits and a few anonymous events with an analytics service that uses no cookies, does not store IP addresses and gives us only aggregated numbers: the type of code chosen, a download (with its format, whether it has a logo and the style used), a code that may not scan (with the reason) and a language change. What you put in your codes, your logo and anything that could identify you are never sent.',
           'When the site or the server hits an error, a technical report (the error, the page, the browser version) may be sent to our error monitoring service so we can fix it. These reports contain nothing you entered and no IP address.',
         ],
       },
@@ -68,9 +69,9 @@ const en: LegalContent = {
   terms: {
     title: 'Terms of use',
     description:
-      'The rules for using {name}: a free tool with no account, your rights over your content, fair use of the server and our limits.',
+      'The rules for using {name}: a free QR code generator with no account, your rights over your codes, fair use and our limits.',
     intro:
-      '{name} is a free online tool, without account or subscription. By using it, you accept these simple terms.',
+      '{name} is a free online QR code generator, without account or subscription. By using it, you accept these simple terms.',
     sections: [
       {
         heading: 'The service',
@@ -92,6 +93,7 @@ const en: LegalContent = {
           {
             list: [
               'process content that is illegal or infringes someone else’s rights;',
+              'make codes that lead to scams, malware, phishing or other harmful content;',
               'try to get around the limits, overload the server or automate requests at scale;',
               'attack the service, its security or other people’s data.',
             ],
@@ -103,6 +105,7 @@ const en: LegalContent = {
         heading: 'No warranty',
         body: [
           'We do our best to give accurate and reliable results, but the service is provided as it is, without any warranty of availability or results.',
+          'Every code is read back on your device before you download it, but phones and reader apps differ: test your code on a few phones before printing it in quantity.',
           'To the extent permitted by law, we cannot be held liable for indirect damage, loss of data or loss of profit resulting from the use of the service. Nothing in these terms limits the rights you have as a consumer.',
         ],
       },
@@ -122,24 +125,25 @@ const en: LegalContent = {
   },
   local: {
     privacy: {
-      0: [
-        'The tool runs entirely in your browser: what you type or open is processed on your device and never sent to us. Nothing is uploaded, so there is nothing for us to store, look at or delete.',
-        'Features that would need a server are announced as coming soon, and nothing is sent anywhere in the meantime.',
+      '0': [
+        'QR codes are made entirely in your browser. The links, texts, Wi-Fi passwords, contact details and logos you enter are processed on your device and never sent to us. Logos are turned into an image on your device too. Nothing is uploaded, so there is nothing for us to store, look at or delete.',
+        'The codes are static: what you enter is inside the code itself, not behind a redirect. Scanning one of your codes never goes through us, and we can’t see who scans it.',
+        'Features that would need a server (codes you can edit after printing, scan statistics) are announced as coming soon, and nothing is sent anywhere in the meantime.',
       ],
-      1: [
+      '1': [
         '{name} has no server that receives what you enter. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',
       ],
-      5: [
+      '5': [
         'Under the GDPR, statistics and error reports are based on our legitimate interest in running a reliable service. What you enter in the tool is never processed by us.',
         'Since we keep no account and no personal profile, we hold nothing that identifies you. You still have the right to access, correct or erase your data, and to object to its processing: write to {email}. You can also lodge a complaint with your data protection authority (in France, the CNIL).',
       ],
     },
     terms: {
-      0: [
-        '{name} runs in your browser. It is offered free of charge, without registration, advertising or paid options, and without limits.',
-        'Features that need a server are coming soon.',
+      '0': [
+        '{name} makes QR codes in your browser. It is offered free of charge, without registration, advertising, watermark or paid options, and without limits.',
+        'Codes you can edit after printing and scan statistics are coming soon.',
       ],
-      1: [
+      '1': [
         'You keep every right over what you enter in the tool, and we claim none. You are responsible for having the right to use it. Your content stays on your device: we never receive it.',
       ],
     },

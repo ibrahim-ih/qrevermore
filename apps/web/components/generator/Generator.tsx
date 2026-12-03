@@ -4,7 +4,15 @@ import { type QrContent, type QrContentType, renderSvg } from '@qrevermore/qr';
 import { ChevronDown, Palette } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import { track } from '@/lib/analytics.ts';
 import { errorCorrectionOf, svgOptionsOf } from '@/lib/generator/design.ts';
@@ -70,6 +78,8 @@ const CustomizePanel = dynamic(() => import('./customize/CustomizePanel.tsx'), {
   ssr: false,
   loading: () => <div className="h-40" aria-hidden="true" />,
 });
+
+const noSubscribe = () => () => {};
 
 /** The preview follows the typing after this pause, so it doesn't flicker on every key. */
 const PREVIEW_DELAY_MS = 150;
@@ -165,6 +175,12 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
   }
 
   const formProps = { onBlurField, errorFor };
+  // False in the static HTML, true once React runs: tests and styles can wait for it.
+  const interactive = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
 
   // A design link (#d=…) opens the generator on that design, then leaves a clean address.
   useEffect(() => {
@@ -209,6 +225,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     <>
       <section
         data-generator
+        data-interactive={interactive || undefined}
         aria-label={t('generator.label')}
         className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
       >

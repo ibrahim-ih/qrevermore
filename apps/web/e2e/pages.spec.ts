@@ -43,6 +43,8 @@ test.describe('type pages without JavaScript', () => {
 
 test('the generator on a type page starts on that type', async ({ page }) => {
   await page.goto('/fr/event');
+  // Typing before the page is interactive would be lost on slow machines.
+  await page.locator('[data-generator][data-interactive]').waitFor();
   await expect(page.getByRole('radio', { name: 'Événement' })).toBeChecked();
   await page.getByRole('textbox', { name: 'Nom de l’événement' }).fill('Soirée');
   await page.getByLabel('Début').fill('2026-12-24T19:30');

@@ -17,3 +17,5 @@ All notable changes to this project are documented here. The format follows
   sign), app icons, paper-like preview card, light and dark themes.
 - Customize panel: eight presets, colors with a contrast check, logo upload or built-in icons
   (rasterized on the device), dot and corner shapes, error correction, margin and PNG size.
+- Scan check: every code is read back on the device; designs that may not scan get a warning
+  and a one-click fix that is verified to work.

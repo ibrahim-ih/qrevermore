@@ -211,6 +211,24 @@
         "pngSize": "PNG-Größe",
         "pngSizeValue": "{size} × {size} px"
       }
+    },
+    "scan": {
+      "ok": "Geprüft: Der Code ist scannbar.",
+      "issue": {
+        "unreadable": "Handys können dieses Design eventuell nicht lesen.",
+        "lowContrast": "Geringer Kontrast: Manche Handys tun sich schwer damit.",
+        "inverted": "Helle Punkte auf dunklem Grund: Manche ältere Scanner können das nicht lesen."
+      },
+      "fix": {
+        "swapColors": "Farben tauschen",
+        "darkerDots": "Dunklere Farben verwenden",
+        "logoPlate": "Fläche hinter das Logo legen",
+        "smallerLogo": "Logo verkleinern",
+        "widerMargin": "Rand vergrößern",
+        "roundedDots": "Abgerundete Punkte verwenden",
+        "all": "Mit einem Klick beheben"
+      },
+      "noFix": "Versuchen Sie dunklere Punkte, einen helleren Hintergrund oder ein kleineres Logo."
     }
   },
   "cloud": {

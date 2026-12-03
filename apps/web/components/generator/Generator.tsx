@@ -16,6 +16,7 @@ import {
   INITIAL_STATE,
   isBlank,
 } from '@/lib/generator/state.ts';
+import { useScanCheck } from '@/lib/generator/useScanCheck.ts';
 import { useDebounced } from '@/lib/useDebounced.ts';
 
 import { DownloadBar } from './DownloadBar.tsx';
@@ -24,6 +25,7 @@ import { UrlForm } from './forms/UrlForm.tsx';
 import { VCardForm } from './forms/VCardForm.tsx';
 import { WifiForm } from './forms/WifiForm.tsx';
 import { QrPreview } from './QrPreview.tsx';
+import { ScanBadge } from './ScanBadge.tsx';
 import { TypePicker } from './TypePicker.tsx';
 
 /** Loaded on first opening: the design options stay out of the landing page's JavaScript. */
@@ -75,6 +77,7 @@ export function Generator() {
     [debounced],
   );
   const svgOptions = useMemo(() => svgOptionsOf(debounced.design), [debounced.design]);
+  const scan = useScanCheck(result, debounced.design);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
@@ -151,6 +154,9 @@ export function Generator() {
       </div>
       <div className="sticky top-0 z-10 order-first -mx-4 border-b border-zinc-200 bg-white px-4 py-3 lg:top-6 lg:order-none lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-950 lg:dark:bg-transparent">
         <QrPreview result={result} label={label} options={svgOptions} />
+        <div className="mt-3">
+          <ScanBadge scan={scan} onFix={(patch) => dispatch({ kind: 'design', patch })} />
+        </div>
         <div className="mt-5 hidden lg:block">
           <DownloadBar result={result} latest={latest} />
         </div>

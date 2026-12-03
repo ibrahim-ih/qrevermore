@@ -11,6 +11,7 @@ export type AnalyticsEvent =
       name: 'qr_downloaded';
       props: { type: string; format: 'png' | 'svg'; has_logo: boolean; preset: string };
     }
+  | { name: 'scan_check_failed'; props: { reason: string; fixable: boolean } }
   | { name: 'cloud_job'; props: { task: string; status: 'done' | 'error'; ms: number } };
 
 export interface AnalyticsConfig {

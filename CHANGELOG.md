@@ -19,3 +19,5 @@ All notable changes to this project are documented here. The format follows
   (rasterized on the device), dot and corner shapes, error correction, margin and PNG size.
 - Scan check: every code is read back on the device; designs that may not scan get a warning
   and a one-click fix that is verified to work.
+- Six more content types (email, SMS, phone, WhatsApp, location, event) and an optional frame
+  with a translated call to action.

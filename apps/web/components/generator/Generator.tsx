@@ -20,6 +20,8 @@ import { useScanCheck } from '@/lib/generator/useScanCheck.ts';
 import { useDebounced } from '@/lib/useDebounced.ts';
 
 import { DownloadBar } from './DownloadBar.tsx';
+import { EmailForm, PhoneForm, SmsForm, WhatsAppForm } from './forms/MessageForms.tsx';
+import { EventForm, LocationForm } from './forms/PlaceForms.tsx';
 import { TextForm } from './forms/TextForm.tsx';
 import { UrlForm } from './forms/UrlForm.tsx';
 import { VCardForm } from './forms/VCardForm.tsx';
@@ -54,6 +56,16 @@ function subject(content: QrContent, payload: string): string {
           .join(' ') ||
         (content.organization?.trim() ?? '')
       );
+    case 'email':
+      return content.to.trim();
+    case 'sms':
+    case 'phone':
+    case 'whatsapp':
+      return content.number.trim();
+    case 'location':
+      return content.query.trim();
+    case 'event':
+      return content.title.trim();
   }
 }
 
@@ -115,9 +127,9 @@ export function Generator() {
     <section
       data-generator
       aria-label={t('generator.label')}
-      className="grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
+      className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
     >
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         <TypePicker value={state.type} onChange={selectType} />
         {state.type === 'url' && (
           <UrlForm values={state.url} onChange={update('url')} {...formProps} />
@@ -130,6 +142,24 @@ export function Generator() {
         )}
         {state.type === 'vcard' && (
           <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
+        )}
+        {state.type === 'email' && (
+          <EmailForm values={state.email} onChange={update('email')} {...formProps} />
+        )}
+        {state.type === 'sms' && (
+          <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
+        )}
+        {state.type === 'phone' && (
+          <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
+        )}
+        {state.type === 'whatsapp' && (
+          <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
+        )}
+        {state.type === 'location' && (
+          <LocationForm values={state.location} onChange={update('location')} {...formProps} />
+        )}
+        {state.type === 'event' && (
+          <EventForm values={state.event} onChange={update('event')} {...formProps} />
         )}
         <details
           className="group rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800"
@@ -146,6 +176,7 @@ export function Generator() {
           {customizeOpen && (
             <CustomizePanel
               design={state.design}
+              type={state.type}
               onChange={(patch) => dispatch({ kind: 'design', patch })}
               onPreset={(id) => dispatch({ kind: 'preset', id })}
             />

@@ -1,4 +1,5 @@
 import type {
+  LocationFormat,
   QrContent,
   QrContentType,
   VCardContent,
@@ -39,6 +40,19 @@ export interface GeneratorState {
     country: string;
     note: string;
   };
+  email: { to: string; subject: string; body: string };
+  sms: { number: string; message: string };
+  phone: { number: string };
+  whatsapp: { number: string; message: string };
+  location: { query: string; format: LocationFormat };
+  event: {
+    title: string;
+    start: string;
+    end: string;
+    allDay: boolean;
+    location: string;
+    description: string;
+  };
 }
 
 export type FormValues<T extends QrContentType> = GeneratorState[T];
@@ -72,6 +86,12 @@ export const INITIAL_STATE: GeneratorState = {
     country: '',
     note: '',
   },
+  email: { to: '', subject: '', body: '' },
+  sms: { number: '', message: '' },
+  phone: { number: '' },
+  whatsapp: { number: '', message: '' },
+  location: { query: '', format: 'maps' },
+  event: { title: '', start: '', end: '', allDay: false, location: '', description: '' },
 };
 
 export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
@@ -90,7 +110,7 @@ export function generatorReducer(state: GeneratorState, action: GeneratorAction)
 /** True while the current form has nothing typed in it: no code, no error to show yet. */
 export function isBlank(state: GeneratorState): boolean {
   const values = Object.entries(state[state.type]).filter(
-    ([key]) => key !== 'security' && key !== 'hidden',
+    ([key]) => !['security', 'hidden', 'format', 'allDay'].includes(key),
   );
   return values.every(([, value]) => typeof value !== 'string' || !value.trim());
 }
@@ -124,5 +144,17 @@ export function contentOf(state: GeneratorState): QrContent {
       };
       return { type: 'vcard', ...contact };
     }
+    case 'email':
+      return { type: 'email', ...state.email };
+    case 'sms':
+      return { type: 'sms', ...state.sms };
+    case 'phone':
+      return { type: 'phone', ...state.phone };
+    case 'whatsapp':
+      return { type: 'whatsapp', ...state.whatsapp };
+    case 'location':
+      return { type: 'location', ...state.location };
+    case 'event':
+      return { type: 'event', ...state.event };
   }
 }

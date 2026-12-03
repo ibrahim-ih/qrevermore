@@ -33,6 +33,8 @@ export interface Design {
   dotStyle: DotStyle;
   eyeStyle: EyeStyle;
   logo: DesignLogo | null;
+  /** Frame with a call to action under the code; its color follows the dots when null. */
+  frame: { text: string; color: string | null } | null;
   /** `auto`: M, or H as soon as there is a logo (it hides part of the code). */
   errorCorrection: 'auto' | ErrorCorrection;
   quietZone: number;
@@ -48,6 +50,7 @@ export const DEFAULT_DESIGN: Design = {
   dotStyle: DEFAULT_PRESET.dotStyle,
   eyeStyle: DEFAULT_PRESET.eyeStyle,
   logo: null,
+  frame: null,
   errorCorrection: 'auto',
   quietZone: DEFAULT_QUIET_ZONE,
   pngSize: 1024,
@@ -97,6 +100,9 @@ export function svgOptionsOf(design: Design): SvgOptions {
     quietZone: design.quietZone,
     logo: design.logo
       ? { src: design.logo.src, size: design.logo.size, plate: design.logo.plate }
+      : null,
+    frame: design.frame
+      ? { text: design.frame.text, ...(design.frame.color ? { color: design.frame.color } : {}) }
       : null,
   };
 }

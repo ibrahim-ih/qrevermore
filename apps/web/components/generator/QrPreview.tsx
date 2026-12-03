@@ -43,7 +43,7 @@ export function QrPreview({ result, label, options }: QrPreviewProps) {
             alt={label}
             width={512}
             height={512}
-            className="size-full"
+            className="size-full object-contain"
             data-testid="qr-preview"
           />
         ) : (

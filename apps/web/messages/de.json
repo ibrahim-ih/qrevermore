@@ -60,7 +60,13 @@
       "url": "Link",
       "text": "Text",
       "wifi": "WLAN",
-      "vcard": "Kontakt"
+      "vcard": "Kontakt",
+      "email": "E-Mail",
+      "sms": "SMS",
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "location": "Ort",
+      "event": "Termin"
     },
     "url": {
       "label": "Website oder Link",
@@ -107,7 +113,12 @@
       "MISSING_NAME": "Geben Sie einen Namen oder eine Firma ein.",
       "CONTENT_TOO_LONG": "Zu viel Inhalt für einen QR-Code. Kürzen Sie ihn oder verlinken Sie stattdessen eine Seite.",
       "INVALID_COLOR": "Diese Farbe ist ungültig.",
-      "INVALID_LOGO": "Dieses Logo kann nicht verwendet werden. Versuchen Sie ein anderes Bild."
+      "INVALID_LOGO": "Dieses Logo kann nicht verwendet werden. Versuchen Sie ein anderes Bild.",
+      "INVALID_EMAIL": "Geben Sie eine gültige E-Mail-Adresse ein, z. B. hallo@beispiel.de.",
+      "INVALID_PHONE": "Geben Sie eine gültige Nummer ein (WhatsApp braucht die Ländervorwahl, z. B. +49).",
+      "INVALID_COORDINATES": "Der Breitengrad liegt zwischen -90 und 90, der Längengrad zwischen -180 und 180.",
+      "MISSING_TITLE": "Geben Sie dem Termin einen Namen.",
+      "INVALID_DATE": "Prüfen Sie die Daten: Der Termin muss nach seinem Beginn enden."
     },
     "preview": {
       "blank": "Ihr QR-Code erscheint hier, während Sie tippen.",
@@ -117,7 +128,13 @@
         "url": "QR-Code für {value}",
         "text": "QR-Code mit dem Text: {value}",
         "wifi": "QR-Code für das WLAN {value}",
-        "vcard": "QR-Code für die Visitenkarte von {value}"
+        "vcard": "QR-Code für die Visitenkarte von {value}",
+        "email": "QR-Code, um {value} zu schreiben",
+        "sms": "QR-Code für eine SMS an {value}",
+        "phone": "QR-Code, um {value} anzurufen",
+        "whatsapp": "QR-Code für eine WhatsApp-Nachricht an {value}",
+        "location": "QR-Code für den Ort {value}",
+        "event": "QR-Code für den Termin {value}"
       }
     },
     "download": {
@@ -210,6 +227,22 @@
         "quietZoneValue": "{count} Module",
         "pngSize": "PNG-Größe",
         "pngSizeValue": "{size} × {size} px"
+      },
+      "frame": {
+        "title": "Rahmen",
+        "enable": "Rahmen mit Handlungsaufforderung hinzufügen",
+        "suggestions": "Handlungsaufforderung",
+        "custom": "Eigener Text",
+        "text": "Rahmentext",
+        "color": "Rahmenfarbe",
+        "cta": {
+          "scanMe": "Scan mich",
+          "menu": "Scannen für die Speisekarte",
+          "wifi": "Scannen für das WLAN",
+          "contact": "Scannen für meinen Kontakt",
+          "event": "Scannen für den Termin",
+          "call": "Scannen, um uns anzurufen"
+        }
       }
     },
     "scan": {
@@ -229,6 +262,36 @@
         "all": "Mit einem Klick beheben"
       },
       "noFix": "Versuchen Sie dunklere Punkte, einen helleren Hintergrund oder ein kleineres Logo."
+    },
+    "email": {
+      "to": "E-Mail-Adresse",
+      "subject": "Betreff",
+      "body": "Nachricht"
+    },
+    "phone": {
+      "number": "Telefonnummer"
+    },
+    "sms": {
+      "message": "Nachricht"
+    },
+    "whatsapp": {
+      "hint": "Mit Ländervorwahl, z. B. +49 151 23456789."
+    },
+    "location": {
+      "query": "Adresse, Ort oder Koordinaten",
+      "hint": "Koordinaten als „Breitengrad, Längengrad“ oder eine Adresse, die eine Karten-App versteht.",
+      "format": "Öffnet in",
+      "formatMaps": "Der Karten-App (iPhone und Android)",
+      "formatGeo": "geo:-Link (Android)"
+    },
+    "event": {
+      "title": "Name des Termins",
+      "allDay": "Ganztägig",
+      "start": "Beginn",
+      "end": "Ende",
+      "endHint": "Leer lassen für eine Stunde (oder einen Tag).",
+      "location": "Ort",
+      "description": "Details"
     }
   },
   "cloud": {

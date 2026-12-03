@@ -1,4 +1,4 @@
-/** Side of the image the check decodes: about what a phone camera sees of a small print. */
+/** Width used when the SVG has no size of its own. */
 const SIZE = 400;
 
 /**
@@ -9,19 +9,22 @@ export async function decodeSvg(svg: string): Promise<string | null> {
   const { default: jsQR } = await import('jsqr');
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   try {
-    const image = new Image(SIZE, SIZE);
+    const image = new Image();
     image.src = url;
     await image.decode();
+    // The SVG carries its pixel size (taller than wide with a frame).
+    const width = image.naturalWidth || SIZE;
+    const height = image.naturalHeight || SIZE;
     const canvas = document.createElement('canvas');
-    canvas.width = SIZE;
-    canvas.height = SIZE;
+    canvas.width = width;
+    canvas.height = height;
     const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return null;
     context.fillStyle = '#ffffff';
-    context.fillRect(0, 0, SIZE, SIZE);
-    context.drawImage(image, 0, 0, SIZE, SIZE);
-    const { data } = context.getImageData(0, 0, SIZE, SIZE);
-    return jsQR(data, SIZE, SIZE)?.data ?? null;
+    context.fillRect(0, 0, width, height);
+    context.drawImage(image, 0, 0, width, height);
+    const { data } = context.getImageData(0, 0, width, height);
+    return jsQR(data, width, height)?.data ?? null;
   } catch {
     return null;
   } finally {

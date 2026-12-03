@@ -60,7 +60,13 @@
       "url": "Link",
       "text": "Text",
       "wifi": "Wi-Fi",
-      "vcard": "Contact"
+      "vcard": "Contact",
+      "email": "Email",
+      "sms": "SMS",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "location": "Location",
+      "event": "Event"
     },
     "url": {
       "label": "Website or link",
@@ -107,7 +113,12 @@
       "MISSING_NAME": "Enter a name or a company.",
       "CONTENT_TOO_LONG": "Too much content for one QR code. Shorten it, or link to a page instead.",
       "INVALID_COLOR": "This color is not valid.",
-      "INVALID_LOGO": "This logo can’t be used. Try another image."
+      "INVALID_LOGO": "This logo can’t be used. Try another image.",
+      "INVALID_EMAIL": "Enter a valid email address, like hello@example.com.",
+      "INVALID_PHONE": "Enter a valid phone number (WhatsApp needs the country code, like +33).",
+      "INVALID_COORDINATES": "Latitude goes from -90 to 90 and longitude from -180 to 180.",
+      "MISSING_TITLE": "Give the event a name.",
+      "INVALID_DATE": "Check the dates: the event must end after it starts."
     },
     "preview": {
       "blank": "Your QR code appears here as you type.",
@@ -117,7 +128,13 @@
         "url": "QR code for {value}",
         "text": "QR code with text: {value}",
         "wifi": "QR code for the Wi-Fi network {value}",
-        "vcard": "QR code for the contact card of {value}"
+        "vcard": "QR code for the contact card of {value}",
+        "email": "QR code to write to {value}",
+        "sms": "QR code to send a text to {value}",
+        "phone": "QR code to call {value}",
+        "whatsapp": "QR code to message {value} on WhatsApp",
+        "location": "QR code for the place {value}",
+        "event": "QR code for the event {value}"
       }
     },
     "download": {
@@ -210,6 +227,22 @@
         "quietZoneValue": "{count} modules",
         "pngSize": "PNG size",
         "pngSizeValue": "{size} × {size} px"
+      },
+      "frame": {
+        "title": "Frame",
+        "enable": "Add a frame with a call to action",
+        "suggestions": "Call to action",
+        "custom": "Your own text",
+        "text": "Frame text",
+        "color": "Frame color",
+        "cta": {
+          "scanMe": "Scan me",
+          "menu": "Scan for the menu",
+          "wifi": "Scan for Wi-Fi",
+          "contact": "Scan to save my contact",
+          "event": "Scan for the event",
+          "call": "Scan to call us"
+        }
       }
     },
     "scan": {
@@ -229,6 +262,36 @@
         "all": "Fix it in one click"
       },
       "noFix": "Try darker dots, a lighter background or a smaller logo."
+    },
+    "email": {
+      "to": "Email address",
+      "subject": "Subject",
+      "body": "Message"
+    },
+    "phone": {
+      "number": "Phone number"
+    },
+    "sms": {
+      "message": "Message"
+    },
+    "whatsapp": {
+      "hint": "With the country code, like +33 6 12 34 56 78."
+    },
+    "location": {
+      "query": "Address, place or coordinates",
+      "hint": "Coordinates as “latitude, longitude”, or any address a map app understands.",
+      "format": "Opens in",
+      "formatMaps": "The maps app (iPhone and Android)",
+      "formatGeo": "geo: link (Android)"
+    },
+    "event": {
+      "title": "Event name",
+      "allDay": "All day",
+      "start": "Starts",
+      "end": "Ends",
+      "endHint": "Leave empty for one hour (or one day).",
+      "location": "Place",
+      "description": "Details"
     }
   },
   "cloud": {

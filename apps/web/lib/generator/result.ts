@@ -40,4 +40,9 @@ export const ERROR_FIELD: Partial<Record<QrErrorCode, string>> = {
   MISSING_SSID: 'ssid',
   MISSING_PASSWORD: 'password',
   MISSING_NAME: 'firstName',
+  INVALID_EMAIL: 'to',
+  INVALID_PHONE: 'number',
+  INVALID_COORDINATES: 'query',
+  MISSING_TITLE: 'title',
+  INVALID_DATE: 'start',
 };

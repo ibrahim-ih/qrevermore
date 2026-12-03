@@ -60,7 +60,13 @@
       "url": "Lien",
       "text": "Texte",
       "wifi": "Wi-Fi",
-      "vcard": "Contact"
+      "vcard": "Contact",
+      "email": "E-mail",
+      "sms": "SMS",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "location": "Lieu",
+      "event": "Événement"
     },
     "url": {
       "label": "Site web ou lien",
@@ -107,7 +113,12 @@
       "MISSING_NAME": "Saisissez un nom ou une entreprise.",
       "CONTENT_TOO_LONG": "Trop de contenu pour un seul QR code. Raccourcissez-le, ou mettez plutôt un lien vers une page.",
       "INVALID_COLOR": "Cette couleur n’est pas valide.",
-      "INVALID_LOGO": "Ce logo ne peut pas être utilisé. Essayez une autre image."
+      "INVALID_LOGO": "Ce logo ne peut pas être utilisé. Essayez une autre image.",
+      "INVALID_EMAIL": "Saisissez une adresse e-mail valide, comme bonjour@exemple.fr.",
+      "INVALID_PHONE": "Saisissez un numéro valide (WhatsApp demande l’indicatif, comme +33).",
+      "INVALID_COORDINATES": "La latitude va de -90 à 90 et la longitude de -180 à 180.",
+      "MISSING_TITLE": "Donnez un nom à l’événement.",
+      "INVALID_DATE": "Vérifiez les dates : l’événement doit finir après son début."
     },
     "preview": {
       "blank": "Votre QR code apparaît ici pendant que vous tapez.",
@@ -117,7 +128,13 @@
         "url": "QR code vers {value}",
         "text": "QR code contenant le texte : {value}",
         "wifi": "QR code du réseau Wi-Fi {value}",
-        "vcard": "QR code de la fiche contact de {value}"
+        "vcard": "QR code de la fiche contact de {value}",
+        "email": "QR code pour écrire à {value}",
+        "sms": "QR code pour envoyer un SMS au {value}",
+        "phone": "QR code pour appeler le {value}",
+        "whatsapp": "QR code pour écrire au {value} sur WhatsApp",
+        "location": "QR code du lieu {value}",
+        "event": "QR code de l’événement {value}"
       }
     },
     "download": {
@@ -210,6 +227,22 @@
         "quietZoneValue": "{count} modules",
         "pngSize": "Taille du PNG",
         "pngSizeValue": "{size} × {size} px"
+      },
+      "frame": {
+        "title": "Cadre",
+        "enable": "Ajouter un cadre avec un appel à l’action",
+        "suggestions": "Appel à l’action",
+        "custom": "Votre propre texte",
+        "text": "Texte du cadre",
+        "color": "Couleur du cadre",
+        "cta": {
+          "scanMe": "Scannez-moi",
+          "menu": "Scannez pour le menu",
+          "wifi": "Scannez pour le Wi-Fi",
+          "contact": "Scannez pour mon contact",
+          "event": "Scannez pour l’événement",
+          "call": "Scannez pour nous appeler"
+        }
       }
     },
     "scan": {
@@ -229,6 +262,36 @@
         "all": "Corriger en un clic"
       },
       "noFix": "Essayez des points plus foncés, un fond plus clair ou un logo plus petit."
+    },
+    "email": {
+      "to": "Adresse e-mail",
+      "subject": "Objet",
+      "body": "Message"
+    },
+    "phone": {
+      "number": "Numéro de téléphone"
+    },
+    "sms": {
+      "message": "Message"
+    },
+    "whatsapp": {
+      "hint": "Avec l’indicatif du pays, comme +33 6 12 34 56 78."
+    },
+    "location": {
+      "query": "Adresse, lieu ou coordonnées",
+      "hint": "Coordonnées au format « latitude, longitude », ou toute adresse qu’une app de cartes comprend.",
+      "format": "S’ouvre dans",
+      "formatMaps": "L’app de cartes (iPhone et Android)",
+      "formatGeo": "Lien geo: (Android)"
+    },
+    "event": {
+      "title": "Nom de l’événement",
+      "allDay": "Toute la journée",
+      "start": "Début",
+      "end": "Fin",
+      "endHint": "Laissez vide pour une heure (ou une journée).",
+      "location": "Lieu",
+      "description": "Détails"
     }
   },
   "cloud": {

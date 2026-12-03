@@ -60,7 +60,13 @@
       "url": "Link",
       "text": "Texto",
       "wifi": "Wi-Fi",
-      "vcard": "Contato"
+      "vcard": "Contato",
+      "email": "E-mail",
+      "sms": "SMS",
+      "phone": "Telefone",
+      "whatsapp": "WhatsApp",
+      "location": "Local",
+      "event": "Evento"
     },
     "url": {
       "label": "Site ou link",
@@ -107,7 +113,12 @@
       "MISSING_NAME": "Digite um nome ou uma empresa.",
       "CONTENT_TOO_LONG": "Conteúdo demais para um único código QR. Encurte ou use um link para uma página.",
       "INVALID_COLOR": "Esta cor não é válida.",
-      "INVALID_LOGO": "Este logo não pode ser usado. Tente outra imagem."
+      "INVALID_LOGO": "Este logo não pode ser usado. Tente outra imagem.",
+      "INVALID_EMAIL": "Digite um e-mail válido, como ola@exemplo.com.br.",
+      "INVALID_PHONE": "Digite um número válido (o WhatsApp precisa do código do país, como +55).",
+      "INVALID_COORDINATES": "A latitude vai de -90 a 90 e a longitude de -180 a 180.",
+      "MISSING_TITLE": "Dê um nome ao evento.",
+      "INVALID_DATE": "Confira as datas: o evento precisa terminar depois de começar."
     },
     "preview": {
       "blank": "Seu código QR aparece aqui enquanto você digita.",
@@ -117,7 +128,13 @@
         "url": "Código QR para {value}",
         "text": "Código QR com o texto: {value}",
         "wifi": "Código QR da rede Wi-Fi {value}",
-        "vcard": "Código QR do cartão de contato de {value}"
+        "vcard": "Código QR do cartão de contato de {value}",
+        "email": "Código QR para escrever para {value}",
+        "sms": "Código QR para enviar um SMS para {value}",
+        "phone": "Código QR para ligar para {value}",
+        "whatsapp": "Código QR para mandar mensagem para {value} no WhatsApp",
+        "location": "Código QR do local {value}",
+        "event": "Código QR do evento {value}"
       }
     },
     "download": {
@@ -210,6 +227,22 @@
         "quietZoneValue": "{count} módulos",
         "pngSize": "Tamanho do PNG",
         "pngSizeValue": "{size} × {size} px"
+      },
+      "frame": {
+        "title": "Moldura",
+        "enable": "Adicionar uma moldura com uma chamada para ação",
+        "suggestions": "Chamada para ação",
+        "custom": "Seu próprio texto",
+        "text": "Texto da moldura",
+        "color": "Cor da moldura",
+        "cta": {
+          "scanMe": "Escaneie",
+          "menu": "Escaneie para ver o cardápio",
+          "wifi": "Escaneie para o Wi-Fi",
+          "contact": "Escaneie para salvar meu contato",
+          "event": "Escaneie para o evento",
+          "call": "Escaneie para nos ligar"
+        }
       }
     },
     "scan": {
@@ -229,6 +262,36 @@
         "all": "Corrigir com um clique"
       },
       "noFix": "Tente pontos mais escuros, um fundo mais claro ou um logo menor."
+    },
+    "email": {
+      "to": "Endereço de e-mail",
+      "subject": "Assunto",
+      "body": "Mensagem"
+    },
+    "phone": {
+      "number": "Número de telefone"
+    },
+    "sms": {
+      "message": "Mensagem"
+    },
+    "whatsapp": {
+      "hint": "Com o código do país, como +55 11 91234-5678."
+    },
+    "location": {
+      "query": "Endereço, lugar ou coordenadas",
+      "hint": "Coordenadas como “latitude, longitude”, ou qualquer endereço que um app de mapas entenda.",
+      "format": "Abre no",
+      "formatMaps": "App de mapas (iPhone e Android)",
+      "formatGeo": "Link geo: (Android)"
+    },
+    "event": {
+      "title": "Nome do evento",
+      "allDay": "Dia inteiro",
+      "start": "Início",
+      "end": "Fim",
+      "endHint": "Deixe vazio para uma hora (ou um dia).",
+      "location": "Local",
+      "description": "Detalhes"
     }
   },
   "cloud": {

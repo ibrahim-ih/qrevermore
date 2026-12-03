@@ -10,6 +10,7 @@ import {
   PNG_SIZES,
   type PngSize,
   PRESETS,
+  type QrContentType,
   renderSvg,
   scanContrast,
 } from '@qrevermore/qr';
@@ -22,6 +23,7 @@ import { type Design, type DesignPatch, errorCorrectionOf } from '@/lib/generato
 import { Field, inputClass } from '../forms/Field.tsx';
 import { ChoiceGroup } from './ChoiceGroup.tsx';
 import { ColorField } from './ColorField.tsx';
+import { FrameField } from './FrameField.tsx';
 import { LogoField } from './LogoField.tsx';
 
 /** One small code drawn in every preset for the gallery. */
@@ -46,6 +48,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 interface CustomizePanelProps {
   design: Design;
+  /** Content type: picks the frame's suggested call to action. */
+  type: QrContentType;
   onChange: (patch: DesignPatch) => void;
   onPreset: (id: string) => void;
 }
@@ -54,7 +58,7 @@ interface CustomizePanelProps {
  * Design options: presets, colors, logo, shapes, advanced settings. Loaded when the panel is
  * first opened, so it stays out of the landing page's JavaScript.
  */
-export default function CustomizePanel({ design, onChange, onPreset }: CustomizePanelProps) {
+export default function CustomizePanel({ design, type, onChange, onPreset }: CustomizePanelProps) {
   const t = useTranslations();
   const contrast = scanContrast(design.foreground, design.background);
   const ratio = contrast.ratio.toFixed(1);
@@ -150,6 +154,10 @@ export default function CustomizePanel({ design, onChange, onPreset }: Customize
           iconColor={design.foreground}
           onChange={(logo) => onChange({ logo })}
         />
+      </Section>
+
+      <Section title={t('generator.customize.frame.title')}>
+        <FrameField design={design} type={type} onChange={onChange} />
       </Section>
 
       <Section title={t('generator.customize.shape.title')}>

@@ -123,3 +123,31 @@ describe('clampLogoSize', () => {
     expect(clampLogoSize(value)).toBe(expected);
   });
 });
+
+describe('renderSvg frame', () => {
+  it('draws a taller image with the frame, the card and the escaped text', () => {
+    const svg = renderSvg(matrix, {
+      frame: { text: 'Scan <me> & go', color: '#047857' },
+      size: 1000,
+    });
+    // 25 modules + 2 × 4 quiet zone = 33; frame border 1.5 on each side; band 6.6.
+    expect(svg).toContain('viewBox="0 0 36 42.6"');
+    expect(svg).toContain('width="1000" height="1183"');
+    expect(svg).toContain('<path fill="#047857" d="M2.5 0h31');
+    expect(svg).toContain('<g transform="translate(1.5 1.5)">');
+    expect(svg).toContain('>Scan &lt;me&gt; &amp; go</text>');
+    expect(svg).not.toMatch(/<g transform="translate\(1\.5 1\.5\)"><rect/);
+  });
+
+  it('draws only the frame when there is no text', () => {
+    const svg = renderSvg(matrix, { frame: { text: '  ' } });
+    expect(svg).toContain('viewBox="0 0 36 36"');
+    expect(svg).not.toContain('<text');
+  });
+
+  it('keeps the card light with a transparent background', () => {
+    expect(renderSvg(matrix, { background: null, frame: { text: 'Hi' } })).toContain(
+      '<path fill="#ffffff" d="M3 1.5',
+    );
+  });
+});

@@ -44,7 +44,22 @@ export interface SvgOptions {
   size?: number;
   /** Accessible name of the image ("QR code for Wi-Fi network Home"). */
   label?: string;
+  /** A colored frame around the code with a call to action under it ("Scan me"). */
+  frame?: FrameOptions | null;
 }
+
+export interface FrameOptions {
+  /** Call to action, up to 40 characters; an empty text draws the frame without a band. */
+  text: string;
+  /** Frame color; the dots' color when not set. */
+  color?: string;
+}
+
+export const MAX_FRAME_TEXT = 40;
+
+/** Fonts for the frame text: the page's own, then what every system has (Arabic included). */
+const FRAME_FONT =
+  "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', 'Geeza Pro', Arial, sans-serif";
 
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 /** Only raster data URLs: nothing in the logo can run or load anything. */
@@ -239,22 +254,50 @@ export function renderSvg(matrix: QrMatrix, options: SvgOptions = {}): string {
     logoSvg += `<image href="${logo.src}" x="${n(x + inset)}" y="${n(y + inset)}" width="${n(logo.side - 2 * inset)}" height="${n(logo.side - 2 * inset)}" preserveAspectRatio="xMidYMid meet"/>`;
   }
 
-  const dimensions =
-    options.size !== undefined
-      ? ` width="${Math.round(options.size)}" height="${Math.round(options.size)}"`
-      : '';
-  const label = options.label ? escapeXml(options.label) : '';
-  const rendering =
-    dotStyle === 'square' && eyeStyle === 'square' ? 'crispEdges' : 'geometricPrecision';
-  return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}"${dimensions}`,
-    label ? ` role="img" aria-label="${label}"` : '',
-    ` shape-rendering="${rendering}">`,
-    label ? `<title>${label}</title>` : '',
+  const code = [
     background ? `<rect width="${total}" height="${total}" fill="${background}"/>` : '',
     data ? `<path fill="${foreground}" d="${data}"/>` : '',
     `<path fill="${eyeColor}" d="${rings}${pupils}"/>`,
     logoSvg,
+  ].join('');
+
+  let width = total;
+  let height = total;
+  let body = code;
+  if (options.frame) {
+    const text = options.frame.text.trim().slice(0, MAX_FRAME_TEXT);
+    const frameColor = color(options.frame.color ?? foreground);
+    const border = 1.5;
+    const band = text ? Math.max(5, total * 0.2) : 0;
+    width = total + border * 2;
+    height = total + border * 2 + band;
+    // The code sits on a light card inside the frame, even with a transparent background.
+    const card = background ?? '#ffffff';
+    // About 0.58 em per character: shrink long texts so they fit on one line.
+    const fontSize = Math.min(band * 0.46, (width * 0.88) / (Math.max(1, [...text].length) * 0.58));
+    body = [
+      `<path fill="${frameColor}" d="${roundedRect(0, 0, width, height, 2.5)}"/>`,
+      `<path fill="${card}" d="${roundedRect(border, border, total, total, 1.5)}"/>`,
+      `<g transform="translate(${border} ${border})">${code.replace(/^<rect[^>]*\/>/, '')}</g>`,
+      text
+        ? `<text x="${n(width / 2)}" y="${n(total + border * 2 + band / 2 - border / 2)}" fill="${card}" font-family="${FRAME_FONT}" font-size="${n(fontSize)}" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeXml(text)}</text>`
+        : '',
+    ].join('');
+  }
+
+  const pixels = options.size !== undefined ? Math.round(options.size) : null;
+  const dimensions = pixels
+    ? ` width="${pixels}" height="${Math.round((pixels * height) / width)}"`
+    : '';
+  const label = options.label ? escapeXml(options.label) : '';
+  const rendering =
+    dotStyle === 'square' && eyeStyle === 'square' ? 'crispEdges' : 'geometricPrecision';
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(width)} ${n(height)}"${dimensions}`,
+    label ? ` role="img" aria-label="${label}"` : '',
+    ` shape-rendering="${rendering}">`,
+    label ? `<title>${label}</title>` : '',
+    body,
     '</svg>',
   ].join('');
 }

@@ -6,6 +6,8 @@ import { Generator } from '@/components/generator/Generator.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
+import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
+import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -55,6 +57,11 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </ol>
         </Section>
         <Faq title={t('home.faq.title')} items={faq} />
+        <TypeLinks
+          locale={locale as Locale}
+          current="url"
+          title={typePages(locale as Locale).ui.otherTypes}
+        />
       </div>
     </div>
   );

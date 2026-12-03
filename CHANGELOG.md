@@ -23,3 +23,5 @@ All notable changes to this project are documented here. The format follows
   with a translated call to action.
 - Copy the image, share it (phones), copy a link to the design (without the Wi-Fi password or
   the logo), and the last 10 downloaded codes kept on the device.
+- A page per content type in six languages (`/wifi`, `/fr/wifi`…) with how-to, tips and FAQ,
+  structured data and its own Open Graph image, and a contact page.

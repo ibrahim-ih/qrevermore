@@ -1,3 +1,6 @@
+import { CONTENT_TYPES } from '@qrevermore/qr';
+
+import { typePage } from '@/content/types/index.ts';
 import { DEFAULT_LOCALE } from '@/i18n/config.ts';
 import { BRAND } from '@/lib/brand.ts';
 import { absoluteUrl } from '@/lib/seo/jsonld.ts';
@@ -14,12 +17,21 @@ export function GET() {
     `> ${BRAND.tagline} Free, no sign-up, and what you type never leaves your device.`,
     '',
     '## Tool',
-    link(BRAND.name, '/', 'the tool itself, on the home page'),
+    link(BRAND.name, '/', 'the QR code generator, on the home page'),
+    '',
+    '## QR codes by type',
+    ...CONTENT_TYPES.map((type) => {
+      const page = typePage(DEFAULT_LOCALE, type);
+      return link(page.h1, `/${type}`, page.intro);
+    }),
+    '',
+    'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt) and Arabic (/ar).',
     '',
     '## About',
     link('Privacy policy', '/privacy'),
     link('Terms of use', '/terms'),
     link('Legal notice', '/legal'),
+    link('Contact', '/contact'),
     `- [Source code](${BRAND.repository})`,
     '',
   ];

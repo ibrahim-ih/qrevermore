@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const BUDGET_KB = 220;
-// Landing pages: the home page (the tool) in 3 languages, and a content page. Add your own.
-const PAGES = ['en.html', 'fr.html', 'ar.html', 'en/privacy.html'];
+// Landing pages: the home page in 3 languages, two type pages (they carry the tool too), and a
+// content page.
+const PAGES = ['en.html', 'fr.html', 'ar.html', 'en/wifi.html', 'ar/event.html', 'en/privacy.html'];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appDir = path.join(root, '.next/server/app');

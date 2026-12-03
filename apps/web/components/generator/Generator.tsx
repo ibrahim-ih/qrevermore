@@ -108,9 +108,12 @@ function subject(content: QrContent, payload: string): string {
  * The QR generator: pick a type, fill the form, the code updates live, download it. Everything
  * happens on the device; analytics only ever see the type and the format.
  */
-export function Generator() {
+export function Generator({ initialType = 'url' }: { initialType?: QrContentType }) {
   const t = useTranslations();
-  const [state, dispatch] = useReducer(generatorReducer, INITIAL_STATE);
+  const [state, dispatch] = useReducer(generatorReducer, initialType, (type) => ({
+    ...INITIAL_STATE,
+    type,
+  }));
   const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());
 
   const describe = (r: GenerateResult) =>

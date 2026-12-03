@@ -7,7 +7,7 @@
 const { chromium } = require('@playwright/test');
 
 const PORT = 3100;
-const PAGES = ['/', '/ar', '/fr/privacy', '/terms'];
+const PAGES = ['/', '/ar', '/fr/wifi', '/vcard', '/contact', '/fr/privacy', '/terms'];
 
 module.exports = {
   ci: {

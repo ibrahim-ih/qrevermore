@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
       return {
         beforeFiles: [
           {
-            source: `/:path((?!${LOCALE_CODES.join('|')}|_next|og\\.png|icon\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)`,
+            source: `/:path((?!${LOCALE_CODES.join('|')}|_next|og\\.png|og/|icon\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)`,
             destination: `/${DEFAULT_LOCALE}/:path`,
           },
         ],

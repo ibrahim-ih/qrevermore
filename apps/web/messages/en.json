@@ -27,7 +27,8 @@
     "legal": "Legal notice",
     "legalNav": "Legal",
     "tagline": "{name} · Free QR codes that work forever, made in your browser.",
-    "github": "Source code"
+    "github": "Source code",
+    "contact": "Contact"
   },
   "home": {
     "hero": {
@@ -335,5 +336,18 @@
       "description": "Publisher, host and contact details of {name}, as required by French law.",
       "intro": "French law requires this notice. It is written in French, the language of the law it follows."
     }
+  },
+  "contact": {
+    "title": "Contact us",
+    "description": "Questions, ideas or a problem with a QR code? Write to us by email, or report a bug on GitHub. We answer every message.",
+    "h1": "Contact us",
+    "intro": "A question, an idea or a QR code that won’t scan? We read every message and answer as soon as we can.",
+    "emailTitle": "By email",
+    "emailText": "Write to us at {email}. Tell us what you tried and, for a scanning problem, the phone you used.",
+    "emailButton": "Write an email",
+    "issuesTitle": "Bugs and ideas",
+    "issuesText": "{name} is open source. You can report a bug or suggest a feature publicly on GitHub.",
+    "issuesButton": "Open an issue on GitHub",
+    "privacy": "Your email is only used to answer you and is never shared. Please don’t send the content of your QR codes if it’s private: we never need your Wi-Fi password."
   }
 }

@@ -106,7 +106,8 @@
       "MISSING_PASSWORD": "Enter the password, or choose an open network.",
       "MISSING_NAME": "Enter a name or a company.",
       "CONTENT_TOO_LONG": "Too much content for one QR code. Shorten it, or link to a page instead.",
-      "INVALID_COLOR": "This color is not valid."
+      "INVALID_COLOR": "This color is not valid.",
+      "INVALID_LOGO": "This logo can’t be used. Try another image."
     },
     "preview": {
       "blank": "Your QR code appears here as you type.",
@@ -125,6 +126,91 @@
       "done": "Downloaded",
       "error": "The download failed. Please try again.",
       "local": "Made on your device: nothing is uploaded."
+    },
+    "customize": {
+      "title": "Customize",
+      "presets": {
+        "title": "Style",
+        "custom": "Custom",
+        "soft": "Soft",
+        "classic": "Classic",
+        "emerald": "Emerald",
+        "ocean": "Ocean",
+        "plum": "Plum",
+        "sunset": "Sunset",
+        "ink": "Ink",
+        "dots": "Dots"
+      },
+      "colors": {
+        "title": "Colors",
+        "foreground": "Dots",
+        "background": "Background",
+        "eyes": "Corners",
+        "hex": "Hex code for {name}",
+        "transparent": "Transparent background"
+      },
+      "contrast": {
+        "good": "Contrast {ratio}:1, scans well.",
+        "fair": "Contrast {ratio}:1, may be hard to scan.",
+        "poor": "Contrast {ratio}:1, too low: it may not scan.",
+        "inverted": "Light dots on a dark background: some older readers can’t scan this."
+      },
+      "logo": {
+        "title": "Logo",
+        "add": "Add your logo",
+        "drop": "or drop an image here",
+        "formats": "PNG, JPEG, WebP, GIF or SVG. It stays on your device.",
+        "icons": "Or pick an icon",
+        "size": "Logo size",
+        "plate": "White plate behind the logo",
+        "remove": "Remove the logo",
+        "current": "Logo: {name}",
+        "errors": {
+          "type": "This file isn’t an image we can use. Try PNG, JPEG, WebP, GIF or SVG.",
+          "tooBig": "This image is too large (20 MB at most).",
+          "unreadable": "This image couldn’t be read."
+        },
+        "icon": {
+          "wifi": "Wi-Fi",
+          "menu": "Menu",
+          "phone": "Phone",
+          "mail": "Email",
+          "location": "Location",
+          "camera": "Photo",
+          "shop": "Shop",
+          "heart": "Heart"
+        }
+      },
+      "shape": {
+        "title": "Shape",
+        "dots": "Dots",
+        "eyes": "Corners",
+        "dotStyle": {
+          "square": "Square",
+          "rounded": "Rounded",
+          "dots": "Dots",
+          "classy": "Classy"
+        },
+        "eyeStyle": {
+          "square": "Square",
+          "rounded": "Rounded",
+          "circle": "Circle"
+        }
+      },
+      "advanced": {
+        "title": "Advanced",
+        "errorCorrection": "Error correction",
+        "ecAuto": "Automatic ({level})",
+        "ecL": "L · 7 % (smallest code)",
+        "ecM": "M · 15 %",
+        "ecQ": "Q · 25 %",
+        "ecH": "H · 30 % (best with a logo)",
+        "ecHint": "More correction lets the code survive damage or a logo, but adds dots.",
+        "quietZone": "Margin",
+        "quietZoneValue": "{count} modules",
+        "pngSize": "PNG size",
+        "pngSizeValue": "{size} × {size} px"
+      }
     }
   },
   "cloud": {

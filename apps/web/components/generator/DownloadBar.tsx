@@ -4,7 +4,8 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
-import { DOWNLOAD_SIZE, saveFile } from '@/lib/generator/download.ts';
+import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
+import { saveFile } from '@/lib/generator/download.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
 
 type Format = 'png' | 'svg';
@@ -16,7 +17,7 @@ interface DownloadBarProps {
    * The code for what is typed right now, with its accessible description. Downloads use it, so
    * a click within the preview delay never saves the previous content.
    */
-  latest: () => { result: GenerateResult; label: string };
+  latest: () => { result: GenerateResult; label: string; design: Design };
 }
 
 /** PNG (primary) and SVG downloads of the current code, made on the device. */
@@ -34,18 +35,25 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
   }, [state]);
 
   async function download(format: Format) {
-    const { result: current, label } = latest();
+    const { result: current, label, design } = latest();
     if (current.status !== 'ready') return;
     setState({ format, status: 'busy' });
     try {
-      const svg = renderSvg(current.matrix, { size: DOWNLOAD_SIZE, label });
+      const size = design.pngSize;
+      const svg = renderSvg(current.matrix, { ...svgOptionsOf(design), size, label });
       const blob =
-        format === 'png'
-          ? await svgToPng(svg, DOWNLOAD_SIZE)
-          : new Blob([svg], { type: 'image/svg+xml' });
+        format === 'png' ? await svgToPng(svg, size) : new Blob([svg], { type: 'image/svg+xml' });
       saveFile(blob, qrFileName(current.content, format));
       setState({ format, status: 'done' });
-      track({ name: 'qr_downloaded', props: { type: current.content.type, format } });
+      track({
+        name: 'qr_downloaded',
+        props: {
+          type: current.content.type,
+          format,
+          has_logo: design.logo !== null,
+          preset: design.preset ?? 'custom',
+        },
+      });
     } catch {
       setState({ format, status: 'error' });
     }

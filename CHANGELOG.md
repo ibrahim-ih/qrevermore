@@ -15,3 +15,5 @@ All notable changes to this project are documented here. The format follows
   downloads, in six languages.
 - Brand and design system: emerald accent, logo (a QR finder pattern holding the infinity
   sign), app icons, paper-like preview card, light and dark themes.
+- Customize panel: eight presets, colors with a contrast check, logo upload or built-in icons
+  (rasterized on the device), dot and corner shapes, error correction, margin and PNG size.

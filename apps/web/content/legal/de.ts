@@ -33,7 +33,7 @@ const de: LegalContent = {
         heading: 'Cookies und Speicher in deinem Browser',
         body: [
           '{name} verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist rein funktional, deshalb gibt es kein Cookie-Banner. Es gibt keine Werbe- oder Tracking-Cookies.',
-          'Dein Browser speichert außerdem dein helles oder dunkles Design, nur auf deinem Gerät. Du kannst es jederzeit in den Browsereinstellungen löschen.',
+          'Dein Browser speichert außerdem dein helles oder dunkles Design, nur auf deinem Gerät. Du kannst es jederzeit in den Browsereinstellungen löschen. Dort bleiben auch die 10 zuletzt heruntergeladenen Codes, damit du sie wieder öffnen kannst; sie verlassen nie dein Gerät, und die Schaltfläche „Verlauf löschen“ entfernt sie.',
         ],
       },
       {

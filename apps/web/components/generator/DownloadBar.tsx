@@ -17,7 +17,7 @@ interface DownloadBarProps {
    * The code for what is typed right now, with its accessible description. Downloads use it, so
    * a click within the preview delay never saves the previous content.
    */
-  latest: () => { result: GenerateResult; label: string; design: Design };
+  latest: () => { result: GenerateResult; label: string; design: Design; saved?: () => void };
 }
 
 /** PNG (primary) and SVG downloads of the current code, made on the device. */
@@ -35,7 +35,7 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
   }, [state]);
 
   async function download(format: Format) {
-    const { result: current, label, design } = latest();
+    const { result: current, label, design, saved } = latest();
     if (current.status !== 'ready') return;
     setState({ format, status: 'busy' });
     try {
@@ -45,6 +45,7 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
         format === 'png' ? await svgToPng(svg, size) : new Blob([svg], { type: 'image/svg+xml' });
       saveFile(blob, qrFileName(current.content, format));
       setState({ format, status: 'done' });
+      saved?.();
       track({
         name: 'qr_downloaded',
         props: {

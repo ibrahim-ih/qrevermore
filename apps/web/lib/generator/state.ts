@@ -61,6 +61,7 @@ export type GeneratorAction =
   | { kind: 'type'; type: QrContentType }
   | { kind: 'design'; patch: DesignPatch }
   | { kind: 'preset'; id: string }
+  | { kind: 'restore'; state: GeneratorState }
   | {
       [T in QrContentType]: { kind: 'update'; type: T; patch: Partial<GeneratorState[T]> };
     }[QrContentType];
@@ -104,6 +105,8 @@ export function generatorReducer(state: GeneratorState, action: GeneratorAction)
       return { ...state, design: updateDesign(state.design, action.patch) };
     case 'preset':
       return { ...state, design: applyPreset(state.design, action.id) };
+    case 'restore':
+      return action.state;
   }
 }
 

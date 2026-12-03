@@ -21,3 +21,5 @@ All notable changes to this project are documented here. The format follows
   and a one-click fix that is verified to work.
 - Six more content types (email, SMS, phone, WhatsApp, location, event) and an optional frame
   with a translated call to action.
+- Copy the image, share it (phones), copy a link to the design (without the Wi-Fi password or
+  the logo), and the last 10 downloaded codes kept on the device.

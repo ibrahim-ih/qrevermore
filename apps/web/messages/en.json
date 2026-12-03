@@ -292,6 +292,22 @@
       "endHint": "Leave empty for one hour (or one day).",
       "location": "Place",
       "description": "Details"
+    },
+    "share": {
+      "share": "Share",
+      "shared": "Shared",
+      "copy": "Copy image",
+      "copied": "Image copied",
+      "link": "Copy link to this design",
+      "linkCopied": "Link copied",
+      "linkNote": "The link keeps the content and the style, without the logo or a Wi-Fi password.",
+      "error": "That didn’t work here. Download the image instead."
+    },
+    "history": {
+      "title": "Your recent codes",
+      "hint": "Your last 10 downloads, kept on this device only.",
+      "restore": "Open again: {label}",
+      "clear": "Clear history"
     }
   },
   "cloud": {

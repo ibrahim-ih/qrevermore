@@ -33,7 +33,7 @@ const en: LegalContent = {
         heading: 'Cookies and storage in your browser',
         body: [
           '{name} uses one cookie, NEXT_LOCALE, and only if you choose a language with the language button. It remembers that choice for one year. It is strictly functional, which is why there is no cookie banner. There are no advertising or tracking cookies.',
-          'Your browser also keeps your light or dark theme on your device only. You can clear it at any time from your browser settings.',
+          'Your browser also keeps your light or dark theme on your device only. You can clear it at any time from your browser settings. The last 10 codes you download are also kept there, so you can reopen them; they never leave your device, and the “Clear history” button removes them.',
         ],
       },
       {

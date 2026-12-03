@@ -1,10 +1,10 @@
 'use client';
 
-import type { QrContent, QrContentType } from '@qrevermore/qr';
+import { type QrContent, type QrContentType, renderSvg } from '@qrevermore/qr';
 import { ChevronDown, Palette } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { useCallback, useMemo, useReducer, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
 import { errorCorrectionOf, svgOptionsOf } from '@/lib/generator/design.ts';
@@ -20,15 +20,50 @@ import { useScanCheck } from '@/lib/generator/useScanCheck.ts';
 import { useDebounced } from '@/lib/useDebounced.ts';
 
 import { DownloadBar } from './DownloadBar.tsx';
-import { EmailForm, PhoneForm, SmsForm, WhatsAppForm } from './forms/MessageForms.tsx';
-import { EventForm, LocationForm } from './forms/PlaceForms.tsx';
-import { TextForm } from './forms/TextForm.tsx';
 import { UrlForm } from './forms/UrlForm.tsx';
-import { VCardForm } from './forms/VCardForm.tsx';
-import { WifiForm } from './forms/WifiForm.tsx';
 import { QrPreview } from './QrPreview.tsx';
 import { ScanBadge } from './ScanBadge.tsx';
 import { TypePicker } from './TypePicker.tsx';
+
+/** Placeholder while a form loads: about one field high, so the page doesn't jump. */
+const formLoading = () => <div className="h-24" aria-hidden="true" />;
+
+// The link form is on every landing page; the others load when their type is picked.
+const TextForm = dynamic(() => import('./forms/TextForm.tsx').then((m) => m.TextForm), {
+  loading: formLoading,
+});
+const WifiForm = dynamic(() => import('./forms/WifiForm.tsx').then((m) => m.WifiForm), {
+  loading: formLoading,
+});
+const VCardForm = dynamic(() => import('./forms/VCardForm.tsx').then((m) => m.VCardForm), {
+  loading: formLoading,
+});
+const EmailForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.EmailForm), {
+  loading: formLoading,
+});
+const SmsForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.SmsForm), {
+  loading: formLoading,
+});
+const PhoneForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.PhoneForm), {
+  loading: formLoading,
+});
+const WhatsAppForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.WhatsAppForm), {
+  loading: formLoading,
+});
+const LocationForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.LocationForm), {
+  loading: formLoading,
+});
+const EventForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.EventForm), {
+  loading: formLoading,
+});
+
+/** Copy, share and link buttons: shown only once the browser's support is known. */
+const ShareActions = dynamic(() => import('./ShareActions.tsx').then((m) => m.ShareActions), {
+  ssr: false,
+});
+
+/** The device's recent codes, read from IndexedDB after the page has loaded. */
+const RecentCodes = dynamic(() => import('./RecentCodes.tsx'), { ssr: false });
 
 /** Loaded on first opening: the design options stay out of the landing page's JavaScript. */
 const CustomizePanel = dynamic(() => import('./customize/CustomizePanel.tsx'), {
@@ -91,6 +126,11 @@ export function Generator() {
   const svgOptions = useMemo(() => svgOptionsOf(debounced.design), [debounced.design]);
   const scan = useScanCheck(result, debounced.design);
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  const customizeRef = useRef<HTMLDetailsElement>(null);
+  // Opened before the page was interactive: the toggle event was missed, catch up.
+  useEffect(() => {
+    if (customizeRef.current?.open) setCustomizeOpen(true);
+  }, []);
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
   const latest = () => {
@@ -123,80 +163,130 @@ export function Generator() {
 
   const formProps = { onBlurField, errorFor };
 
+  // A design link (#d=…) opens the generator on that design, then leaves a clean address.
+  useEffect(() => {
+    if (!window.location.hash.startsWith('#d=')) return;
+    void import('@/lib/generator/link.ts').then(({ decodeDesign }) => {
+      const shared = decodeDesign(window.location.hash);
+      if (shared) dispatch({ kind: 'restore', state: shared });
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    });
+  }, []);
+
+  const [historyVersion, setHistoryVersion] = useState(0);
+  const latestWithSave = () => {
+    const current = latest();
+    return {
+      ...current,
+      saved: () => {
+        const ready = current.result;
+        if (ready.status !== 'ready') return;
+        const options = { ...svgOptionsOf(current.design), size: 96 };
+        const thumbnail = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderSvg(ready.matrix, options))}`;
+        void import('@/lib/generator/history.ts')
+          .then(({ addRecent }) =>
+            addRecent({
+              type: ready.content.type,
+              label: current.label,
+              payload: ready.payload,
+              thumbnail,
+              state,
+            }),
+          )
+          .then(() => setHistoryVersion((version) => version + 1));
+      },
+    };
+  };
+  const link = async () => {
+    const { encodeDesign } = await import('@/lib/generator/link.ts');
+    return `${window.location.origin}${window.location.pathname}${encodeDesign(state)}`;
+  };
+
   return (
-    <section
-      data-generator
-      aria-label={t('generator.label')}
-      className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
-    >
-      <div className="flex min-w-0 flex-col gap-6">
-        <TypePicker value={state.type} onChange={selectType} />
-        {state.type === 'url' && (
-          <UrlForm values={state.url} onChange={update('url')} {...formProps} />
-        )}
-        {state.type === 'text' && (
-          <TextForm values={state.text} onChange={update('text')} {...formProps} />
-        )}
-        {state.type === 'wifi' && (
-          <WifiForm values={state.wifi} onChange={update('wifi')} {...formProps} />
-        )}
-        {state.type === 'vcard' && (
-          <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
-        )}
-        {state.type === 'email' && (
-          <EmailForm values={state.email} onChange={update('email')} {...formProps} />
-        )}
-        {state.type === 'sms' && (
-          <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
-        )}
-        {state.type === 'phone' && (
-          <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
-        )}
-        {state.type === 'whatsapp' && (
-          <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
-        )}
-        {state.type === 'location' && (
-          <LocationForm values={state.location} onChange={update('location')} {...formProps} />
-        )}
-        {state.type === 'event' && (
-          <EventForm values={state.event} onChange={update('event')} {...formProps} />
-        )}
-        <details
-          className="group rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800"
-          onToggle={(event) => setCustomizeOpen(event.currentTarget.open)}
-        >
-          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-(--radius-input) font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-            <Palette className="size-5 text-accent dark:text-accent-on-dark" aria-hidden="true" />
-            {t('generator.customize.title')}
-            <ChevronDown
-              className="ms-auto size-5 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-              aria-hidden="true"
-            />
-          </summary>
-          {customizeOpen && (
-            <CustomizePanel
-              design={state.design}
-              type={state.type}
-              onChange={(patch) => dispatch({ kind: 'design', patch })}
-              onPreset={(id) => dispatch({ kind: 'preset', id })}
-            />
+    <>
+      <section
+        data-generator
+        aria-label={t('generator.label')}
+        className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
+      >
+        <div className="flex min-w-0 flex-col gap-6">
+          <TypePicker value={state.type} onChange={selectType} />
+          {state.type === 'url' && (
+            <UrlForm values={state.url} onChange={update('url')} {...formProps} />
           )}
-        </details>
-      </div>
-      <div className="sticky top-0 z-10 order-first -mx-4 border-b border-zinc-200 bg-white px-4 py-3 lg:top-6 lg:order-none lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-950 lg:dark:bg-transparent">
-        <QrPreview result={result} label={label} options={svgOptions} />
-        <div className="mt-3">
-          <ScanBadge scan={scan} onFix={(patch) => dispatch({ kind: 'design', patch })} />
+          {state.type === 'text' && (
+            <TextForm values={state.text} onChange={update('text')} {...formProps} />
+          )}
+          {state.type === 'wifi' && (
+            <WifiForm values={state.wifi} onChange={update('wifi')} {...formProps} />
+          )}
+          {state.type === 'vcard' && (
+            <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
+          )}
+          {state.type === 'email' && (
+            <EmailForm values={state.email} onChange={update('email')} {...formProps} />
+          )}
+          {state.type === 'sms' && (
+            <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
+          )}
+          {state.type === 'phone' && (
+            <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
+          )}
+          {state.type === 'whatsapp' && (
+            <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
+          )}
+          {state.type === 'location' && (
+            <LocationForm values={state.location} onChange={update('location')} {...formProps} />
+          )}
+          {state.type === 'event' && (
+            <EventForm values={state.event} onChange={update('event')} {...formProps} />
+          )}
+          <details
+            ref={customizeRef}
+            className="group rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800"
+            onToggle={(event) => setCustomizeOpen(event.currentTarget.open)}
+          >
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-(--radius-input) font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              <Palette className="size-5 text-accent dark:text-accent-on-dark" aria-hidden="true" />
+              {t('generator.customize.title')}
+              <ChevronDown
+                className="ms-auto size-5 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </summary>
+            {customizeOpen && (
+              <CustomizePanel
+                design={state.design}
+                type={state.type}
+                onChange={(patch) => dispatch({ kind: 'design', patch })}
+                onPreset={(id) => dispatch({ kind: 'preset', id })}
+              />
+            )}
+          </details>
         </div>
-        <div className="mt-5 hidden lg:block">
-          <DownloadBar result={result} latest={latest} />
+        <div className="sticky top-0 z-10 order-first -mx-4 border-b border-zinc-200 bg-white px-4 py-3 lg:top-6 lg:order-none lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-950 lg:dark:bg-transparent">
+          <QrPreview result={result} label={label} options={svgOptions} />
+          <div className="mt-3">
+            <ScanBadge scan={scan} onFix={(patch) => dispatch({ kind: 'design', patch })} />
+          </div>
+          <div className="mt-5 hidden flex-col gap-3 lg:flex">
+            <DownloadBar result={result} latest={latestWithSave} />
+            <ShareActions result={result} latest={latest} link={link} />
+          </div>
         </div>
-      </div>
-      {/* Mobile: the download bar sticks to the bottom while the generator is on screen, and
+        <div className="lg:hidden">
+          <ShareActions result={result} latest={latest} link={link} />
+        </div>
+        {/* Mobile: the download bar sticks to the bottom while the generator is on screen, and
           stops at its end so it never covers the content below. */}
-      <div className="sticky bottom-0 z-20 -mx-4 border-t border-zinc-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
-        <DownloadBar result={result} latest={latest} />
-      </div>
-    </section>
+        <div className="sticky bottom-0 z-20 -mx-4 border-t border-zinc-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
+          <DownloadBar result={result} latest={latestWithSave} />
+        </div>
+      </section>
+      <RecentCodes
+        version={historyVersion}
+        onRestore={(restored) => dispatch({ kind: 'restore', state: restored })}
+      />
+    </>
   );
 }

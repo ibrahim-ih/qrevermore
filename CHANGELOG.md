@@ -25,3 +25,5 @@ All notable changes to this project are documented here. The format follows
   the logo), and the last 10 downloaded codes kept on the device.
 - A page per content type in six languages (`/wifi`, `/fr/wifi`…) with how-to, tips and FAQ,
   structured data and its own Open Graph image, and a contact page.
+- Four guides in six languages: print size, colors that scan, static vs dynamic codes, Wi-Fi
+  QR code security.

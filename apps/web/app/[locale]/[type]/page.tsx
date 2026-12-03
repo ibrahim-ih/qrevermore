@@ -8,6 +8,7 @@ import { Generator } from '@/components/generator/Generator.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
+import { GuideLinks } from '@/components/seo/GuideLinks.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { typePage, typePages } from '@/content/types/index.ts';
 import { LOCALE_CODES, type Locale } from '@/i18n/config.ts';
@@ -99,6 +100,7 @@ export default async function TypePageRoute({ params }: PageProps<'/[locale]/[ty
           </ul>
         </Section>
         <Faq title={ui.faqTitle} items={page.faq} />
+        <GuideLinks locale={locale} />
         <TypeLinks locale={locale} current={type} title={ui.otherTypes} />
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { encodeMatrix } from './encode.ts';
-import { clampQuietZone, renderSvg } from './svg.ts';
+import { clampLogoSize, clampQuietZone, renderSvg } from './svg.ts';
 
 const matrix = encodeMatrix('https://qrevermore.com');
 
@@ -63,5 +63,63 @@ describe('clampQuietZone', () => {
     [20, 8],
   ])('%s → %i', (value, expected) => {
     expect(clampQuietZone(value)).toBe(expected);
+  });
+});
+
+describe('renderSvg styles', () => {
+  const PNG = 'data:image/png;base64,iVBORw0KGgo=';
+
+  it.each(['rounded', 'dots', 'classy'] as const)('draws %s dots with curves', (dotStyle) => {
+    const svg = renderSvg(matrix, { dotStyle });
+    expect(svg).toContain('shape-rendering="geometricPrecision"');
+    expect(/<path fill="#111827" d="([^"]+)"/.exec(svg)?.[1]).toMatch(/a0\.5 0\.5 0/);
+  });
+
+  it.each(['rounded', 'circle'] as const)('draws %s eyes with curves', (eyeStyle) => {
+    const eyes = /<path fill="#111827" d="([^"]+)"\/><\/svg>$/.exec(
+      renderSvg(matrix, { eyeStyle }),
+    )?.[1];
+    expect(eyes).toMatch(/a/);
+  });
+
+  it('places a logo on a plate and leaves the modules under it out', () => {
+    const plain = renderSvg(matrix, { dotStyle: 'square' });
+    const svg = renderSvg(matrix, { logo: { src: PNG, size: 0.3, plate: true } });
+    expect(svg).toContain(`<image href="${PNG}"`);
+    expect(svg).toMatch(/<path fill="#ffffff" d="M[^"]+"\/><image/);
+    const width = (s: string) =>
+      [...(/<path fill="#111827" d="([^"]+)"/.exec(s)?.[1] ?? '').matchAll(/h(\d+)v1/g)].reduce(
+        (sum, m) => sum + Number(m[1]),
+        0,
+      );
+    expect(width(svg)).toBeLessThan(width(plain));
+  });
+
+  it('draws no plate when asked, and clamps the logo size', () => {
+    const svg = renderSvg(matrix, { logo: { src: PNG, size: 0.9, plate: false } });
+    expect(svg).not.toMatch(/<path fill="#ffffff"/);
+    // 30 % of 25 modules = 7.5, centered at 8.75 (+4 quiet zone).
+    expect(svg).toContain('x="12.75" y="12.75" width="7.5" height="7.5"');
+  });
+
+  it.each([
+    'https://evil.example/x.png',
+    'data:image/svg+xml;base64,PHN2Zz4=',
+    'data:image/png;base64,"><script>',
+  ])('refuses the logo %j', (src) => {
+    expect(() => renderSvg(matrix, { logo: { src } })).toThrow(
+      expect.objectContaining({ code: 'INVALID_LOGO' }),
+    );
+  });
+});
+
+describe('clampLogoSize', () => {
+  it.each([
+    [undefined, 0.22],
+    [0.05, 0.1],
+    [0.25, 0.25],
+    [1, 0.3],
+  ])('%s → %s', (value, expected) => {
+    expect(clampLogoSize(value)).toBe(expected);
   });
 });

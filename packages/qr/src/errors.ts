@@ -7,7 +7,12 @@ export type QrErrorCode =
   | 'MISSING_NAME'
   | 'CONTENT_TOO_LONG'
   | 'INVALID_COLOR'
-  | 'INVALID_LOGO';
+  | 'INVALID_LOGO'
+  | 'INVALID_EMAIL'
+  | 'INVALID_PHONE'
+  | 'INVALID_COORDINATES'
+  | 'MISSING_TITLE'
+  | 'INVALID_DATE';
 
 export class QrError extends Error {
   readonly code: QrErrorCode;

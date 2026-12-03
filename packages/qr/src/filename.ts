@@ -32,6 +32,17 @@ function hint(content: QrContent): string {
         [content.firstName, content.lastName].filter(Boolean).join(' ') ||
         (content.organization ?? '')
       );
+    case 'email':
+      return content.to.split('@')[0] ?? '';
+    case 'sms':
+    case 'phone':
+    case 'whatsapp':
+      // Last digits only: enough to tell files apart without writing the whole number.
+      return content.number.replace(/\D/g, '').slice(-4);
+    case 'location':
+      return content.query.trim().split(/\s+/).slice(0, 3).join(' ');
+    case 'event':
+      return content.title;
   }
 }
 

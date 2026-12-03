@@ -28,6 +28,13 @@ describe('qrFileName', () => {
     [{ type: 'vcard', firstName: 'Sara', lastName: 'Martin' }, 'qrevermore-vcard-sara-martin.png'],
     [{ type: 'vcard', organization: 'Studio' }, 'qrevermore-vcard-studio.png'],
     [{ type: 'wifi', ssid: 'شبكة', security: 'nopass' }, 'qrevermore-wifi.png'],
+    [{ type: 'email', to: 'Hello.World@example.com' }, 'qrevermore-email-hello-world.png'],
+    [{ type: 'phone', number: '+33 6 12 34 56 78' }, 'qrevermore-phone-5678.png'],
+    [{ type: 'location', query: 'Café de Flore, Paris' }, 'qrevermore-location-cafe-de-flore.png'],
+    [
+      { type: 'event', title: 'Soirée jazz', start: '2026-12-24' },
+      'qrevermore-event-soiree-jazz.png',
+    ],
   ] as const)('%o → %s', (content, expected) => {
     expect(qrFileName(content, 'png')).toBe(expected);
   });

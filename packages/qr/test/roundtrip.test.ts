@@ -57,6 +57,25 @@ const CONTENTS: Record<string, QrContent> = {
     note: 'Available Monday to Friday, 9:00 to 18:00; ask for the studio tour.',
   },
   'vcard (Arabic)': { type: 'vcard', firstName: 'يوسف', lastName: 'العلوي', organization: 'مطعم' },
+  email: {
+    type: 'email',
+    to: 'reservations@example.com',
+    subject: 'Table for 4',
+    body: 'Bonjour,\nce soir à 20 h ?',
+  },
+  sms: { type: 'sms', number: '+33 6 12 34 56 78', message: 'Table 4: ready' },
+  phone: { type: 'phone', number: '+33 1 23 45 67 89' },
+  whatsapp: { type: 'whatsapp', number: '+212 6 12 34 56 78', message: 'مرحبا' },
+  location: { type: 'location', query: '48.8584, 2.2945' },
+  'location (geo, address)': { type: 'location', query: 'Café de Flore, Paris', format: 'geo' },
+  event: {
+    type: 'event',
+    title: 'Soirée jazz',
+    start: '2026-12-24T19:30',
+    location: '1 rue de la Paix, Paris',
+    description: 'Free entry; drinks at the bar.',
+  },
+  'event (all day)': { type: 'event', title: 'Fair', start: '2026-06-01', allDay: true },
 };
 
 const STYLES: Record<string, SvgOptions & { errorCorrection?: ErrorCorrection }> = {
@@ -117,4 +136,18 @@ it('every preset is dark on light with a contrast of at least 4.5:1', () => {
     expect(scanContrast(preset.foreground, preset.background).level, preset.id).toBe('good');
     expect(scanContrast(preset.eyeColor, preset.background).level, preset.id).toBe('good');
   }
+});
+
+describe('frame', () => {
+  it.each([
+    ['Scan me', {}],
+    ['Scannez pour le menu', { dotStyle: 'rounded', eyeStyle: 'rounded' }],
+    ['امسح للحصول على قائمة الطعام', { foreground: '#064e3b', eyeColor: '#047857' }],
+    ['', { background: null }],
+  ] as const)('the code in a frame with %j still scans', (text, style) => {
+    for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.event] as QrContent[]) {
+      const { payload, svg } = createQrSvg(content, { ...style, frame: { text } });
+      expect(scan(svg, 1024)).toBe(payload);
+    }
+  });
 });

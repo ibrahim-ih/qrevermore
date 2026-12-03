@@ -36,6 +36,10 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 - Scan check (`lib/generator/scan.ts`, `useScanCheck`): each preview is drawn on a canvas and
   decoded with jsQR (loaded on demand, `lib/generator/decode.ts`), colors are checked, and when
   it fails the first candidate fix that scans is offered in `ScanBadge`.
+- Sharing (`ShareActions`, `lib/generator/share.ts`): copy the PNG, the native share sheet and a
+  design link (`lib/generator/link.ts`, `#d=` fragment, never sent; no Wi-Fi password, no logo).
+  Buttons appear only where supported (they need HTTPS). Recent codes: the last 10 downloads in
+  IndexedDB (`lib/generator/history.ts`, `RecentCodes`).
 - Engine errors (`QrError` codes) are translated under `generator.errors.*` and shown next to
   their field once it has been visited, and in the preview caption.
 - Heavy code (WebAssembly, workers, large libraries) belongs in `import()` calls made on first

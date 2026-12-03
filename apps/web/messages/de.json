@@ -292,6 +292,22 @@
       "endHint": "Leer lassen für eine Stunde (oder einen Tag).",
       "location": "Ort",
       "description": "Details"
+    },
+    "share": {
+      "share": "Teilen",
+      "shared": "Geteilt",
+      "copy": "Bild kopieren",
+      "copied": "Bild kopiert",
+      "link": "Link zu diesem Design kopieren",
+      "linkCopied": "Link kopiert",
+      "linkNote": "Der Link enthält Inhalt und Stil, aber weder das Logo noch ein WLAN-Passwort.",
+      "error": "Das hat hier nicht geklappt. Laden Sie das Bild stattdessen herunter."
+    },
+    "history": {
+      "title": "Ihre letzten Codes",
+      "hint": "Ihre letzten 10 Downloads, nur auf diesem Gerät gespeichert.",
+      "restore": "Wieder öffnen: {label}",
+      "clear": "Verlauf löschen"
     }
   },
   "cloud": {

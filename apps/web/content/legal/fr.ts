@@ -33,7 +33,7 @@ const fr: LegalContent = {
         heading: 'Cookies et stockage dans votre navigateur',
         body: [
           '{name} utilise un seul cookie, NEXT_LOCALE, et uniquement si vous choisissez une langue avec le bouton prévu à cet effet. Il mémorise ce choix pendant un an. Il est strictement fonctionnel, c’est pourquoi il n’y a pas de bandeau cookies. Aucun cookie publicitaire ni de pistage.',
-          'Votre navigateur conserve aussi votre thème clair ou sombre, uniquement sur votre appareil. Vous pouvez l’effacer à tout moment depuis les réglages de votre navigateur.',
+          'Votre navigateur conserve aussi votre thème clair ou sombre, uniquement sur votre appareil. Vous pouvez l’effacer à tout moment depuis les réglages de votre navigateur. Les 10 derniers codes que vous téléchargez y sont aussi gardés, pour pouvoir les rouvrir ; ils ne quittent jamais votre appareil, et le bouton « Effacer l’historique » les supprime.',
         ],
       },
       {

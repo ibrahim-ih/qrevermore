@@ -292,6 +292,22 @@
       "endHint": "Laissez vide pour une heure (ou une journée).",
       "location": "Lieu",
       "description": "Détails"
+    },
+    "share": {
+      "share": "Partager",
+      "shared": "Partagé",
+      "copy": "Copier l’image",
+      "copied": "Image copiée",
+      "link": "Copier le lien de ce design",
+      "linkCopied": "Lien copié",
+      "linkNote": "Le lien garde le contenu et le style, sans le logo ni le mot de passe Wi-Fi.",
+      "error": "Ça n’a pas marché ici. Téléchargez plutôt l’image."
+    },
+    "history": {
+      "title": "Vos codes récents",
+      "hint": "Vos 10 derniers téléchargements, gardés sur cet appareil uniquement.",
+      "restore": "Rouvrir : {label}",
+      "clear": "Effacer l’historique"
     }
   },
   "cloud": {

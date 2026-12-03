@@ -33,7 +33,7 @@ const pt: LegalContent = {
         heading: 'Cookies e armazenamento no seu navegador',
         body: [
           'O {name} usa um único cookie, NEXT_LOCALE, e só se você escolher um idioma pelo botão de idioma. Ele guarda essa escolha por um ano. É estritamente funcional, por isso não há aviso de cookies. Não há cookies de publicidade nem de rastreamento.',
-          'Seu navegador também guarda seu tema claro ou escuro, só no seu aparelho. Você pode apagá-lo quando quiser nas configurações do navegador.',
+          'Seu navegador também guarda seu tema claro ou escuro, só no seu aparelho. Você pode apagá-lo quando quiser nas configurações do navegador. Ele também guarda os 10 últimos códigos que você baixa, para você poder reabri-los; eles nunca saem do seu aparelho, e o botão “Limpar histórico” os apaga.',
         ],
       },
       {

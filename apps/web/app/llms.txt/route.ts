@@ -1,5 +1,6 @@
 import { CONTENT_TYPES } from '@qrevermore/qr';
 
+import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
 import { typePage } from '@/content/types/index.ts';
 import { DEFAULT_LOCALE } from '@/i18n/config.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -23,6 +24,12 @@ export function GET() {
     ...CONTENT_TYPES.map((type) => {
       const page = typePage(DEFAULT_LOCALE, type);
       return link(page.h1, `/${type}`, page.intro);
+    }),
+    '',
+    '## Guides',
+    ...GUIDE_SLUGS.map((slug) => {
+      const guide = guides(DEFAULT_LOCALE).guides[slug];
+      return link(guide.h1, `/guides/${slug}`, guide.intro);
     }),
     '',
     'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt) and Arabic (/ar).',

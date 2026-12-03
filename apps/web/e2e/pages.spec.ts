@@ -22,7 +22,9 @@ test.describe('type pages without JavaScript', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'How do I make a Wi-Fi QR code?' }),
     ).toBeVisible();
-    await expect(page.getByText('Is it safe to share Wi-Fi with a QR code?')).toBeVisible();
+    await expect(
+      page.locator('dt', { hasText: 'Is it safe to share Wi-Fi with a QR code?' }),
+    ).toBeVisible();
     // Internal links to the other types, crawlable.
     await page.getByRole('link', { name: 'Contact QR code' }).click();
     await expect(page).toHaveURL(/\/vcard$/);
@@ -104,4 +106,23 @@ test('the contact page offers email and GitHub, in every language', async ({ pag
   );
   await page.goto('/ar/contact');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('اتصل بنا');
+});
+
+test('guides answer first, link to each other and to the generator', async ({ page, request }) => {
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Guides' }).click();
+  await expect(page).toHaveURL(/\/guides$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('QR code guides');
+  await page.getByRole('link', { name: 'Is it safe to share Wi-Fi with a QR code?' }).click();
+  await expect(page).toHaveURL(/\/guides\/wifi-security$/);
+  await expect(page).toHaveTitle('Is a Wi-Fi QR code safe? How to share it well | QRevermore');
+  await page.getByRole('link', { name: 'Make a Wi-Fi QR code' }).click();
+  await expect(page).toHaveURL(/\/wifi$/);
+
+  const html = await (await request.get('/de/guides/print-size')).text();
+  expect(await jsonLdTypes(html)).toEqual(['Article', 'BreadcrumbList', 'Organization']);
+  expect(html).toMatch(/hrefLang="pt" href="[^"]*\/pt\/guides\/print-size"/);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>http://localhost:3000/ar/guides/static-vs-dynamic</loc>');
+  expect((await request.get('/guides/nope')).status()).toBe(404);
 });

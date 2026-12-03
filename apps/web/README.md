@@ -33,6 +33,9 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
   is in `lib/generator/` (form state → engine content → result) and the QR engine in
   `packages/qr`. Everything runs in the browser; analytics only receive the type and the format
   (`qr_type_selected`, `qr_downloaded`).
+- Scan check (`lib/generator/scan.ts`, `useScanCheck`): each preview is drawn on a canvas and
+  decoded with jsQR (loaded on demand, `lib/generator/decode.ts`), colors are checked, and when
+  it fails the first candidate fix that scans is offered in `ScanBadge`.
 - Engine errors (`QrError` codes) are translated under `generator.errors.*` and shown next to
   their field once it has been visited, and in the preview caption.
 - Heavy code (WebAssembly, workers, large libraries) belongs in `import()` calls made on first

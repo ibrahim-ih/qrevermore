@@ -211,6 +211,24 @@
         "pngSize": "PNG size",
         "pngSizeValue": "{size} × {size} px"
       }
+    },
+    "scan": {
+      "ok": "Checked: it scans.",
+      "issue": {
+        "unreadable": "Phones may not be able to read this design.",
+        "lowContrast": "Low contrast: some phones may struggle to read it.",
+        "inverted": "Light dots on a dark background: some older readers can’t scan it."
+      },
+      "fix": {
+        "swapColors": "Swap the colors",
+        "darkerDots": "Use darker colors",
+        "logoPlate": "Add a plate behind the logo",
+        "smallerLogo": "Make the logo smaller",
+        "widerMargin": "Use a wider margin",
+        "roundedDots": "Use rounded dots",
+        "all": "Fix it in one click"
+      },
+      "noFix": "Try darker dots, a lighter background or a smaller logo."
     }
   },
   "cloud": {

@@ -211,6 +211,24 @@
         "pngSize": "Taille du PNG",
         "pngSizeValue": "{size} × {size} px"
       }
+    },
+    "scan": {
+      "ok": "Vérifié : il se scanne.",
+      "issue": {
+        "unreadable": "Les téléphones risquent de ne pas lire ce design.",
+        "lowContrast": "Contraste faible : certains téléphones auront du mal à le lire.",
+        "inverted": "Points clairs sur fond sombre : certains anciens lecteurs ne le scannent pas."
+      },
+      "fix": {
+        "swapColors": "Inverser les couleurs",
+        "darkerDots": "Prendre des couleurs plus foncées",
+        "logoPlate": "Ajouter une plaque derrière le logo",
+        "smallerLogo": "Réduire le logo",
+        "widerMargin": "Élargir la marge",
+        "roundedDots": "Passer aux points arrondis",
+        "all": "Corriger en un clic"
+      },
+      "noFix": "Essayez des points plus foncés, un fond plus clair ou un logo plus petit."
     }
   },
   "cloud": {

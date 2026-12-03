@@ -6,7 +6,8 @@ export type QrErrorCode =
   | 'MISSING_PASSWORD'
   | 'MISSING_NAME'
   | 'CONTENT_TOO_LONG'
-  | 'INVALID_COLOR';
+  | 'INVALID_COLOR'
+  | 'INVALID_LOGO';
 
 export class QrError extends Error {
   readonly code: QrErrorCode;

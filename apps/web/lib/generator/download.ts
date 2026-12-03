@@ -11,6 +11,3 @@ export function saveFile(blob: Blob, fileName: string): void {
   // Safari starts the download asynchronously: keep the URL alive a moment.
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
-
-/** Size of the downloaded PNG and of the SVG's width/height attributes. */
-export const DOWNLOAD_SIZE = 1024;

@@ -106,7 +106,8 @@
       "MISSING_PASSWORD": "Saisissez le mot de passe, ou choisissez un réseau ouvert.",
       "MISSING_NAME": "Saisissez un nom ou une entreprise.",
       "CONTENT_TOO_LONG": "Trop de contenu pour un seul QR code. Raccourcissez-le, ou mettez plutôt un lien vers une page.",
-      "INVALID_COLOR": "Cette couleur n’est pas valide."
+      "INVALID_COLOR": "Cette couleur n’est pas valide.",
+      "INVALID_LOGO": "Ce logo ne peut pas être utilisé. Essayez une autre image."
     },
     "preview": {
       "blank": "Votre QR code apparaît ici pendant que vous tapez.",
@@ -125,6 +126,91 @@
       "done": "Téléchargé",
       "error": "Le téléchargement a échoué. Réessayez.",
       "local": "Créé sur votre appareil : rien n’est envoyé."
+    },
+    "customize": {
+      "title": "Personnaliser",
+      "presets": {
+        "title": "Style",
+        "custom": "Personnalisé",
+        "soft": "Doux",
+        "classic": "Classique",
+        "emerald": "Émeraude",
+        "ocean": "Océan",
+        "plum": "Prune",
+        "sunset": "Couchant",
+        "ink": "Encre",
+        "dots": "Points"
+      },
+      "colors": {
+        "title": "Couleurs",
+        "foreground": "Points",
+        "background": "Fond",
+        "eyes": "Coins",
+        "hex": "Code hexadécimal : {name}",
+        "transparent": "Fond transparent"
+      },
+      "contrast": {
+        "good": "Contraste {ratio}:1, se scanne bien.",
+        "fair": "Contraste {ratio}:1, peut être difficile à scanner.",
+        "poor": "Contraste {ratio}:1, trop faible : il risque de ne pas se scanner.",
+        "inverted": "Points clairs sur fond sombre : certains anciens lecteurs ne le lisent pas."
+      },
+      "logo": {
+        "title": "Logo",
+        "add": "Ajouter votre logo",
+        "drop": "ou déposez une image ici",
+        "formats": "PNG, JPEG, WebP, GIF ou SVG. Il reste sur votre appareil.",
+        "icons": "Ou choisissez une icône",
+        "size": "Taille du logo",
+        "plate": "Plaque blanche derrière le logo",
+        "remove": "Retirer le logo",
+        "current": "Logo : {name}",
+        "errors": {
+          "type": "Ce fichier n’est pas une image utilisable. Essayez PNG, JPEG, WebP, GIF ou SVG.",
+          "tooBig": "Cette image est trop lourde (20 Mo maximum).",
+          "unreadable": "Impossible de lire cette image."
+        },
+        "icon": {
+          "wifi": "Wi-Fi",
+          "menu": "Menu",
+          "phone": "Téléphone",
+          "mail": "E-mail",
+          "location": "Adresse",
+          "camera": "Photo",
+          "shop": "Boutique",
+          "heart": "Cœur"
+        }
+      },
+      "shape": {
+        "title": "Forme",
+        "dots": "Points",
+        "eyes": "Coins",
+        "dotStyle": {
+          "square": "Carrés",
+          "rounded": "Arrondis",
+          "dots": "Ronds",
+          "classy": "Élégants"
+        },
+        "eyeStyle": {
+          "square": "Carrés",
+          "rounded": "Arrondis",
+          "circle": "Ronds"
+        }
+      },
+      "advanced": {
+        "title": "Avancé",
+        "errorCorrection": "Correction d’erreur",
+        "ecAuto": "Automatique ({level})",
+        "ecL": "L · 7 % (code le plus petit)",
+        "ecM": "M · 15 %",
+        "ecQ": "Q · 25 %",
+        "ecH": "H · 30 % (idéal avec un logo)",
+        "ecHint": "Plus de correction aide le code à résister aux dégâts ou à un logo, mais ajoute des points.",
+        "quietZone": "Marge",
+        "quietZoneValue": "{count} modules",
+        "pngSize": "Taille du PNG",
+        "pngSizeValue": "{size} × {size} px"
+      }
     }
   },
   "cloud": {

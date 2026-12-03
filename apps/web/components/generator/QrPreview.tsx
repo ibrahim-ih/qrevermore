@@ -1,4 +1,4 @@
-import { renderSvg, type QrMatrix } from '@qrevermore/qr';
+import { renderSvg, type QrMatrix, type SvgOptions } from '@qrevermore/qr';
 import { QrCode } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -9,19 +9,23 @@ interface QrPreviewProps {
   result: GenerateResult;
   /** Accessible description of the code ("QR code for the Wi-Fi network Home"). */
   label: string;
+  /** Colors, shapes, logo and margin of the design. */
+  options: SvgOptions;
 }
 
 /**
  * The live code, on a white card in both themes so it looks like the printed object. Shown as an
  * <img> of the SVG (data URL): crisp at any size, with a real text alternative.
  */
-export function QrPreview({ result, label }: QrPreviewProps) {
+export function QrPreview({ result, label, options }: QrPreviewProps) {
   const t = useTranslations();
   const matrix: QrMatrix | null = result.status === 'ready' ? result.matrix : null;
   const src = useMemo(
     () =>
-      matrix ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderSvg(matrix))}` : null,
-    [matrix],
+      matrix
+        ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderSvg(matrix, options))}`
+        : null,
+    [matrix, options],
   );
 
   let status: string;

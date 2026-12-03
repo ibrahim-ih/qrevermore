@@ -1,5 +1,6 @@
 import {
   buildPayload,
+  type ErrorCorrection,
   encodeMatrix,
   isQrError,
   type QrContent,
@@ -13,11 +14,20 @@ export type GenerateResult =
   | { status: 'ready'; content: QrContent; payload: string; matrix: QrMatrix };
 
 /** Builds the code for the preview and the downloads; engine errors become codes for the UI. */
-export function generate(content: QrContent, blank: boolean): GenerateResult {
+export function generate(
+  content: QrContent,
+  blank: boolean,
+  errorCorrection: ErrorCorrection = 'M',
+): GenerateResult {
   if (blank) return { status: 'blank' };
   try {
     const payload = buildPayload(content);
-    return { status: 'ready', content, payload, matrix: encodeMatrix(payload) };
+    return {
+      status: 'ready',
+      content,
+      payload,
+      matrix: encodeMatrix(payload, { errorCorrection }),
+    };
   } catch (error) {
     if (isQrError(error)) return { status: 'error', code: error.code };
     throw error;

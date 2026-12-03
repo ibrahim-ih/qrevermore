@@ -1,10 +1,13 @@
 'use client';
 
 import type { QrContent, QrContentType } from '@qrevermore/qr';
+import { ChevronDown, Palette } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useReducer, useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
+import { errorCorrectionOf, svgOptionsOf } from '@/lib/generator/design.ts';
 import { ERROR_FIELD, generate, type GenerateResult } from '@/lib/generator/result.ts';
 import {
   contentOf,
@@ -22,6 +25,12 @@ import { VCardForm } from './forms/VCardForm.tsx';
 import { WifiForm } from './forms/WifiForm.tsx';
 import { QrPreview } from './QrPreview.tsx';
 import { TypePicker } from './TypePicker.tsx';
+
+/** Loaded on first opening: the design options stay out of the landing page's JavaScript. */
+const CustomizePanel = dynamic(() => import('./customize/CustomizePanel.tsx'), {
+  ssr: false,
+  loading: () => <div className="h-40" aria-hidden="true" />,
+});
 
 /** The preview follows the typing after this pause, so it doesn't flicker on every key. */
 const PREVIEW_DELAY_MS = 150;
@@ -62,14 +71,16 @@ export function Generator() {
 
   const debounced = useDebounced(state, PREVIEW_DELAY_MS);
   const result: GenerateResult = useMemo(
-    () => generate(contentOf(debounced), isBlank(debounced)),
+    () => generate(contentOf(debounced), isBlank(debounced), errorCorrectionOf(debounced.design)),
     [debounced],
   );
+  const svgOptions = useMemo(() => svgOptionsOf(debounced.design), [debounced.design]);
+  const [customizeOpen, setCustomizeOpen] = useState(false);
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
   const latest = () => {
-    const fresh = generate(contentOf(state), isBlank(state));
-    return { result: fresh, label: describe(fresh) };
+    const fresh = generate(contentOf(state), isBlank(state), errorCorrectionOf(state.design));
+    return { result: fresh, label: describe(fresh), design: state.design };
   };
 
   const errorFor = useCallback(
@@ -117,9 +128,29 @@ export function Generator() {
         {state.type === 'vcard' && (
           <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
         )}
+        <details
+          className="group rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800"
+          onToggle={(event) => setCustomizeOpen(event.currentTarget.open)}
+        >
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-(--radius-input) font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            <Palette className="size-5 text-accent dark:text-accent-on-dark" aria-hidden="true" />
+            {t('generator.customize.title')}
+            <ChevronDown
+              className="ms-auto size-5 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </summary>
+          {customizeOpen && (
+            <CustomizePanel
+              design={state.design}
+              onChange={(patch) => dispatch({ kind: 'design', patch })}
+              onPreset={(id) => dispatch({ kind: 'preset', id })}
+            />
+          )}
+        </details>
       </div>
       <div className="sticky top-0 z-10 order-first -mx-4 border-b border-zinc-200 bg-white px-4 py-3 lg:top-6 lg:order-none lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-950 lg:dark:bg-transparent">
-        <QrPreview result={result} label={label} />
+        <QrPreview result={result} label={label} options={svgOptions} />
         <div className="mt-5 hidden lg:block">
           <DownloadBar result={result} latest={latest} />
         </div>

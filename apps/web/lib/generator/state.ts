@@ -6,12 +6,21 @@ import type {
   WifiSecurity,
 } from '@qrevermore/qr';
 
+import {
+  applyPreset,
+  DEFAULT_DESIGN,
+  type Design,
+  type DesignPatch,
+  updateDesign,
+} from './design.ts';
+
 /**
  * What the user typed, kept per type: switching from Wi-Fi to URL and back keeps both forms.
  * Values are the raw form strings; `contentOf()` turns the current form into engine content.
  */
 export interface GeneratorState {
   type: QrContentType;
+  design: Design;
   url: { url: string };
   text: { text: string };
   wifi: { ssid: string; password: string; security: WifiSecurity; hidden: boolean };
@@ -36,12 +45,15 @@ export type FormValues<T extends QrContentType> = GeneratorState[T];
 
 export type GeneratorAction =
   | { kind: 'type'; type: QrContentType }
+  | { kind: 'design'; patch: DesignPatch }
+  | { kind: 'preset'; id: string }
   | {
       [T in QrContentType]: { kind: 'update'; type: T; patch: Partial<GeneratorState[T]> };
     }[QrContentType];
 
 export const INITIAL_STATE: GeneratorState = {
   type: 'url',
+  design: DEFAULT_DESIGN,
   url: { url: '' },
   text: { text: '' },
   wifi: { ssid: '', password: '', security: 'WPA', hidden: false },
@@ -68,6 +80,10 @@ export function generatorReducer(state: GeneratorState, action: GeneratorAction)
       return state.type === action.type ? state : { ...state, type: action.type };
     case 'update':
       return { ...state, [action.type]: { ...state[action.type], ...action.patch } };
+    case 'design':
+      return { ...state, design: updateDesign(state.design, action.patch) };
+    case 'preset':
+      return { ...state, design: applyPreset(state.design, action.id) };
   }
 }
 

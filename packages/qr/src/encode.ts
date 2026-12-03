@@ -1,4 +1,4 @@
-import { encode } from 'uqr';
+import { encode, QrCodeDataType } from 'uqr';
 
 import { QrError } from './errors.ts';
 
@@ -15,6 +15,11 @@ export interface QrMatrix {
   errorCorrection: ErrorCorrection;
   /** `modules[y][x]` is true for a dark module. */
   modules: boolean[][];
+  /**
+   * `pattern[y][x]` is true for the timing and alignment patterns: modules readers use to
+   * measure the grid, which styled renderers keep square-ish.
+   */
+  pattern: boolean[][];
 }
 
 export interface EncodeOptions {
@@ -38,7 +43,16 @@ export function encodeMatrix(payload: string, options: EncodeOptions = {}): QrMa
   const data = COMPACT.test(payload) ? payload : Array.from(utf8.encode(payload));
   try {
     const result = encode(data, { ecc: errorCorrection, border: 0 });
-    return { version: result.version, size: result.size, errorCorrection, modules: result.data };
+    const pattern = result.types.map((row) =>
+      row.map((type) => type === QrCodeDataType.Timing || type === QrCodeDataType.Alignment),
+    );
+    return {
+      version: result.version,
+      size: result.size,
+      errorCorrection,
+      modules: result.data,
+      pattern,
+    };
   } catch (error) {
     if (error instanceof RangeError && /too long/i.test(error.message)) {
       throw new QrError(

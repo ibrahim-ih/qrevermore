@@ -1,8 +1,10 @@
+export * from './color.ts';
 export * from './encode.ts';
 export * from './errors.ts';
 export * from './filename.ts';
 export * from './payload/index.ts';
 export * from './png.ts';
+export * from './presets.ts';
 export * from './svg.ts';
 
 import { encodeMatrix, type EncodeOptions } from './encode.ts';

@@ -155,6 +155,12 @@ export async function buildApp({
     void reply.code(500).send(apiError('INTERNAL', 'Internal server error.'));
   });
 
+  // The root answers with where things are, so opening the API address in a browser isn't a 404.
+  app.get('/', { config: { rateLimit: false } }, async () => ({
+    name: 'QRevermore API',
+    health: '/v1/health',
+  }));
+
   await app.register(
     async (v1) => {
       await v1.register(healthRoutes(ctx));

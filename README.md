@@ -41,14 +41,16 @@ Spanish, German, Portuguese and Arabic.
 ```bash
 nvm use && corepack enable && pnpm install   # or: fnm use
 cp .env.example .env
-pnpm dev            # web → http://localhost:3000 · api → http://localhost:4000/v1/health
+pnpm dev            # the site → http://localhost:3000
+pnpm dev:all        # site + API (server features, v2) → http://localhost:4000/v1/health
 ```
 
 ## Scripts
 
 | Script                         | What it does                                                                        |
 | ------------------------------ | ----------------------------------------------------------------------------------- |
-| `pnpm dev`                     | Runs the web app (:3000) and the API (:4000) in watch mode                          |
+| `pnpm dev`                     | Runs the web app (:3000) in watch mode                                              |
+| `pnpm dev:all`                 | Web app (:3000) and API (:4000), for server features                                |
 | `pnpm build`                   | Builds every package (static site in `apps/web/out`, API bundle in `apps/api/dist`) |
 | `pnpm lint`                    | ESLint on the whole repo (fails on warnings)                                        |
 | `pnpm format` / `format:check` | Prettier write / check                                                              |

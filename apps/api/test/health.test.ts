@@ -60,6 +60,14 @@ describe('security headers', () => {
   });
 });
 
+describe('root', () => {
+  it('points to the health check instead of a 404', async () => {
+    const res = await app.inject({ method: 'GET', url: '/' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ name: 'QRevermore API', health: '/v1/health' });
+  });
+});
+
 describe('unknown routes', () => {
   it('use the shared error format', async () => {
     const res = await app.inject({ method: 'GET', url: '/v1/nope' });

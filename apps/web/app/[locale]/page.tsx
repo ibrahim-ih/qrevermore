@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { CharCounter } from '@/components/CharCounter.tsx';
+import { CloudNotice } from '@/components/CloudNotice.tsx';
+import { Generator } from '@/components/generator/Generator.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
+import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
+import { GuideLinks } from '@/components/seo/GuideLinks.tsx';
+import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -24,10 +28,10 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
   const steps = [t('home.how.step1'), t('home.how.step2'), t('home.how.step3')];
-  const faq = [1, 2, 3].map((n) => ({ q: t(`home.faq.q${n}`), a: t(`home.faq.a${n}`) }));
+  const faq = [1, 2, 3, 4].map((n) => ({ q: t(`home.faq.q${n}`), a: t(`home.faq.a${n}`) }));
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:py-10">
+    <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-4 py-6 sm:py-10">
       <JsonLd
         data={[
           webApplication(locale as Locale, '/', BRAND.name, t('metadata.description')),
@@ -39,12 +43,25 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           {t('home.hero.title')}
         </h1>
         <p className="text-pretty text-zinc-600 dark:text-zinc-400">{t('home.hero.subtitle')}</p>
-        <p className="text-sm font-medium text-indigo-900 dark:text-indigo-200">
+        <p className="text-sm font-medium text-accent dark:text-accent-on-dark">
           {t('home.hero.free')}
         </p>
       </div>
-      <CharCounter />
-      <div className="mt-10 flex w-full flex-col gap-10">
+      <Generator />
+      <div className="mt-6 flex w-full max-w-3xl flex-col gap-10">
+        <CloudNotice />
+        <Section id="why" title={t('home.why.title')}>
+          <ul className="flex list-disc flex-col gap-2 ps-5">
+            {[
+              t('home.why.free'),
+              t('home.why.forever'),
+              t('home.why.private'),
+              t('home.why.checked'),
+            ].map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Section>
         <Section id="how-it-works" title={t('home.how.title')}>
           <ol className="flex list-decimal flex-col gap-2 ps-5">
             {steps.map((step) => (
@@ -53,6 +70,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </ol>
         </Section>
         <Faq title={t('home.faq.title')} items={faq} />
+        <GuideLinks locale={locale as Locale} />
+        <TypeLinks
+          locale={locale as Locale}
+          current="url"
+          title={typePages(locale as Locale).ui.otherTypes}
+        />
       </div>
     </div>
   );

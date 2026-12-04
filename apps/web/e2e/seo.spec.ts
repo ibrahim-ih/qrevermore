@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-import { CLOUD } from './flags.ts';
-
 /** JSON-LD blocks of a page, flattened. */
 function jsonLd(html: string) {
   return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(
@@ -17,22 +15,22 @@ test.describe('without JavaScript', () => {
 
   test('the home page is complete as static HTML', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('My Tool — Free online character counter');
+    await expect(page).toHaveTitle('QRevermore — Free QR code generator, codes never expire');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Count characters, words and lines',
+      'Free QR code generator: codes that work forever',
     );
-    await expect(page.getByRole('textbox', { name: 'Your text' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Website or link' })).toBeVisible();
     for (const h2 of ['How does it work?', 'Frequently asked questions']) {
       await expect(page.getByRole('heading', { level: 2, name: h2 })).toBeVisible();
     }
-    await expect(page.getByText('Is my text sent anywhere?')).toBeVisible();
+    await expect(page.getByText('Do these QR codes expire?')).toBeVisible();
   });
 
   test('pages link to each other with plain links (crawlable)', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Privacy' }).click();
     await expect(page).toHaveURL(/\/privacy$/);
-    await page.getByRole('link', { name: 'My Tool home' }).click();
+    await page.getByRole('link', { name: 'QRevermore home' }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 });
@@ -60,7 +58,7 @@ test('every page has valid structured data, a canonical URL and its alternates',
 
 test('translated pages are written in their language, with every alternate', async ({ page }) => {
   await page.goto('/fr');
-  await expect(page).toHaveTitle('My Tool — Compteur de caractères gratuit en ligne');
+  await expect(page).toHaveTitle('QRevermore — Générateur de QR code gratuit et permanent');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.getByRole('heading', { level: 2, name: 'Questions fréquentes' })).toBeVisible();
   for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {
@@ -78,22 +76,12 @@ test('unknown pages are 404 in their language', async ({ page, request }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seite nicht gefunden');
 });
 
-test('the tool counts as you type, and says where it runs', async ({ page }) => {
+test('the home page says the codes are free, static and private', async ({ page }) => {
   await page.goto('/');
-  const box = page.getByRole('textbox', { name: 'Your text' });
-  await box.fill('Hello big\nworld 👍');
-  await expect(page.locator('[data-stat="characters"]')).toHaveText('17');
-  await expect(page.locator('[data-stat="charactersNoSpaces"]')).toHaveText('14');
-  await expect(page.locator('[data-stat="words"]')).toHaveText('4');
-  await expect(page.locator('[data-stat="lines"]')).toHaveText('2');
-  await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(box).toHaveValue('');
-  await expect(page.locator('[data-stat="words"]')).toHaveText('0');
-  await expect(page.getByText('Runs in your browser: your text is never sent.')).toBeVisible();
-  await expect(page.getByText(/Server features are coming soon/)).toHaveCount(CLOUD ? 0 : 1);
-  await expect(page.getByRole('button', { name: 'Check on the server' })).toHaveCount(
-    CLOUD ? 1 : 0,
-  );
+  await expect(
+    page.getByText('Made on your device: nothing is uploaded.').filter({ visible: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/Dynamic codes .* are coming soon/)).toBeVisible();
 });
 
 test('staging is never indexed', async ({ request }) => {
@@ -115,7 +103,7 @@ test('sitemap, llms.txt and the Open Graph image', async ({ request, page }) => 
   const llms = await request.get('/llms.txt');
   expect(llms.headers()['content-type']).toContain('text/plain');
   const text = await llms.text();
-  expect(text).toContain('# My Tool');
+  expect(text).toContain('# QRevermore');
   expect(text).toContain('[Privacy policy](http://localhost:3000/privacy)');
 
   const og = await request.get('/og.png');
@@ -145,7 +133,7 @@ test('the logo is served as favicon, touch icon and app icons', async ({ request
     name: string;
     icons: Array<{ src: string; purpose?: string }>;
   };
-  expect(manifest.name).toBe('My Tool');
+  expect(manifest.name).toBe('QRevermore');
   expect(manifest.icons.map((i) => i.src)).toContain('/icons/maskable-512.png');
   await page.goto('/');
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);

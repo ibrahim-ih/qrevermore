@@ -1,4 +1,4 @@
-import type { JobCreated, JobView } from '@starter/types';
+import type { JobCreated, JobView } from '@qrevermore/types';
 
 import { publicEnv } from '../env.ts';
 
@@ -11,7 +11,7 @@ import { publicEnv } from '../env.ts';
 const API = publicEnv.NEXT_PUBLIC_API_URL.replace(/\/+$/, '');
 const API_ORIGIN = new URL(API).origin;
 
-/** An API error code (`@starter/types`), or NETWORK when the server couldn't be reached. */
+/** An API error code (`@qrevermore/types`), or NETWORK when the server couldn't be reached. */
 export class CloudError extends Error {
   constructor(
     readonly code: string,

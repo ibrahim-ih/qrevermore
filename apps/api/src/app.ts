@@ -1,6 +1,6 @@
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
-import { apiError } from '@starter/types';
+import { apiError } from '@qrevermore/types';
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
 
 import type { ApiContext } from './context.ts';
@@ -82,7 +82,7 @@ export async function buildApp({
     storage,
     queue: bull ?? new MemoryQueue(processor, env.WORKER_CONCURRENCY),
     quota: bull
-      ? new RedisQuota(bull.redis, `${redisPrefix ?? 'web-tool'}:quota`)
+      ? new RedisQuota(bull.redis, `${redisPrefix ?? 'qrevermore'}:quota`)
       : new MemoryQuota(),
     now,
   };
@@ -114,7 +114,7 @@ export async function buildApp({
   await app.register(rateLimit, {
     max: env.RATE_LIMIT_PER_MINUTE,
     timeWindow: 60_000,
-    ...(bull ? { redis: bull.redis, nameSpace: `${redisPrefix ?? 'web-tool'}:rate:` } : {}),
+    ...(bull ? { redis: bull.redis, nameSpace: `${redisPrefix ?? 'qrevermore'}:rate:` } : {}),
     errorResponseBuilder: (_request, context) =>
       new ApiError('RATE_LIMITED', 'Too many requests. Try again in a minute.', {
         limit: context.max,
@@ -154,6 +154,12 @@ export async function buildApp({
     report(error);
     void reply.code(500).send(apiError('INTERNAL', 'Internal server error.'));
   });
+
+  // The root answers with where things are, so opening the API address in a browser isn't a 404.
+  app.get('/', { config: { rateLimit: false } }, async () => ({
+    name: 'QRevermore API',
+    health: '/v1/health',
+  }));
 
   await app.register(
     async (v1) => {

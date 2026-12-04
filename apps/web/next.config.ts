@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Workspace packages ship TypeScript source.
-  transpilePackages: ['@starter/types'],
+  transpilePackages: ['@qrevermore/types', '@qrevermore/qr'],
   // `next dev` only (an export has no server): the same headers as _headers, and English pages
   // without prefix like on Pages.
   ...(dev && {
@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
       return {
         beforeFiles: [
           {
-            source: `/:path((?!${LOCALE_CODES.join('|')}|_next|og\\.png|icon\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)`,
+            source: `/:path((?!${LOCALE_CODES.join('|')}|_next|og\\.png|og/|icon\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)`,
             destination: `/${DEFAULT_LOCALE}/:path`,
           },
         ],

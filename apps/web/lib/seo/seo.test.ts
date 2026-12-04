@@ -46,7 +46,7 @@ describe('JSON-LD', () => {
         { position: 2, item: 'http://localhost:3000/ar/x' },
       ],
     });
-    expect(webApplication('en', '/', 'My Tool', 'd')).toMatchObject({
+    expect(webApplication('en', '/', 'QRevermore', 'd')).toMatchObject({
       '@type': 'WebApplication',
       isAccessibleForFree: true,
       offers: { price: '0' },
@@ -79,7 +79,28 @@ describe('hreflang and sitemap', () => {
   it('lists every page with lastmod and its alternates', async () => {
     const pages = await sitemapPages();
     const paths = pages.map((p) => p.path);
-    expect(paths).toEqual(['/', '/privacy', '/terms', '/legal']);
+    expect(paths).toEqual([
+      '/',
+      '/url',
+      '/text',
+      '/wifi',
+      '/vcard',
+      '/email',
+      '/sms',
+      '/phone',
+      '/whatsapp',
+      '/location',
+      '/event',
+      '/guides',
+      '/guides/print-size',
+      '/guides/colors',
+      '/guides/static-vs-dynamic',
+      '/guides/wifi-security',
+      '/contact',
+      '/privacy',
+      '/terms',
+      '/legal',
+    ]);
     const entries = sitemapEntries(pages);
     const home = entries.filter((e) => /^http:\/\/localhost:3000\/(fr|es|de|pt|ar)?$/.test(e.url));
     expect(home).toHaveLength(6);
@@ -88,7 +109,7 @@ describe('hreflang and sitemap', () => {
       ar: 'http://localhost:3000/ar',
       'x-default': 'http://localhost:3000/',
     });
-    expect(entries).toHaveLength(4 * 6);
+    expect(entries).toHaveLength(20 * 6);
     for (const entry of entries) expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

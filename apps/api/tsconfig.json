@@ -1,5 +1,5 @@
 {
-  "extends": "@starter/config/tsconfig.base.json",
+  "extends": "@qrevermore/config/tsconfig.base.json",
   "compilerOptions": {
     "types": ["node"]
   },

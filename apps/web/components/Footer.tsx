@@ -20,6 +20,7 @@ export async function Footer() {
               { href: '/privacy', label: t('footer.privacy') },
               { href: '/terms', label: t('footer.terms') },
               { href: '/legal', label: t('footer.legal') },
+              { href: '/contact', label: t('footer.contact') },
             ].map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className={linkClass}>
@@ -29,6 +30,9 @@ export async function Footer() {
             ))}
           </ul>
         </nav>
+        <Link href="/guides" className={linkClass}>
+          {t('footer.guides')}
+        </Link>
         <a href={BRAND.repository} className={linkClass}>
           {t('footer.github')}
         </a>

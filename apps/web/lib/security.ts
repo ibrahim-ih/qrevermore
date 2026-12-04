@@ -5,8 +5,8 @@
  * its RSC payload into inline <script> tags: script-src keeps 'unsafe-inline' for those. Everything
  * else is locked down: scripts only from our origin (no third-party script host at all), no
  * plugins, no <base> injection, no framing, forms only to ourselves, and network requests only to
- * our own origins. 'wasm-unsafe-eval' lets tools use WebAssembly (remove it if yours don't),
- * 'unsafe-eval' is only for the development server.
+ * our own origins. no WebAssembly, workers or media, and
+ * 'unsafe-eval' only for the development server.
  */
 export interface SecurityOptions {
   /** NEXT_PUBLIC_ENV: HSTS and upgrade-insecure-requests only make sense on the HTTPS deploys. */
@@ -31,21 +31,17 @@ export function contentSecurityPolicy({ env, dev, connect }: SecurityOptions): s
   const https = env !== 'development';
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
-    'script-src': [
-      "'self'",
-      "'unsafe-inline'",
-      "'wasm-unsafe-eval'",
-      ...(dev ? ["'unsafe-eval'"] : []),
-    ],
+    // No WebAssembly in QRevermore: no 'wasm-unsafe-eval'.
+    'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
     'style-src': ["'self'", "'unsafe-inline'"],
-    // Results a tool builds in the browser may be blob: URLs; tiny icons may be data: URLs.
+    // The preview, thumbnails and logos are data: URLs; downloads and the scan check draw
+    // blob: URLs on a canvas.
     'img-src': ["'self'", 'blob:', 'data:'],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", 'blob:', 'data:', ...new Set(connect)],
-    // Web workers are bundled files on our origin.
-    'worker-src': ["'self'", 'blob:'],
+    'connect-src': ["'self'", ...new Set(connect)],
+    'worker-src': ["'none'"],
     'manifest-src': ["'self'"],
-    'media-src': ["'self'", 'blob:'],
+    'media-src': ["'none'"],
     'object-src': ["'none'"],
     'frame-src': ["'none'"],
     'base-uri': ["'none'"],

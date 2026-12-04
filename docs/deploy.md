@@ -1,13 +1,24 @@
 # Deploying the web app on Cloudflare Pages
 
-By default the site is fully static: the tool runs in the browser, and server features are off
+The site is fully static: QR codes are made in the browser, and server features are off
 (`NEXT_PUBLIC_CLOUD_ENABLED=false`). It runs on the free plan of Cloudflare Pages; the only cost
-is the domain. Below, `example.com` stands for your domain and `your-name/my-tool` for your
-repository.
+is the domain (`qrevermore.com`). Repository: `ibrahim-ih/qrevermore`.
+
+## Order of the steps
+
+1. Buy `qrevermore.com` (Cloudflare Registrar sells at cost and puts the DNS on Cloudflare
+   directly, which makes step 3 automatic).
+2. Connect the repository (section 1) and set the variables. The first build is the preview of
+   `develop`: the staging site.
+3. Give `develop` its alias `staging.<project>.pages.dev` (section 2) and test on real phones
+   over HTTPS: copy, share and design links need it.
+4. Add the domain and the `www` redirect (section 3), Email Routing (section 4).
+5. Production comes from `main`, which only gets the app with the v1.0.0 release (`release/1.0.0`
+   → `main`). Then: checks of section 5, Umami (section 6).
 
 ## What the build produces
 
-`pnpm --filter @starter/web build` runs `next build` (static export, `output: 'export'`), then
+`pnpm --filter @qrevermore/web build` runs `next build` (static export, `output: 'export'`), then
 `scripts/pages-build.ts`, which turns `apps/web/out/` into a Pages site:
 
 | File                         | Role                                                                                                                                                                         |
@@ -19,21 +30,21 @@ repository.
 | `_routes.json`               | Runs the language Function on unprefixed pages only.                                                                                                                         |
 | `functions/_middleware.ts`   | The Pages Function: redirects a first visit to the browser language (or the saved choice) on unprefixed URLs. Crawlers are never redirected.                                 |
 
-To check it locally like Pages does: `pnpm --filter @starter/web start` (serves `out/` with
+To check it locally like Pages does: `pnpm --filter @qrevermore/web start` (serves `out/` with
 the same rules and runs the Function). The e2e tests and Lighthouse use the same server.
 
 ## 1. Connect the repository
 
 In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, choose
-`your-name/my-tool`.
+`ibrahim-ih/qrevermore`.
 
-| Setting                | Value                                                                                               |
-| ---------------------- | --------------------------------------------------------------------------------------------------- |
-| Production branch      | `main`                                                                                              |
-| Framework preset       | None                                                                                                |
-| Root directory         | `apps/web`                                                                                          |
-| Build command          | `cd ../.. && corepack enable && pnpm install --frozen-lockfile && pnpm --filter @starter/web build` |
-| Build output directory | `out`                                                                                               |
+| Setting                | Value                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Production branch      | `main`                                                                                                 |
+| Framework preset       | None                                                                                                   |
+| Root directory         | `apps/web`                                                                                             |
+| Build command          | `cd ../.. && corepack enable && pnpm install --frozen-lockfile && pnpm --filter @qrevermore/web build` |
+| Build output directory | `out`                                                                                                  |
 
 The root directory makes Pages find `functions/` (the language redirect) next to `out/`.
 
@@ -41,19 +52,18 @@ The root directory makes Pages find `functions/` (the language redirect) next to
 
 Set them under **Settings → Environment variables**, separately for Production and Preview.
 
-| Variable                     | Production                | Preview (staging)     |
-| ---------------------------- | ------------------------- | --------------------- |
-| `NODE_VERSION`               | `24`                      | `24`                  |
-| `NEXT_PUBLIC_ENV`            | `production`              | `staging`             |
-| `NEXT_PUBLIC_SITE_URL`       | `https://example.com`     | `https://example.com` |
-| `NEXT_PUBLIC_CLOUD_ENABLED`  | `false`                   | `false`               |
-| `NEXT_PUBLIC_RELEASE`        | the release tag, optional | optional              |
-| `NEXT_PUBLIC_BRAND_NAME`     | your product name         | same                  |
-| `NEXT_PUBLIC_CONTACT_EMAIL`  | `contact@example.com`     | same                  |
-| `NEXT_PUBLIC_REPOSITORY_URL` | your public repository    | same                  |
+| Variable                     | Production                | Preview (staging)        |
+| ---------------------------- | ------------------------- | ------------------------ |
+| `NODE_VERSION`               | `24`                      | `24`                     |
+| `NEXT_PUBLIC_ENV`            | `production`              | `staging`                |
+| `NEXT_PUBLIC_SITE_URL`       | `https://qrevermore.com`  | `https://qrevermore.com` |
+| `NEXT_PUBLIC_CLOUD_ENABLED`  | `false`                   | `false`                  |
+| `NEXT_PUBLIC_RELEASE`        | the release tag, optional | optional                 |
+| `NEXT_PUBLIC_BRAND_NAME`     | `QRevermore` (optional)   | same                     |
+| `NEXT_PUBLIC_CONTACT_EMAIL`  | `contact@qrevermore.com`  | same                     |
+| `NEXT_PUBLIC_REPOSITORY_URL` | optional                  | same                     |
 
-The brand variables have placeholders in `apps/web/lib/brand.ts`; set them here or change the
-defaults in that file.
+The brand variables default to the values in `apps/web/lib/brand.ts`; set them only to override.
 
 Analytics: see [section 6](#6-audience-measurement-umami-cloud). Sentry (`NEXT_PUBLIC_SENTRY_DSN`) stays empty until
 it is set up; see `.env.example`.
@@ -72,28 +82,31 @@ serve as `staging`.
 
 ## 3. Domain
 
-1. **Custom domains → Set up a domain**: `example.com`. When the domain is on Cloudflare, the
+1. **Custom domains → Set up a domain**: `qrevermore.com`. When the domain is on Cloudflare, the
    DNS record is created automatically.
-2. Add `www.example.com` the same way, then redirect it to the apex: **Rules → Redirect
-   Rules** (zone `example.com`), "Redirect from WWW to root" template, 301, keep the query
+2. Add `www.qrevermore.com` the same way, then redirect it to the apex: **Rules → Redirect
+   Rules** (zone `qrevermore.com`), "Redirect from WWW to root" template, 301, keep the query
    string.
 3. **SSL/TLS**: mode Full (strict), "Always Use HTTPS" on. HSTS is already sent by `_headers`;
    don't turn on HSTS _preload_ without deciding it first (it can't easily be undone).
 
 ## 4. E-mail
 
-`contact@example.com` (legal pages, privacy requests, `SECURITY.md`): **Email → Email
+`contact@qrevermore.com` (legal pages, privacy requests, `SECURITY.md`): **Email → Email
 Routing**, free, forwards it to a personal address.
 
 ## 5. After the first production deploy
 
 - Check the headers on https://securityheaders.com (expected: A).
-- Submit `https://example.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+- Run Lighthouse on `/`, `/fr/wifi` and a guide (expected: 100 for SEO, 95+ elsewhere).
+- Scan a Wi-Fi code and a contact card with an iPhone and an Android phone, and try copy, share
+  and a design link on iOS Safari and Android Chrome.
+- Submit `https://qrevermore.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Ping IndexNow on each release.
 
 ## 6. Audience measurement (Umami Cloud)
 
-Visitors, page views, tool use and language changes, as aggregated numbers: no cookie, no
+Visitors, page views, codes made and downloaded, scan-check warnings and language changes, as aggregated numbers: no cookie, no
 identifier, no user content. Events go straight from the browser to Umami's API
 (`https://cloud.umami.is/api/send`): no Umami script is loaded, and the CSP allows that origin
 only when the three variables below are set.
@@ -116,12 +129,14 @@ With these set, the privacy policy lists Umami among the service providers autom
 
 What arrives in Umami:
 
-| Event              | Properties                                              | When                                                    |
-| ------------------ | ------------------------------------------------------- | ------------------------------------------------------- |
-| page view          | path, referrer (without query string), browser language | every page                                              |
-| `language_changed` | `from`, `to`, `method` (`button` / `auto`)              | language menu, or the automatic redirect on first visit |
-| `tool_used`        | `tool`                                                  | first use of the tool on a page                         |
-| `cloud_job`        | `task`, `status` (`done` / `error`), `ms`               | a server job ends (server features on)                  |
+| Event               | Properties                                                      | When                                                    |
+| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| page view           | path, referrer (without query string), browser language         | every page                                              |
+| `qr_type_selected`  | `type`                                                          | a content type is picked                                |
+| `qr_downloaded`     | `type`, `format` (`png` / `svg`), `has_logo`, `preset`          | a code is downloaded                                    |
+| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable` | the scan check warns about a design                     |
+| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                      | language menu, or the automatic redirect on first visit |
+| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                       | a server job ends (server features on, v2)              |
 
 Add your own events to the `AnalyticsEvent` type in `apps/web/lib/analytics.ts`: names, counts,
 timings and codes only, never user content. In Umami: **Events** shows the counts per event;

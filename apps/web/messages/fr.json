@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Compteur de caractères gratuit en ligne",
-    "description": "Comptez les caractères, les mots et les lignes pendant la saisie. Gratuit, sans inscription, et votre texte ne quitte jamais votre appareil."
+    "title": "Générateur de QR code gratuit et permanent",
+    "description": "QR codes gratuits pour liens, Wi-Fi, contacts et textes. Statiques, ils n’expirent jamais : sans inscription ni filigrane, créés sur votre appareil."
   },
   "a11y": {
     "skipToContent": "Aller au contenu"
@@ -26,49 +26,301 @@
     "terms": "Conditions d’utilisation",
     "legal": "Mentions légales",
     "legalNav": "Informations légales",
-    "tagline": "{name} · Un petit outil privé qui fonctionne dans votre navigateur.",
-    "github": "Code source"
+    "tagline": "{name} · Des QR codes gratuits qui marchent pour toujours, créés dans votre navigateur.",
+    "github": "Code source",
+    "contact": "Contact",
+    "guides": "Guides"
   },
   "home": {
     "hero": {
-      "title": "Comptez les caractères, les mots et les lignes",
-      "subtitle": "Tapez ou collez votre texte : les compteurs se mettent à jour pendant la saisie.",
-      "free": "Gratuit · Sans inscription · Votre texte reste sur votre appareil"
+      "title": "Générateur de QR code gratuit : des codes qui marchent pour toujours",
+      "subtitle": "Créez un QR code pour un lien, un réseau Wi-Fi, un contact ou un texte. Il est prêt pendant que vous tapez.",
+      "free": "Gratuit · Sans inscription · Sans filigrane · Vos données restent sur votre appareil"
     },
     "how": {
       "title": "Comment ça marche ?",
-      "step1": "Tapez ou collez votre texte dans la zone.",
-      "step2": "Lisez les compteurs : caractères, caractères sans espaces, mots et lignes.",
-      "step3": "Videz la zone quand vous avez terminé. Rien n’est enregistré ni envoyé."
+      "step1": "Choisissez ce que le code ouvre : un lien, un réseau Wi-Fi, une fiche contact ou un texte.",
+      "step2": "Remplissez le formulaire : l’aperçu se met à jour pendant que vous tapez.",
+      "step3": "Téléchargez-le en PNG ou en SVG, puis imprimez-le ou partagez-le où vous voulez."
     },
     "faq": {
       "title": "Questions fréquentes",
-      "q1": "Mon texte est-il envoyé quelque part ?",
-      "a1": "Non. Le comptage se fait dans votre navigateur : votre texte ne quitte jamais votre appareil.",
-      "q2": "Comment les caractères sont-ils comptés ?",
-      "a2": "Chaque lettre, chiffre, espace, signe de ponctuation et emoji compte pour un caractère, même s’il occupe plusieurs octets.",
-      "q3": "Est-ce gratuit ?",
-      "a3": "Oui : gratuit, sans inscription, sans publicité et sans limite."
+      "q1": "Ces QR codes expirent-ils ?",
+      "a1": "Non. Ils sont statiques : ce que vous saisissez est stocké dans le code lui-même, sans redirection. Ils fonctionnent pour toujours, même si ce site disparaît.",
+      "q2": "Mes données sont-elles envoyées quelque part ?",
+      "a2": "Non. Le code est créé dans votre navigateur. Vos liens, votre mot de passe Wi-Fi et vos coordonnées ne quittent jamais votre appareil.",
+      "q3": "C’est vraiment gratuit ?",
+      "a3": "Oui : gratuit, sans inscription, sans filigrane, sans publicité et sans limite, y compris pour un usage commercial.",
+      "q4": "PNG ou SVG ?",
+      "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG reste net à toutes les tailles : idéal pour les imprimeurs et les grands formats."
+    },
+    "why": {
+      "title": "Pourquoi créer votre QR code avec QRevermore ?",
+      "free": "Vraiment gratuit : sans inscription, sans filigrane, sans publicité, en PNG et SVG à toutes les tailles.",
+      "forever": "Des codes statiques qui n’expirent jamais : pas de redirection, pas d’essai qui coupe vos codes imprimés.",
+      "private": "Privé par conception : vos liens, mots de passe Wi-Fi et coordonnées ne quittent jamais votre appareil.",
+      "checked": "Vérifié avant le téléchargement : chaque code est relu, avec une correction en un clic si un design risque de ne pas se scanner."
     }
   },
-  "tool": {
-    "label": "Votre texte",
-    "placeholder": "Tapez ou collez votre texte ici…",
-    "local": "Fonctionne dans votre navigateur : votre texte n’est jamais envoyé.",
-    "clear": "Effacer",
-    "stats": {
-      "characters": "Caractères",
-      "charactersNoSpaces": "Sans espaces",
-      "words": "Mots",
-      "lines": "Lignes"
+  "generator": {
+    "label": "Générateur de QR code",
+    "typesLabel": "Que doit ouvrir le code ?",
+    "types": {
+      "url": "Lien",
+      "text": "Texte",
+      "wifi": "Wi-Fi",
+      "vcard": "Contact",
+      "email": "E-mail",
+      "sms": "SMS",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "location": "Lieu",
+      "event": "Événement"
+    },
+    "url": {
+      "label": "Site web ou lien",
+      "placeholder": "exemple.fr/menu",
+      "hint": "https:// est ajouté si vous l’oubliez."
+    },
+    "text": {
+      "label": "Votre texte",
+      "placeholder": "Tapez le texte à mettre dans le code…"
+    },
+    "wifi": {
+      "ssid": "Nom du réseau",
+      "password": "Mot de passe",
+      "security": "Sécurité",
+      "securityWpa": "WPA, WPA2 ou WPA3 (la plupart des réseaux)",
+      "securityWep": "WEP (anciens réseaux)",
+      "securityNone": "Aucune (réseau ouvert)",
+      "hidden": "Réseau masqué",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "privacy": "Votre mot de passe Wi-Fi ne quitte jamais votre appareil."
+    },
+    "vcard": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "organization": "Entreprise",
+      "title": "Fonction",
+      "mobile": "Téléphone mobile",
+      "workPhone": "Téléphone professionnel",
+      "email": "E-mail",
+      "website": "Site web",
+      "address": "Adresse",
+      "street": "Rue",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "country": "Pays",
+      "note": "Note"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Remplissez le formulaire pour créer votre code.",
+      "INVALID_URL": "Saisissez un lien valide, comme exemple.fr.",
+      "MISSING_SSID": "Saisissez le nom du réseau.",
+      "MISSING_PASSWORD": "Saisissez le mot de passe, ou choisissez un réseau ouvert.",
+      "MISSING_NAME": "Saisissez un nom ou une entreprise.",
+      "CONTENT_TOO_LONG": "Trop de contenu pour un seul QR code. Raccourcissez-le, ou mettez plutôt un lien vers une page.",
+      "INVALID_COLOR": "Cette couleur n’est pas valide.",
+      "INVALID_LOGO": "Ce logo ne peut pas être utilisé. Essayez une autre image.",
+      "INVALID_EMAIL": "Saisissez une adresse e-mail valide, comme bonjour@exemple.fr.",
+      "INVALID_PHONE": "Saisissez un numéro valide (WhatsApp demande l’indicatif, comme +33).",
+      "INVALID_COORDINATES": "La latitude va de -90 à 90 et la longitude de -180 à 180.",
+      "MISSING_TITLE": "Donnez un nom à l’événement.",
+      "INVALID_DATE": "Vérifiez les dates : l’événement doit finir après son début."
+    },
+    "preview": {
+      "blank": "Votre QR code apparaît ici pendant que vous tapez.",
+      "static": "Code statique : il marche pour toujours, même hors ligne.",
+      "size": "{size} × {size} modules",
+      "label": {
+        "url": "QR code vers {value}",
+        "text": "QR code contenant le texte : {value}",
+        "wifi": "QR code du réseau Wi-Fi {value}",
+        "vcard": "QR code de la fiche contact de {value}",
+        "email": "QR code pour écrire à {value}",
+        "sms": "QR code pour envoyer un SMS au {value}",
+        "phone": "QR code pour appeler le {value}",
+        "whatsapp": "QR code pour écrire au {value} sur WhatsApp",
+        "location": "QR code du lieu {value}",
+        "event": "QR code de l’événement {value}"
+      }
+    },
+    "download": {
+      "png": "Télécharger en PNG",
+      "svg": "Télécharger en SVG",
+      "done": "Téléchargé",
+      "error": "Le téléchargement a échoué. Réessayez.",
+      "local": "Créé sur votre appareil : rien n’est envoyé."
+    },
+    "customize": {
+      "title": "Personnaliser",
+      "presets": {
+        "title": "Style",
+        "custom": "Personnalisé",
+        "soft": "Doux",
+        "classic": "Classique",
+        "emerald": "Émeraude",
+        "ocean": "Océan",
+        "plum": "Prune",
+        "sunset": "Couchant",
+        "ink": "Encre",
+        "dots": "Points"
+      },
+      "colors": {
+        "title": "Couleurs",
+        "foreground": "Points",
+        "background": "Fond",
+        "eyes": "Coins",
+        "hex": "Code hexadécimal : {name}",
+        "transparent": "Fond transparent"
+      },
+      "contrast": {
+        "good": "Contraste {ratio}:1, se scanne bien.",
+        "fair": "Contraste {ratio}:1, peut être difficile à scanner.",
+        "poor": "Contraste {ratio}:1, trop faible : il risque de ne pas se scanner.",
+        "inverted": "Points clairs sur fond sombre : certains anciens lecteurs ne le lisent pas."
+      },
+      "logo": {
+        "title": "Logo",
+        "add": "Ajouter votre logo",
+        "drop": "ou déposez une image ici",
+        "formats": "PNG, JPEG, WebP, GIF ou SVG. Il reste sur votre appareil.",
+        "icons": "Ou choisissez une icône",
+        "size": "Taille du logo",
+        "plate": "Plaque blanche derrière le logo",
+        "remove": "Retirer le logo",
+        "current": "Logo : {name}",
+        "errors": {
+          "type": "Ce fichier n’est pas une image utilisable. Essayez PNG, JPEG, WebP, GIF ou SVG.",
+          "tooBig": "Cette image est trop lourde (20 Mo maximum).",
+          "unreadable": "Impossible de lire cette image."
+        },
+        "icon": {
+          "wifi": "Wi-Fi",
+          "menu": "Menu",
+          "phone": "Téléphone",
+          "mail": "E-mail",
+          "location": "Adresse",
+          "camera": "Photo",
+          "shop": "Boutique",
+          "heart": "Cœur"
+        }
+      },
+      "shape": {
+        "title": "Forme",
+        "dots": "Points",
+        "eyes": "Coins",
+        "dotStyle": {
+          "square": "Carrés",
+          "rounded": "Arrondis",
+          "dots": "Ronds",
+          "classy": "Élégants"
+        },
+        "eyeStyle": {
+          "square": "Carrés",
+          "rounded": "Arrondis",
+          "circle": "Ronds"
+        }
+      },
+      "advanced": {
+        "title": "Avancé",
+        "errorCorrection": "Correction d’erreur",
+        "ecAuto": "Automatique ({level})",
+        "ecL": "L · 7 % (code le plus petit)",
+        "ecM": "M · 15 %",
+        "ecQ": "Q · 25 %",
+        "ecH": "H · 30 % (idéal avec un logo)",
+        "ecHint": "Plus de correction aide le code à résister aux dégâts ou à un logo, mais ajoute des points.",
+        "quietZone": "Marge",
+        "quietZoneValue": "{count} modules",
+        "pngSize": "Taille du PNG",
+        "pngSizeValue": "{size} × {size} px"
+      },
+      "frame": {
+        "title": "Cadre",
+        "enable": "Ajouter un cadre avec un appel à l’action",
+        "suggestions": "Appel à l’action",
+        "custom": "Votre propre texte",
+        "text": "Texte du cadre",
+        "color": "Couleur du cadre",
+        "cta": {
+          "scanMe": "Scannez-moi",
+          "menu": "Scannez pour le menu",
+          "wifi": "Scannez pour le Wi-Fi",
+          "contact": "Scannez pour mon contact",
+          "event": "Scannez pour l’événement",
+          "call": "Scannez pour nous appeler"
+        }
+      }
+    },
+    "scan": {
+      "ok": "Vérifié : il se scanne.",
+      "issue": {
+        "unreadable": "Les téléphones risquent de ne pas lire ce design.",
+        "lowContrast": "Contraste faible : certains téléphones auront du mal à le lire.",
+        "inverted": "Points clairs sur fond sombre : certains anciens lecteurs ne le scannent pas."
+      },
+      "fix": {
+        "swapColors": "Inverser les couleurs",
+        "darkerDots": "Prendre des couleurs plus foncées",
+        "logoPlate": "Ajouter une plaque derrière le logo",
+        "smallerLogo": "Réduire le logo",
+        "widerMargin": "Élargir la marge",
+        "roundedDots": "Passer aux points arrondis",
+        "all": "Corriger en un clic"
+      },
+      "noFix": "Essayez des points plus foncés, un fond plus clair ou un logo plus petit."
+    },
+    "email": {
+      "to": "Adresse e-mail",
+      "subject": "Objet",
+      "body": "Message"
+    },
+    "phone": {
+      "number": "Numéro de téléphone"
+    },
+    "sms": {
+      "message": "Message"
+    },
+    "whatsapp": {
+      "hint": "Avec l’indicatif du pays, comme +33 6 12 34 56 78."
+    },
+    "location": {
+      "query": "Adresse, lieu ou coordonnées",
+      "hint": "Coordonnées au format « latitude, longitude », ou toute adresse qu’une app de cartes comprend.",
+      "format": "S’ouvre dans",
+      "formatMaps": "L’app de cartes (iPhone et Android)",
+      "formatGeo": "Lien geo: (Android)"
+    },
+    "event": {
+      "title": "Nom de l’événement",
+      "allDay": "Toute la journée",
+      "start": "Début",
+      "end": "Fin",
+      "endHint": "Laissez vide pour une heure (ou une journée).",
+      "location": "Lieu",
+      "description": "Détails"
+    },
+    "share": {
+      "share": "Partager",
+      "shared": "Partagé",
+      "copy": "Copier l’image",
+      "copied": "Image copiée",
+      "link": "Copier le lien de ce design",
+      "linkCopied": "Lien copié",
+      "linkNote": "Le lien garde le contenu et le style, sans le logo ni le mot de passe Wi-Fi.",
+      "error": "Ça n’a pas marché ici. Téléchargez plutôt l’image."
+    },
+    "history": {
+      "title": "Vos codes récents",
+      "hint": "Vos 10 derniers téléchargements, gardés sur cet appareil uniquement.",
+      "restore": "Rouvrir : {label}",
+      "clear": "Effacer l’historique"
     }
   },
   "cloud": {
-    "soon": "Les fonctions serveur arrivent bientôt. Tout ce qui se trouve sur cette page fonctionne sur votre appareil.",
-    "run": "Vérifier sur le serveur",
-    "running": "Vérification…",
-    "result": "Décompte du serveur : {count, plural, one {# caractère} other {# caractères}}",
-    "error": "Le serveur est injoignable. Réessayez plus tard."
+    "soon": "Les codes dynamiques (changer le lien après impression) et les statistiques de scan arrivent bientôt. Les codes créés ici sont statiques et marchent pour toujours."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -92,5 +344,18 @@
       "description": "Éditeur, hébergeur et contact de {name}, conformément à la loi française.",
       "intro": "Ces mentions sont exigées par la loi française."
     }
+  },
+  "contact": {
+    "title": "Nous contacter",
+    "description": "Une question, une idée ou un QR code qui ne marche pas ? Écrivez-nous par e-mail ou signalez un bug sur GitHub. Nous répondons à chaque message.",
+    "h1": "Nous contacter",
+    "intro": "Une question, une idée ou un QR code qui ne se scanne pas ? Nous lisons chaque message et répondons dès que possible.",
+    "emailTitle": "Par e-mail",
+    "emailText": "Écrivez-nous à {email}. Dites-nous ce que vous avez essayé et, pour un problème de scan, le téléphone utilisé.",
+    "emailButton": "Écrire un e-mail",
+    "issuesTitle": "Bugs et idées",
+    "issuesText": "{name} est open source. Vous pouvez signaler un bug ou proposer une fonctionnalité publiquement sur GitHub.",
+    "issuesButton": "Ouvrir une issue sur GitHub",
+    "privacy": "Votre e-mail sert uniquement à vous répondre et n’est jamais partagé. N’envoyez pas le contenu de vos QR codes s’il est privé : nous n’avons jamais besoin de votre mot de passe Wi-Fi."
   }
 }

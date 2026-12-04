@@ -11,7 +11,7 @@ export default function GlobalNotFound() {
         <main className="text-center">
           <h1 className="text-2xl font-semibold">Page not found</h1>
           <p className="mt-4">
-            <Link href="/" className="text-accent underline">
+            <Link href="/" className="text-accent underline dark:text-accent-on-dark">
               Back to {BRAND.name}
             </Link>
           </p>

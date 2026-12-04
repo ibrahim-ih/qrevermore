@@ -21,7 +21,7 @@ export function GET() {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 40,
-        background: 'linear-gradient(135deg, #ffffff 0%, #eef2ff 100%)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>

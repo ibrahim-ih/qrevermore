@@ -7,6 +7,6 @@ export default defineProject({
   test: {
     name: 'web',
     environment: 'node',
-    include: ['{i18n,lib,components}/**/*.test.{ts,tsx}'],
+    include: ['{i18n,lib,components,content}/**/*.test.{ts,tsx}'],
   },
 });

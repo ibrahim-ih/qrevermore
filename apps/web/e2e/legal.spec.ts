@@ -26,7 +26,7 @@ test('the footer links to them, and the privacy policy says what happens to data
     })
     .click();
   await expect(page).toHaveURL(/\/fr\/privacy$/);
-  await expect(page).toHaveTitle('Politique de confidentialité | My Tool');
+  await expect(page).toHaveTitle('Politique de confidentialité | QRevermore');
   await expect(page.getByText(/un seul cookie, NEXT_LOCALE/)).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' }).first()).toBeVisible();
   if (CLOUD) {
@@ -34,7 +34,8 @@ test('the footer links to them, and the privacy policy says what happens to data
     await expect(page.getByText(/20 traitements serveur par jour/)).toBeVisible();
   } else {
     // Server features off: nothing is sent, and the policy says so.
-    await expect(page.getByText(/ne nous est jamais envoyé/)).toBeVisible();
+    await expect(page.getByText(/ne nous sont jamais envoyés/)).toBeVisible();
+    await expect(page.getByText(/après le # de l’adresse/)).toBeVisible();
     await expect(page.getByText(/60 minutes/)).toHaveCount(0);
     await expect(page.getByRole('cell', { name: 'Hébergement du serveur applicatif' })).toHaveCount(
       0,
@@ -50,10 +51,9 @@ test('the legal notice is in French on every language version', async ({ page })
   await expect(notice.getByRole('heading', { name: 'Éditeur du site' })).toBeVisible();
   // Non-professional publisher (LCEN art. 6-III-2), contact and host known: nothing left to fill.
   await expect(notice.getByText(/article 6, III, 2/)).toBeVisible();
-  await expect(notice.getByRole('link', { name: 'contact@example.com' }).first()).toHaveAttribute(
-    'href',
-    'mailto:contact@example.com',
-  );
+  await expect(
+    notice.getByRole('link', { name: 'contact@qrevermore.com' }).first(),
+  ).toHaveAttribute('href', 'mailto:contact@qrevermore.com');
   await expect(notice.getByText(/Cloudflare, Inc\., 101 Townsend St/)).toBeVisible();
   const placeholders = page.getByText(/à compléter/);
   if (CLOUD) {

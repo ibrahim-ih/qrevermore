@@ -13,8 +13,27 @@ const messagesDir = path.join(root, 'messages');
 const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 
 /** Key prefixes built at runtime (e.g. `errors.${code}`), always counted as used. */
-// `tool.stats.*`: one per count (components/CharCounter.tsx); `home.faq.q|a<n>`: the home FAQ.
-const DYNAMIC_PREFIXES = ['tool.stats.', 'home.faq.q', 'home.faq.a'];
+// `generator.*`: one per content type, form field, Wi-Fi security or engine error code
+// (components/generator); `home.faq.q|a<n>`: the home FAQ.
+const DYNAMIC_PREFIXES = [
+  'generator.types.',
+  'generator.vcard.',
+  'generator.wifi.security',
+  'generator.customize.presets.',
+  'generator.customize.contrast.',
+  'generator.customize.logo.errors.',
+  'generator.customize.logo.icon.',
+  'generator.customize.shape.dotStyle.',
+  'generator.customize.shape.eyeStyle.',
+  'generator.customize.advanced.ec',
+  'generator.scan.issue.',
+  'generator.scan.fix.',
+  'generator.customize.frame.cta.',
+  'generator.errors.',
+  'generator.preview.label.',
+  'home.faq.q',
+  'home.faq.a',
+];
 
 function flatten(tree, prefix = '', out = new Map()) {
   for (const [key, value] of Object.entries(tree)) {

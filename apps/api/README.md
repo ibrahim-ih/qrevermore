@@ -1,8 +1,8 @@
-# @starter/api
+# @qrevermore/api
 
 Fastify API, served under `/v1`: the server side of the tool, for work the browser can't do.
 Off by default in the web app (`NEXT_PUBLIC_CLOUD_ENABLED`). From the repo root:
-`pnpm --filter @starter/api dev` (:4000).
+`pnpm --filter @qrevermore/api dev` (:4000).
 
 ## Endpoints
 
@@ -16,7 +16,7 @@ Off by default in the web app (`NEXT_PUBLIC_CLOUD_ENABLED`). From the repo root:
 | `DELETE /v1/jobs/:id`     | —                              | `204`, files deleted now                                                           |
 
 Status: `queued | processing | done | error | expired`. Every error uses the shared format
-`{ "error": { code, message, details? } }` with the codes of `@starter/types`.
+`{ "error": { code, message, details? } }` with the codes of `@qrevermore/types`.
 
 ## How it works
 

@@ -3,7 +3,7 @@
  *
  * The pages are static, so per-request nonces are not an option, and Next.js writes
  * its RSC payload into inline <script> tags: script-src keeps 'unsafe-inline' for those. Everything
- * else is locked down: scripts only from our origin (no third-party script host at all), no
+ * else is locked down: scripts only from our origin (plus the analytics scripts when configured), no
  * plugins, no <base> injection, no framing, forms only to ourselves, and network requests only to
  * our own origins. no WebAssembly, workers or media, and
  * 'unsafe-eval' only for the development server.
@@ -15,7 +15,23 @@ export interface SecurityOptions {
   dev: boolean;
   /** Extra origins the browser may call: the API, analytics, error reporting. */
   connect: readonly string[];
+  /** Third-party scripts allowed: only analytics, and only when configured. */
+  scripts?: readonly string[];
+  /** Extra image origins (analytics pixels). */
+  images?: readonly string[];
 }
+
+// Google Analytics 4, as Google documents for a CSP (loaded only after consent, lib/analytics.ts).
+const GTAG_ORIGIN = 'https://www.googletagmanager.com';
+const GA_CONNECT = [
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://*.googletagmanager.com',
+];
+const GA_IMAGES = ['https://*.google-analytics.com', 'https://*.googletagmanager.com'];
+// Cloudflare Web Analytics: the beacon script and where it reports.
+const CF_SCRIPT = 'https://static.cloudflareinsights.com';
+const CF_INSIGHTS = 'https://cloudflareinsights.com';
 
 /** Origin of a URL ("https://api.example.com"), or null for an empty or invalid value. */
 export function originOf(url: string | undefined): string | null {
@@ -27,16 +43,22 @@ export function originOf(url: string | undefined): string | null {
   }
 }
 
-export function contentSecurityPolicy({ env, dev, connect }: SecurityOptions): string {
+export function contentSecurityPolicy({
+  env,
+  dev,
+  connect,
+  scripts = [],
+  images = [],
+}: SecurityOptions): string {
   const https = env !== 'development';
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
     // No WebAssembly in QRevermore: no 'wasm-unsafe-eval'.
-    'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
+    'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : []), ...scripts],
     'style-src': ["'self'", "'unsafe-inline'"],
     // The preview, thumbnails and logos are data: URLs; downloads and the scan check draw
     // blob: URLs on a canvas.
-    'img-src': ["'self'", 'blob:', 'data:'],
+    'img-src': ["'self'", 'blob:', 'data:', ...images],
     'font-src': ["'self'"],
     'connect-src': ["'self'", ...new Set(connect)],
     'worker-src': ["'none'"],
@@ -97,6 +119,8 @@ export function pageHeaders(
   vars: Record<string, string | undefined> = process.env,
 ): Array<{ key: string; value: string }> {
   const env = (vars.NEXT_PUBLIC_ENV ?? 'development') as SecurityOptions['env'];
+  const ga = /^G-[A-Z0-9]{4,}$/.test(vars.NEXT_PUBLIC_GA_ID ?? '');
+  const cf = /^[a-f0-9]{32}$/.test(vars.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? '');
   const headers = securityHeaders({
     env,
     dev: vars.NODE_ENV === 'development',
@@ -105,14 +129,14 @@ export function pageHeaders(
       vars.NEXT_PUBLIC_CLOUD_ENABLED === 'true'
         ? originOf(vars.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1')
         : null,
-      // The analytics API, only when analytics are fully configured (lib/analytics.ts).
-      vars.NEXT_PUBLIC_ANALYTICS_PROVIDER && vars.NEXT_PUBLIC_ANALYTICS_SITE
-        ? originOf(vars.NEXT_PUBLIC_ANALYTICS_HOST)
-        : null,
+      ...(ga ? GA_CONNECT : []),
+      ...(cf ? [CF_INSIGHTS] : []),
       // Error reports, when configured.
       // A DSN's origin is its ingest host (the key before @ is not part of it).
       originOf(vars.NEXT_PUBLIC_SENTRY_DSN),
     ].filter((origin): origin is string => origin !== null),
+    scripts: [...(ga ? [GTAG_ORIGIN] : []), ...(cf ? [CF_SCRIPT] : [])],
+    images: ga ? GA_IMAGES : [],
   });
   if (env !== 'production') headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
   return headers;

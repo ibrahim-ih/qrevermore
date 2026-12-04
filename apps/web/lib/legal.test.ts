@@ -88,7 +88,7 @@ describe('legal facts', () => {
     expect(LEGAL.email).toBe(BRAND.email);
     expect(LEGAL.repository).toBe(BRAND.repository);
     // Only the API host is undecided until server features ship.
-    expect(pendingFields()).toEqual(['processors[2].name', 'processors[2].country']);
+    expect(pendingFields()).toEqual(['processors[3].name', 'processors[3].country']);
   });
 
   it('list what is still to be filled in before launch', () => {

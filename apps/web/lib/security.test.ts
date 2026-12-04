@@ -65,14 +65,32 @@ describe('page headers from the build environment', () => {
       ?.value.split('; ')
       .find((d) => d.startsWith('connect-src'));
 
-  it('allows the analytics API only when analytics are fully configured', () => {
-    const umami = {
-      NEXT_PUBLIC_ANALYTICS_PROVIDER: 'umami',
-      NEXT_PUBLIC_ANALYTICS_HOST: 'https://cloud.umami.is',
-      NEXT_PUBLIC_ANALYTICS_SITE: '00000000-0000-0000-0000-000000000000',
-    };
-    expect(connect(umami)).toBe("connect-src 'self' https://cloud.umami.is");
-    expect(connect({ ...umami, NEXT_PUBLIC_ANALYTICS_SITE: '' })).toBe("connect-src 'self'");
+  const directive = (vars: Record<string, string>, name: string) =>
+    pageHeaders({ NEXT_PUBLIC_ENV: 'production', ...vars })
+      .find((h) => h.key === 'Content-Security-Policy')
+      ?.value.split('; ')
+      .find((d) => d.startsWith(`${name} `));
+
+  it('allows Google Analytics only with a valid measurement ID', () => {
+    const ga = { NEXT_PUBLIC_GA_ID: 'G-ABC123XYZ' };
+    expect(connect(ga)).toBe(
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+    );
+    expect(directive(ga, 'script-src')).toBe(
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+    );
+    expect(directive(ga, 'img-src')).toContain('https://*.google-analytics.com');
+    expect(connect({ NEXT_PUBLIC_GA_ID: 'UA-1234-1' })).toBe("connect-src 'self'");
     expect(connect({})).toBe("connect-src 'self'");
+    expect(directive({}, 'script-src')).toBe("script-src 'self' 'unsafe-inline'");
+  });
+
+  it('allows the Cloudflare Web Analytics beacon only with a token', () => {
+    const cf = { NEXT_PUBLIC_CF_ANALYTICS_TOKEN: '0123456789abcdef0123456789abcdef' };
+    expect(connect(cf)).toBe("connect-src 'self' https://cloudflareinsights.com");
+    expect(directive(cf, 'script-src')).toBe(
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    );
+    expect(connect({ NEXT_PUBLIC_CF_ANALYTICS_TOKEN: 'nope' })).toBe("connect-src 'self'");
   });
 });

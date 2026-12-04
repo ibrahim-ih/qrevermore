@@ -4,7 +4,7 @@ const es: LegalContent = {
   privacy: {
     title: 'Política de privacidad',
     description:
-      'Qué hace {name} con tus datos: los códigos QR se crean en tu dispositivo, nada de lo que escribes nos llega, una cookie funcional, sin rastreo.',
+      'Qué hace {name} con tus datos: los códigos QR se crean en tu dispositivo, nada de lo que escribes nos llega, cookies de medición solo si las aceptas.',
     intro:
       '{name} no tiene cuentas, no pide ningún correo electrónico y no vende nada. Esta página explica exactamente qué ocurre con lo que introduces y con los pocos datos que el servicio necesita para funcionar. {name} es un proyecto de código abierto personal y sin ánimo de lucro; su código es público en {repo}.',
     sections: [
@@ -32,7 +32,7 @@ const es: LegalContent = {
       {
         heading: 'Cookies y almacenamiento en tu navegador',
         body: [
-          '{name} usa una sola cookie, NEXT_LOCALE, y solo si eliges un idioma con el botón de idioma. Recuerda esa elección durante un año. Es estrictamente funcional, por eso no hay banner de cookies. No hay cookies publicitarias ni de rastreo.',
+          '{name} usa una cookie funcional, NEXT_LOCALE, solo si eliges un idioma con el botón de idioma; recuerda esa elección durante un año. Las cookies de Google Analytics (_ga y _ga_…) solo se guardan si las aceptas en el aviso que aparece en tu primera visita, y duran 13 meses como máximo. Rechazarlas es tan fácil como aceptarlas y no cambia nada en la herramienta. Tu respuesta se guarda en tu navegador durante seis meses y puedes cambiarla cuando quieras con «Configurar cookies», al pie de cada página. No hay cookies publicitarias.',
           'Tu navegador también guarda tu tema claro u oscuro, solo en tu dispositivo. Puedes borrarlo cuando quieras desde los ajustes del navegador. También guarda los 10 últimos códigos que descargas, para que puedas volver a abrirlos; nunca salen de tu dispositivo y el botón «Borrar el historial» los elimina.',
           'Cuando copias el enlace de un diseño, el contenido y el estilo se escriben después del # de la dirección. Los navegadores nunca envían esa parte a ningún servidor, y el enlace deja fuera las contraseñas wifi y los logos.',
         ],
@@ -40,7 +40,7 @@ const es: LegalContent = {
       {
         heading: 'Medición de audiencia e informes de errores',
         body: [
-          'Contamos las visitas y algunos eventos anónimos con un servicio de medición sin cookies, que no guarda direcciones IP y solo nos da cifras agregadas: el tipo de código elegido, una descarga (con su formato, si lleva logo y el estilo usado), un código que quizá no se escanee (con el motivo) y un cambio de idioma. El contenido de tus códigos, tu logo y nada que pueda identificarte se envían nunca.',
+          'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies, no guarda direcciones IP y solo nos da cifras agregadas. Si lo aceptas, Google Analytics mide también cómo se usa el sitio: páginas vistas, de dónde llegan los visitantes y algunos eventos: el tipo de código elegido, una descarga (con su formato, si lleva logo y el estilo usado), un código que quizá no se escanee (con el motivo) y un cambio de idioma. Las señales de Google y la personalización de anuncios están desactivadas, los datos se conservan 14 meses y Google puede tratarlos en Estados Unidos en el marco del Data Privacy Framework UE–EE. UU. El contenido de tus códigos, tu logo y la parte de la dirección después del # no se envían nunca.',
           'Cuando el sitio o el servidor encuentra un error, se puede enviar un informe técnico (el error, la página, la versión del navegador) a nuestro servicio de seguimiento de errores para poder corregirlo. Estos informes no contienen nada de lo que introdujiste ni direcciones IP.',
         ],
       },
@@ -54,7 +54,7 @@ const es: LegalContent = {
       {
         heading: 'Base legal y tus derechos',
         body: [
-          'Según el RGPD, los trabajos de servidor se basan en tu solicitud (los inicias tú), y la protección frente a abusos, las estadísticas y los informes de errores en nuestro interés legítimo en ofrecer un servicio fiable.',
+          'Según el RGPD, los trabajos de servidor se basan en tu solicitud (tú los inicias), Google Analytics en tu consentimiento, que puedes retirar en cualquier momento, y la protección contra abusos, el recuento de visitas y los informes de errores en nuestro interés legítimo en ofrecer un servicio fiable.',
           'Como no guardamos cuentas ni perfiles, normalmente no tenemos nada que te identifique. Aun así tienes derecho de acceso, rectificación, supresión y oposición: escribe a {email}. También puedes reclamar ante tu autoridad de protección de datos (en Francia, la CNIL).',
         ],
       },
@@ -134,7 +134,7 @@ const es: LegalContent = {
         '{name} no tiene ningún servidor que reciba lo que introduces. Como cualquier sitio web, las páginas las entrega nuestro proveedor de alojamiento y su red, que tratan datos técnicos como tu dirección IP solo para servir las páginas y protegerlas de ataques.',
       ],
       '5': [
-        'Según el RGPD, las estadísticas y los informes de errores se basan en nuestro interés legítimo en ofrecer un servicio fiable. Nunca tratamos lo que introduces en la herramienta.',
+        'Según el RGPD, Google Analytics se basa en tu consentimiento, que puedes retirar en cualquier momento con «Configurar cookies»; el recuento de visitas y los informes de errores se basan en nuestro interés legítimo en ofrecer un servicio fiable. Nunca tratamos lo que introduces en la herramienta.',
         'Como no guardamos cuentas ni perfiles, no tenemos nada que te identifique. Aun así tienes derecho de acceso, rectificación, supresión y oposición: escribe a {email}. También puedes reclamar ante tu autoridad de protección de datos (en Francia, la CNIL).',
       ],
     },

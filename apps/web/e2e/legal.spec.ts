@@ -27,7 +27,8 @@ test('the footer links to them, and the privacy policy says what happens to data
     .click();
   await expect(page).toHaveURL(/\/fr\/privacy$/);
   await expect(page).toHaveTitle('Politique de confidentialité | QRevermore');
-  await expect(page.getByText(/un seul cookie, NEXT_LOCALE/)).toBeVisible();
+  await expect(page.getByText(/un cookie fonctionnel, NEXT_LOCALE/)).toBeVisible();
+  await expect(page.getByText(/ne sont déposés que si vous les acceptez/)).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' }).first()).toBeVisible();
   if (CLOUD) {
     await expect(page.getByText(/supprimé au bout de 60 minutes au plus/)).toBeVisible();

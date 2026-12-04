@@ -29,7 +29,8 @@
     "tagline": "{name} · Des QR codes gratuits qui marchent pour toujours, créés dans votre navigateur.",
     "github": "Code source",
     "contact": "Contact",
-    "guides": "Guides"
+    "guides": "Guides",
+    "cookies": "Gestion des cookies"
   },
   "home": {
     "hero": {
@@ -336,8 +337,9 @@
       "webHost": "Hébergement du site",
       "apiHost": "Hébergement du serveur applicatif",
       "cdn": "Réseau, sécurité et diffusion (CDN)",
-      "analytics": "Mesure d’audience, sans cookies",
-      "errors": "Rapports d’erreurs"
+      "analytics": "Mesure d’audience (cookies, avec votre accord)",
+      "errors": "Rapports d’erreurs",
+      "visits": "Comptage des visites, sans cookie"
     },
     "notice": {
       "title": "Mentions légales",
@@ -357,5 +359,12 @@
     "issuesText": "{name} est open source. Vous pouvez signaler un bug ou proposer une fonctionnalité publiquement sur GitHub.",
     "issuesButton": "Ouvrir une issue sur GitHub",
     "privacy": "Votre e-mail sert uniquement à vous répondre et n’est jamais partagé. N’envoyez pas le contenu de vos QR codes s’il est privé : nous n’avons jamais besoin de votre mot de passe Wi-Fi."
+  },
+  "consent": {
+    "message": "{name} utilise les cookies de Google Analytics, seulement si vous acceptez, pour savoir quelles pages et fonctions sont utiles. Vos QR codes, liens et mots de passe Wi-Fi ne sont jamais envoyés.",
+    "accept": "Accepter",
+    "refuse": "Refuser",
+    "more": "Politique de confidentialité",
+    "label": "Consentement aux cookies"
   }
 }

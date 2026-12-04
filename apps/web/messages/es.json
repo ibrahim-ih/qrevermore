@@ -29,7 +29,8 @@
     "tagline": "{name} · Códigos QR gratis que funcionan para siempre, hechos en tu navegador.",
     "github": "Código fuente",
     "contact": "Contacto",
-    "guides": "Guías"
+    "guides": "Guías",
+    "cookies": "Configurar cookies"
   },
   "home": {
     "hero": {
@@ -336,8 +337,9 @@
       "webHost": "Alojamiento del sitio",
       "apiHost": "Alojamiento del servidor de aplicación",
       "cdn": "Red, seguridad y distribución (CDN)",
-      "analytics": "Medición de audiencia, sin cookies",
-      "errors": "Informes de errores"
+      "analytics": "Medición de audiencia (cookies, con tu consentimiento)",
+      "errors": "Informes de errores",
+      "visits": "Recuento de visitas, sin cookies"
     },
     "notice": {
       "title": "Aviso legal",
@@ -357,5 +359,12 @@
     "issuesText": "{name} es de código abierto. Puedes informar de un error o proponer una función públicamente en GitHub.",
     "issuesButton": "Abrir una issue en GitHub",
     "privacy": "Tu correo solo se usa para responderte y nunca se comparte. No envíes el contenido de tus códigos QR si es privado: nunca necesitamos tu contraseña wifi."
+  },
+  "consent": {
+    "message": "{name} usa cookies de Google Analytics, solo si las aceptas, para saber qué páginas y funciones son útiles. Tus códigos QR, enlaces y contraseñas Wi-Fi nunca se envían.",
+    "accept": "Aceptar",
+    "refuse": "Rechazar",
+    "more": "Política de privacidad",
+    "label": "Consentimiento de cookies"
   }
 }

@@ -1,65 +1,43 @@
 import { describe, expect, it } from 'vitest';
 
-import { type AnalyticsConfig, analyticsEnabled, buildRequest } from './analytics.ts';
+import { analyticsEnabled, pageLocation } from './analytics.ts';
+import { CONSENT_MAX_AGE, parseConsent } from './consent.ts';
 import { scrub } from './monitoring.ts';
 import { originOf } from './security.ts';
 
-const page = {
-  href: 'https://example.com/fr/privacy?utm=x#lang-auto',
-  referrer: 'https://www.google.com/search?q=tool',
-  language: 'fr-FR',
-  title: 'Politique de confidentialité',
-  screen: '1440x900',
-};
-
-describe('analytics requests', () => {
-  const event = {
-    name: 'qr_downloaded',
-    props: { type: 'wifi', format: 'png', has_logo: false, preset: 'soft' },
-  } as const;
-
-  it('are off until a provider, host and site are set', () => {
-    expect(analyticsEnabled({ provider: '', host: '', site: '' })).toBe(false);
-    expect(
-      buildRequest({ provider: 'umami', host: 'https://cloud.umami.is', site: '' }, page),
-    ).toBe(null);
+describe('Google Analytics', () => {
+  it('is off without a GA4 measurement ID', () => {
+    expect(analyticsEnabled('')).toBe(false);
+    expect(analyticsEnabled('UA-1234-1')).toBe(false);
+    expect(analyticsEnabled('G-ABC123XYZ')).toBe(true);
   });
 
-  it('use the Umami API without query strings or fragments', () => {
-    const umami: AnalyticsConfig = {
-      provider: 'umami',
-      host: 'https://cloud.umami.is',
-      site: 'abc',
-    };
-    const request = buildRequest(umami, page, event);
-    expect(request?.url).toBe('https://cloud.umami.is/api/send');
-    const body = JSON.parse(String(request?.init.body)) as { payload: Record<string, unknown> };
-    expect(body.payload).toMatchObject({
-      website: 'abc',
-      hostname: 'example.com',
-      url: '/fr/privacy',
-      referrer: 'https://www.google.com/search',
-      name: 'qr_downloaded',
-      data: { type: 'wifi', format: 'png', has_logo: false, preset: 'soft' },
-    });
-    expect(request?.init.credentials).toBeUndefined();
+  it('receives page addresses without fragment and with campaign parameters only', () => {
+    expect(pageLocation('https://example.com/fr/wifi?ref=x&utm_source=news#d=abc')).toBe(
+      'https://example.com/fr/wifi?utm_source=news',
+    );
+    expect(pageLocation('https://example.com/?q=secret#d=wifi-password')).toBe(
+      'https://example.com/',
+    );
+  });
+});
+
+describe('consent', () => {
+  const now = Date.UTC(2026, 11, 4);
+  const stored = (choice: string, at: number) => JSON.stringify({ choice, at });
+
+  it('keeps an answer for six months', () => {
+    expect(parseConsent(stored('granted', now - 1000), now)).toBe('granted');
+    expect(parseConsent(stored('denied', now - CONSENT_MAX_AGE + 1000), now)).toBe('denied');
+    expect(parseConsent(stored('granted', now - CONSENT_MAX_AGE), now)).toBe(null);
   });
 
-  it('use the Plausible API with a preflight-free body', () => {
-    const plausible: AnalyticsConfig = {
-      provider: 'plausible',
-      host: 'https://plausible.io',
-      site: 'example.com',
-    };
-    const pageview = buildRequest(plausible, page);
-    expect(pageview?.url).toBe('https://plausible.io/api/event');
-    expect(pageview?.init.headers).toEqual({ 'content-type': 'text/plain' });
-    expect(JSON.parse(String(pageview?.init.body))).toEqual({
-      name: 'pageview',
-      url: 'https://example.com/fr/privacy',
-      domain: 'example.com',
-      referrer: 'https://www.google.com/search',
-    });
+  it('never reads a yes from missing or malformed data', () => {
+    expect(parseConsent(null, now)).toBe(null);
+    expect(parseConsent('yes', now)).toBe(null);
+    expect(parseConsent(stored('maybe', now), now)).toBe(null);
+    expect(parseConsent(JSON.stringify({ choice: 'granted' }), now)).toBe(null);
+    expect(parseConsent(stored('granted', now + 60_000), now)).toBe(null);
   });
 });
 

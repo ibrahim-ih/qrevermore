@@ -16,13 +16,11 @@ describe('security headers', () => {
     connect: ['https://api.example.com'],
   } as const;
 
-  it('locks scripts to our origin, with WebAssembly but no eval in production', () => {
+  it('locks scripts to our origin, with no WebAssembly, workers or eval in production', () => {
     const csp = contentSecurityPolicy(production);
-    expect(directive(csp, 'script-src')).toEqual([
-      "'self'",
-      "'unsafe-inline'",
-      "'wasm-unsafe-eval'",
-    ]);
+    expect(directive(csp, 'script-src')).toEqual(["'self'", "'unsafe-inline'"]);
+    expect(directive(csp, 'worker-src')).toEqual(["'none'"]);
+    expect(directive(csp, 'media-src')).toEqual(["'none'"]);
     expect(directive(csp, 'object-src')).toEqual(["'none'"]);
     expect(directive(csp, 'base-uri')).toEqual(["'none'"]);
     expect(directive(csp, 'frame-ancestors')).toEqual(["'none'"]);
@@ -73,10 +71,8 @@ describe('page headers from the build environment', () => {
       NEXT_PUBLIC_ANALYTICS_HOST: 'https://cloud.umami.is',
       NEXT_PUBLIC_ANALYTICS_SITE: '00000000-0000-0000-0000-000000000000',
     };
-    expect(connect(umami)).toBe("connect-src 'self' blob: data: https://cloud.umami.is");
-    expect(connect({ ...umami, NEXT_PUBLIC_ANALYTICS_SITE: '' })).toBe(
-      "connect-src 'self' blob: data:",
-    );
-    expect(connect({})).toBe("connect-src 'self' blob: data:");
+    expect(connect(umami)).toBe("connect-src 'self' https://cloud.umami.is");
+    expect(connect({ ...umami, NEXT_PUBLIC_ANALYTICS_SITE: '' })).toBe("connect-src 'self'");
+    expect(connect({})).toBe("connect-src 'self'");
   });
 });

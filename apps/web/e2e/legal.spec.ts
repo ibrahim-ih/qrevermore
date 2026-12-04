@@ -34,7 +34,8 @@ test('the footer links to them, and the privacy policy says what happens to data
     await expect(page.getByText(/20 traitements serveur par jour/)).toBeVisible();
   } else {
     // Server features off: nothing is sent, and the policy says so.
-    await expect(page.getByText(/ne nous est jamais envoyé/)).toBeVisible();
+    await expect(page.getByText(/ne nous sont jamais envoyés/)).toBeVisible();
+    await expect(page.getByText(/après le # de l’adresse/)).toBeVisible();
     await expect(page.getByText(/60 minutes/)).toHaveCount(0);
     await expect(page.getByRole('cell', { name: 'Hébergement du serveur applicatif' })).toHaveCount(
       0,

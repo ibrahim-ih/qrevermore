@@ -4,7 +4,7 @@ const fr: LegalContent = {
   privacy: {
     title: 'Politique de confidentialité',
     description:
-      'Ce que {name} fait de vos données : outil sur votre appareil, fonctions serveur en option effacées en une heure, un cookie fonctionnel, aucun pistage.',
+      'Vos données sur {name} : QR codes créés sur votre appareil, rien de ce que vous saisissez n’est envoyé, un cookie fonctionnel, aucun pistage.',
     intro:
       '{name} n’a pas de comptes, ne demande aucune adresse e-mail et ne vend rien. Cette page explique précisément ce que deviennent les contenus que vous saisissez et le peu de données dont le service a besoin pour fonctionner. {name} est un projet open source personnel, sans activité commerciale ; son code est public sur {repo}.',
     sections: [
@@ -34,12 +34,13 @@ const fr: LegalContent = {
         body: [
           '{name} utilise un seul cookie, NEXT_LOCALE, et uniquement si vous choisissez une langue avec le bouton prévu à cet effet. Il mémorise ce choix pendant un an. Il est strictement fonctionnel, c’est pourquoi il n’y a pas de bandeau cookies. Aucun cookie publicitaire ni de pistage.',
           'Votre navigateur conserve aussi votre thème clair ou sombre, uniquement sur votre appareil. Vous pouvez l’effacer à tout moment depuis les réglages de votre navigateur. Les 10 derniers codes que vous téléchargez y sont aussi gardés, pour pouvoir les rouvrir ; ils ne quittent jamais votre appareil, et le bouton « Effacer l’historique » les supprime.',
+          'Quand vous copiez le lien d’un design, le contenu et le style sont écrits après le # de l’adresse. Les navigateurs n’envoient jamais cette partie à un serveur, et le lien laisse de côté les mots de passe Wi-Fi et les logos.',
         ],
       },
       {
         heading: 'Mesure d’audience et rapports d’erreur',
         body: [
-          'Nous pouvons compter les visites et l’usage des fonctions (par exemple « l’outil a été utilisé ») avec un service de mesure d’audience sans cookie, qui ne conserve pas les adresses IP et ne nous donne que des chiffres agrégés. Ce que vous saisissez dans l’outil et tout ce qui pourrait vous identifier ne sont jamais envoyés.',
+          'Nous comptons les visites et quelques événements anonymes avec un service de mesure d’audience sans cookie, qui ne conserve pas les adresses IP et ne nous donne que des chiffres agrégés : le type de code choisi, un téléchargement (avec son format, la présence d’un logo et le style utilisé), un code qui risque de ne pas se scanner (avec la raison) et un changement de langue. Le contenu de vos codes, votre logo et tout ce qui pourrait vous identifier ne sont jamais envoyés.',
           'Quand le site ou le serveur rencontre une erreur, un rapport technique (l’erreur, la page, la version du navigateur) peut être envoyé à notre service de suivi des erreurs pour que nous puissions la corriger. Ces rapports ne contiennent rien de ce que vous avez saisi ni aucune adresse IP.',
         ],
       },
@@ -68,9 +69,9 @@ const fr: LegalContent = {
   terms: {
     title: 'Conditions d’utilisation',
     description:
-      'Les règles de {name} : un outil gratuit sans compte, vos droits sur vos contenus, un usage loyal du serveur et nos limites.',
+      'Les règles de {name} : un générateur de QR codes gratuit sans compte, vos droits sur vos codes, un usage loyal et nos limites.',
     intro:
-      '{name} est un outil en ligne gratuit, sans compte ni abonnement. En l’utilisant, vous acceptez ces conditions, volontairement simples.',
+      '{name} est un générateur de QR codes gratuit en ligne, sans compte ni abonnement. En l’utilisant, vous acceptez ces conditions, volontairement simples.',
     sections: [
       {
         heading: 'Le service',
@@ -92,6 +93,7 @@ const fr: LegalContent = {
           {
             list: [
               'traiter des contenus illicites ou portant atteinte aux droits d’autrui ;',
+              'créer des codes menant à des arnaques, des logiciels malveillants, du hameçonnage ou d’autres contenus nuisibles ;',
               'contourner les limites, surcharger le serveur ou automatiser des requêtes à grande échelle ;',
               'attaquer le service, sa sécurité ou les données d’autres personnes.',
             ],
@@ -103,6 +105,7 @@ const fr: LegalContent = {
         heading: 'Absence de garantie',
         body: [
           'Nous faisons de notre mieux pour fournir des résultats exacts et fiables, mais le service est fourni en l’état, sans garantie de disponibilité ni de résultat.',
+          'Chaque code est relu sur votre appareil avant le téléchargement, mais les téléphones et les applis de lecture diffèrent : testez votre code sur plusieurs téléphones avant de l’imprimer en quantité.',
           'Dans les limites permises par la loi, nous ne pouvons être tenus responsables des dommages indirects, pertes de données ou manques à gagner liés à l’utilisation du service. Rien dans ces conditions ne limite vos droits de consommateur.',
         ],
       },
@@ -122,24 +125,25 @@ const fr: LegalContent = {
   },
   local: {
     privacy: {
-      0: [
-        'L’outil fonctionne entièrement dans votre navigateur : ce que vous tapez ou ouvrez est traité sur votre appareil et ne nous est jamais envoyé. Rien n’est téléversé, nous n’avons donc rien à conserver, consulter ou supprimer.',
-        'Les fonctions qui demanderaient un serveur sont annoncées comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
+      '0': [
+        'Les QR codes sont créés entièrement dans votre navigateur. Les liens, textes, mots de passe Wi-Fi, coordonnées et logos que vous saisissez sont traités sur votre appareil et ne nous sont jamais envoyés. Les logos sont aussi transformés en image sur votre appareil. Rien n’est envoyé : nous n’avons donc rien à conserver, consulter ou supprimer.',
+        'Les codes sont statiques : ce que vous saisissez est dans le code lui-même, sans redirection. Le scan de vos codes ne passe jamais par nous, et nous ne voyons pas qui les scanne.',
+        'Les fonctions qui demanderaient un serveur (codes modifiables après impression, statistiques de scan) sont annoncées comme à venir, et rien n’est envoyé nulle part en attendant.',
       ],
-      1: [
+      '1': [
         '{name} n’a pas de serveur qui reçoit ce que vous saisissez. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour servir les pages et les protéger contre les attaques.',
       ],
-      5: [
+      '5': [
         'Au sens du RGPD, les statistiques et les rapports d’erreur reposent sur notre intérêt légitime à faire fonctionner un service fiable. Ce que vous saisissez dans l’outil n’est jamais traité par nous.',
         'Comme nous ne gardons ni compte ni profil, nous ne détenons rien qui vous identifie. Vous disposez néanmoins d’un droit d’accès, de rectification, d’effacement et d’opposition : écrivez à {email}. Vous pouvez aussi introduire une réclamation auprès de la CNIL.',
       ],
     },
     terms: {
-      0: [
-        '{name} fonctionne dans votre navigateur. Il est proposé gratuitement, sans inscription, sans publicité ni option payante, et sans limite.',
-        'Les fonctions qui demandent un serveur arrivent bientôt.',
+      '0': [
+        '{name} crée des QR codes dans votre navigateur. Il est proposé gratuitement, sans inscription, publicité, filigrane ni option payante, et sans limite.',
+        'Les codes modifiables après impression et les statistiques de scan arrivent bientôt.',
       ],
-      1: [
+      '1': [
         'Vous gardez tous vos droits sur ce que vous saisissez dans l’outil, et nous n’en revendiquons aucun. Il vous appartient d’avoir le droit de l’utiliser. Vos contenus restent sur votre appareil : nous ne les recevons jamais.',
       ],
     },

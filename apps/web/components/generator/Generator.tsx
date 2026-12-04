@@ -33,36 +33,39 @@ import { QrPreview } from './QrPreview.tsx';
 import { ScanBadge } from './ScanBadge.tsx';
 import { TypePicker } from './TypePicker.tsx';
 
-/** Placeholder while a form loads: about one field high, so the page doesn't jump. */
-const formLoading = () => <div className="h-24" aria-hidden="true" />;
+/** Placeholder while a form loads, as tall as the form (measured), so the page doesn't jump. */
+const placeholder = (height: string) => {
+  const Loading = () => <div className={height} aria-hidden="true" />;
+  return Loading;
+};
 
 // The link form is on every landing page; the others load when their type is picked.
 const TextForm = dynamic(() => import('./forms/TextForm.tsx').then((m) => m.TextForm), {
-  loading: formLoading,
+  loading: placeholder('h-[168px]'),
 });
 const WifiForm = dynamic(() => import('./forms/WifiForm.tsx').then((m) => m.WifiForm), {
-  loading: formLoading,
+  loading: placeholder('h-[342px]'),
 });
 const VCardForm = dynamic(() => import('./forms/VCardForm.tsx').then((m) => m.VCardForm), {
-  loading: formLoading,
+  loading: placeholder('h-[1208px] sm:h-[768px]'),
 });
 const EmailForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.EmailForm), {
-  loading: formLoading,
+  loading: placeholder('h-[296px]'),
 });
 const SmsForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.SmsForm), {
-  loading: formLoading,
+  loading: placeholder('h-[208px]'),
 });
 const PhoneForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.PhoneForm), {
-  loading: formLoading,
+  loading: placeholder('h-[72px]'),
 });
 const WhatsAppForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) => m.WhatsAppForm), {
-  loading: formLoading,
+  loading: placeholder('h-[234px]'),
 });
 const LocationForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.LocationForm), {
-  loading: formLoading,
+  loading: placeholder('h-[204px] sm:h-[184px]'),
 });
 const EventForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.EventForm), {
-  loading: formLoading,
+  loading: placeholder('h-[558px] sm:h-[470px]'),
 });
 
 /** Copy, share and link buttons: shown only once the browser's support is known. */

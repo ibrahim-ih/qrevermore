@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Códigos QR gratis que nunca caducan",
+    "title": "Generador de códigos QR gratis que no caducan",
     "description": "Crea códigos QR gratis para enlaces, wifi, contactos y textos. Estáticos, nunca caducan: sin registro ni marca de agua, hechos en tu dispositivo."
   },
   "a11y": {
@@ -33,7 +33,7 @@
   },
   "home": {
     "hero": {
-      "title": "Códigos QR gratis que funcionan para siempre",
+      "title": "Generador de códigos QR gratis: códigos que funcionan para siempre",
       "subtitle": "Crea un código QR para un enlace, una red wifi, un contacto o un texto. Está listo mientras escribes.",
       "free": "Gratis · Sin registro · Sin marca de agua · Tus datos se quedan en tu dispositivo"
     },
@@ -53,6 +53,13 @@
       "a3": "Sí: gratis, sin registro, sin marca de agua, sin anuncios y sin límites, también para uso comercial.",
       "q4": "¿PNG o SVG?",
       "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. El SVG se ve nítido a cualquier tamaño: ideal para imprentas y grandes formatos."
+    },
+    "why": {
+      "title": "¿Por qué crear tu código QR con QRevermore?",
+      "free": "Gratis de verdad: sin registro, sin marca de agua, sin anuncios, en PNG y SVG a cualquier tamaño.",
+      "forever": "Códigos estáticos que nunca caducan: sin redirección ni pruebas que apaguen tus códigos impresos.",
+      "private": "Privado por diseño: tus enlaces, contraseñas wifi y contactos nunca salen de tu dispositivo.",
+      "checked": "Comprobado antes de descargar: cada código se lee de nuevo, con un arreglo de un clic si un diseño podría no escanearse."
     }
   },
   "generator": {

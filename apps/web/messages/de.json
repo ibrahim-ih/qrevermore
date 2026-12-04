@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Kostenlose QR-Codes, die nie ablaufen",
+    "title": "Kostenloser QR-Code-Generator ohne Ablauf",
     "description": "Kostenlose QR-Codes für Links, WLAN, Kontakte und Text. Statisch, sie laufen nie ab: ohne Anmeldung, ohne Wasserzeichen, auf Ihrem Gerät erstellt."
   },
   "a11y": {
@@ -33,7 +33,7 @@
   },
   "home": {
     "hero": {
-      "title": "Kostenlose QR-Codes, die für immer funktionieren",
+      "title": "Kostenloser QR-Code-Generator: Codes, die für immer funktionieren",
       "subtitle": "Erstellen Sie einen QR-Code für einen Link, ein WLAN, einen Kontakt oder einen Text. Er ist fertig, während Sie tippen.",
       "free": "Kostenlos · Ohne Anmeldung · Ohne Wasserzeichen · Ihre Daten bleiben auf Ihrem Gerät"
     },
@@ -53,6 +53,13 @@
       "a3": "Ja: kostenlos, ohne Anmeldung, ohne Wasserzeichen, ohne Werbung und ohne Limit, auch für die gewerbliche Nutzung.",
       "q4": "PNG oder SVG?",
       "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG bleibt in jeder Größe scharf: ideal für Druckereien und große Formate."
+    },
+    "why": {
+      "title": "Warum Ihren QR-Code mit QRevermore erstellen?",
+      "free": "Wirklich kostenlos: ohne Anmeldung, ohne Wasserzeichen, ohne Werbung, als PNG und SVG in jeder Größe.",
+      "forever": "Statische Codes, die nie ablaufen: keine Weiterleitung, keine Testphase, die gedruckte Codes abschaltet.",
+      "private": "Privat by Design: Ihre Links, WLAN-Passwörter und Kontakte verlassen nie Ihr Gerät.",
+      "checked": "Vor dem Download geprüft: Jeder Code wird nachgelesen, mit einer Korrektur per Klick, falls ein Design nicht scannbar sein könnte."
     }
   },
   "generator": {

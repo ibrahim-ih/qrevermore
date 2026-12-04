@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "QR codes gratuits qui n’expirent jamais",
+    "title": "Générateur de QR code gratuit et permanent",
     "description": "QR codes gratuits pour liens, Wi-Fi, contacts et textes. Statiques, ils n’expirent jamais : sans inscription ni filigrane, créés sur votre appareil."
   },
   "a11y": {
@@ -33,7 +33,7 @@
   },
   "home": {
     "hero": {
-      "title": "Des QR codes gratuits qui marchent pour toujours",
+      "title": "Générateur de QR code gratuit : des codes qui marchent pour toujours",
       "subtitle": "Créez un QR code pour un lien, un réseau Wi-Fi, un contact ou un texte. Il est prêt pendant que vous tapez.",
       "free": "Gratuit · Sans inscription · Sans filigrane · Vos données restent sur votre appareil"
     },
@@ -53,6 +53,13 @@
       "a3": "Oui : gratuit, sans inscription, sans filigrane, sans publicité et sans limite, y compris pour un usage commercial.",
       "q4": "PNG ou SVG ?",
       "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG reste net à toutes les tailles : idéal pour les imprimeurs et les grands formats."
+    },
+    "why": {
+      "title": "Pourquoi créer votre QR code avec QRevermore ?",
+      "free": "Vraiment gratuit : sans inscription, sans filigrane, sans publicité, en PNG et SVG à toutes les tailles.",
+      "forever": "Des codes statiques qui n’expirent jamais : pas de redirection, pas d’essai qui coupe vos codes imprimés.",
+      "private": "Privé par conception : vos liens, mots de passe Wi-Fi et coordonnées ne quittent jamais votre appareil.",
+      "checked": "Vérifié avant le téléchargement : chaque code est relu, avec une correction en un clic si un design risque de ne pas se scanner."
     }
   },
   "generator": {

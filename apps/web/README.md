@@ -1,6 +1,6 @@
 # @qrevermore/web
 
-Next.js app (App Router), every page under `app/[locale]`. From the repo root: `pnpm dev`, or `pnpm --filter @qrevermore/web dev` to run it alone on :3000.
+Next.js app (App Router), every page under `app/[locale]`. From the repo root: `pnpm dev` runs it on :3000 (`pnpm dev:all` adds the API on :4000).
 
 ## Languages
 

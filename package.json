@@ -9,7 +9,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev": "pnpm --filter @qrevermore/web dev",
+    "dev:all": "pnpm --parallel --filter \"./apps/*\" dev",
     "build": "pnpm -r build",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",

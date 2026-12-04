@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
+First public version of QRevermore: a free QR code generator that runs in the browser, with
+static codes that never expire.
+
 ### Added
 
 - Project setup: workspace, web app, API skeleton, CI, languages, SEO, legal pages.
@@ -37,3 +42,6 @@ All notable changes to this project are documented here. The format follows
 
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
+
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.0.0...develop
+[1.0.0]: https://github.com/ibrahim-ih/qrevermore/releases/tag/v1.0.0

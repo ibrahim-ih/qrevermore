@@ -1,7 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation.ts';
+import { analyticsEnabled } from '@/lib/analytics.ts';
 import { BRAND } from '@/lib/brand.ts';
+
+import { ConsentSettings } from './ConsentSettings.tsx';
 
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 
@@ -28,6 +31,11 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
+            {analyticsEnabled() && (
+              <li>
+                <ConsentSettings label={t('footer.cookies')} className={linkClass} />
+              </li>
+            )}
           </ul>
         </nav>
         <Link href="/guides" className={linkClass}>

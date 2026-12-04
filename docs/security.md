@@ -18,12 +18,15 @@ checked by `lib/security.test.ts` and `e2e/security.spec.ts`.
 | Directive                                                | Value                                | Why                                                                         |
 | -------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------- |
 | `default-src`                                            | `'self'`                             |                                                                             |
-| `script-src`                                             | `'self' 'unsafe-inline'`             | Static export: Next.js writes its RSC payload in inline scripts, no nonces. |
+| `script-src`                                             | `'self' 'unsafe-inline'` + analytics | Static export: Next.js writes its RSC payload in inline scripts, no nonces. |
 | `img-src`                                                | `'self' blob: data:`                 | Preview, thumbnails and logos are `data:`; downloads draw `blob:` images.   |
 | `connect-src`                                            | `'self'` + analytics/Sentry when set | No third-party call unless configured.                                      |
 | `worker-src`                                             | `'none'`                             | Removed in v1: no workers.                                                  |
 | `media-src`                                              | `'none'`                             | Removed in v1: no media.                                                    |
 | `object-src`, `frame-src`, `base-uri`, `frame-ancestors` | `'none'`                             |                                                                             |
+
+Analytics origins are added only when configured: Google Tag Manager (`script-src`), Google
+Analytics (`connect-src`, `img-src`) and Cloudflare Insights (`script-src`, `connect-src`).
 
 `'wasm-unsafe-eval'` (from the starter) was removed: the decoder (jsQR) is plain JavaScript. Other
 headers: HSTS (HTTPS deploys), `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
@@ -50,9 +53,12 @@ The only `dangerouslySetInnerHTML` uses are the JSON-LD above and the theme scri
 
 - Nothing typed or uploaded is sent anywhere; e2e tests watch for CSP violations while making and
   downloading codes.
+- Google Analytics is loaded only after the visitor accepts (`components/ConsentBanner.tsx`,
+  `lib/consent.ts`); refusing or withdrawing removes the `_ga` cookies. Google signals and ad
+  personalization are off. Cloudflare Web Analytics counts visits without cookies.
 - Analytics events carry only the type, the format, whether a logo is used, the preset, the
-  scan-check reason and language changes (`lib/analytics.ts`). Page URLs are sent without query
-  or fragment, so design links never reach the analytics provider.
+  scan-check reason and language changes (`lib/analytics.ts`). Page URLs are sent without their
+  fragment and with `utm_*` parameters only, so design links never reach Google.
 - Design links leave out the Wi-Fi password and the logo (`lib/generator/link.ts`, unit-tested).
 - The recent-codes history stays on the device, including Wi-Fi passwords of downloaded codes: it
   is mentioned in the privacy policy and can be cleared in one click.

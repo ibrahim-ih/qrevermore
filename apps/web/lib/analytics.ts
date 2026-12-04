@@ -1,8 +1,11 @@
 /**
- * Cookieless audience measurement: Umami or Plausible, chosen by environment variables and off
- * when none is set. Events go straight to the provider's HTTP API with `fetch`: no third-party
- * script on our pages, no cookie, no identifier. Properties are names, counts, timings and error
- * codes only: never user content or anything that could identify a person.
+ * Audience measurement with Google Analytics 4, configured by NEXT_PUBLIC_GA_ID and off when it is
+ * empty. Nothing is loaded and no cookie is set until the visitor accepts in the consent banner;
+ * refusing (or withdrawing) removes the cookies. Google signals and ad personalization are off.
+ *
+ * Page addresses are sent without their fragment (design links live there) and only with
+ * `utm_*` campaign parameters. Event properties are names, counts and codes only: never user
+ * content or anything that could identify a person.
  */
 export type AnalyticsEvent =
   | { name: 'language_changed'; props: { from: string; to: string; method: 'button' | 'auto' } }
@@ -14,98 +17,110 @@ export type AnalyticsEvent =
   | { name: 'scan_check_failed'; props: { reason: string; fixable: boolean } }
   | { name: 'cloud_job'; props: { task: string; status: 'done' | 'error'; ms: number } };
 
-export interface AnalyticsConfig {
-  provider: '' | 'umami' | 'plausible';
-  host: string;
-  site: string;
-}
+/** Google's script host: its origin also goes into the CSP (lib/security.ts). */
+export const GTAG_SRC = 'https://www.googletagmanager.com/gtag/js';
 
 // Read directly (inlined at build, validated by lib/env.ts on the server): importing env.ts here
 // would ship Zod to every page.
-const provider = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER;
-const config: AnalyticsConfig = {
-  provider: provider === 'umami' || provider === 'plausible' ? provider : '',
-  host: (process.env.NEXT_PUBLIC_ANALYTICS_HOST ?? '').replace(/\/$/, ''),
-  site: process.env.NEXT_PUBLIC_ANALYTICS_SITE ?? '',
-};
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
 
-export const analyticsEnabled = (c: AnalyticsConfig = config) =>
-  c.provider !== '' && c.host !== '' && c.site !== '';
+/**
+ * Cloudflare Web Analytics: cookieless visit counts (no identifier, no consent needed), from the
+ * beacon script, when NEXT_PUBLIC_CF_ANALYTICS_TOKEN is set. Its origins go into the CSP.
+ */
+export const CF_BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+const cfToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? '';
+export const CF_BEACON = /^[a-f0-9]{32}$/.test(cfToken) ? cfToken : '';
 
-/** Page address without query or fragment: they may carry anything. */
-const cleanUrl = (href: string) => {
+/** A GA4 measurement ID ("G-XXXXXXX"). */
+export const isMeasurementId = (id: string) => /^G-[A-Z0-9]{4,}$/.test(id);
+
+/** Whether Google Analytics is configured: the consent banner only shows then. */
+export const analyticsEnabled = (id: string = GA_ID) => isMeasurementId(id);
+
+/** The page address GA receives: no fragment, and only the campaign (utm_*) parameters. */
+export function pageLocation(href: string): string {
   const url = new URL(href);
-  return `${url.origin}${url.pathname}`;
-};
+  const campaign = new URLSearchParams();
+  for (const [key, value] of url.searchParams) if (key.startsWith('utm_')) campaign.set(key, value);
+  const query = campaign.toString();
+  return `${url.origin}${url.pathname}${query ? `?${query}` : ''}`;
+}
 
-/** The request the provider expects, or null when analytics are off. Exported for tests. */
-export function buildRequest(
-  c: AnalyticsConfig,
-  page: { href: string; referrer: string; language: string; title: string; screen: string },
-  event?: AnalyticsEvent,
-): { url: string; init: RequestInit } | null {
-  if (!analyticsEnabled(c)) return null;
-  const url = cleanUrl(page.href);
-  const referrer = page.referrer ? cleanUrl(page.referrer) : '';
-  if (c.provider === 'plausible') {
-    // Plain text body: a "simple" CORS request, no preflight.
-    return {
-      url: `${c.host}/api/event`,
-      init: {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'content-type': 'text/plain' },
-        body: JSON.stringify({
-          name: event?.name ?? 'pageview',
-          url,
-          domain: c.site,
-          referrer,
-          ...(event ? { props: event.props } : {}),
-        }),
-      },
-    };
+type Gtag = (...args: unknown[]) => void;
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: Gtag;
   }
-  const { pathname, hostname } = new URL(url);
-  return {
-    url: `${c.host}/api/send`,
-    init: {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        type: 'event',
-        payload: {
-          website: c.site,
-          hostname,
-          url: pathname,
-          referrer,
-          language: page.language,
-          title: page.title,
-          screen: page.screen,
-          ...(event ? { name: event.name, data: event.props } : {}),
-        },
-      }),
-    },
+}
+
+let started = false;
+
+/** Loads Google Analytics. Call only once the visitor has accepted. */
+export function startAnalytics(id: string = GA_ID) {
+  if (typeof window === 'undefined' || !analyticsEnabled(id)) return;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = false;
+  if (started) {
+    // Accepted again after a withdrawal on this page.
+    window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    return;
+  }
+  started = true;
+  window.dataLayer = window.dataLayer ?? [];
+  // gtag.js reads the `arguments` objects pushed here, not arrays.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  window.gtag('js', new Date());
+  window.gtag('config', id, {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    // 13 months at most (CNIL), instead of Google's two years.
+    cookie_expires: 13 * 30 * 24 * 60 * 60,
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `${GTAG_SRC}?id=${encodeURIComponent(id)}`;
+  document.head.append(script);
 }
 
-function send(event?: AnalyticsEvent) {
+/** Stops measurement and removes Google Analytics cookies (the visitor refused or withdrew). */
+export function stopAnalytics(id: string = GA_ID) {
+  if (typeof window === 'undefined' || !analyticsEnabled(id)) return;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = true;
+  window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+  const host = window.location.hostname;
+  const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+  for (const name of document.cookie.split(';').map((c) => c.split('=')[0]?.trim() ?? '')) {
+    if (name !== '_ga' && !name.startsWith('_ga_')) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; Path=/${domain ? `; Domain=${domain}` : ''}`;
+    }
+  }
+}
+
+function send(name: string, params: Record<string, unknown>) {
+  if (!started || !window.gtag) return;
+  window.gtag('event', name, params);
+}
+
+export function trackPageview() {
   if (typeof window === 'undefined') return;
-  const request = buildRequest(
-    config,
-    {
-      href: window.location.href,
-      referrer: document.referrer,
-      language: navigator.language,
-      title: document.title,
-      screen: `${window.screen.width}x${window.screen.height}`,
-    },
-    event,
-  );
-  if (!request) return;
-  // Measurement must never break the page: failures are ignored.
-  fetch(request.url, request.init).catch(() => {});
+  send('page_view', {
+    page_location: pageLocation(window.location.href),
+    page_referrer: document.referrer ? pageLocation(document.referrer) : '',
+    page_title: document.title,
+    language: document.documentElement.lang,
+  });
 }
 
-export const trackPageview = () => send();
-export const track = (event: AnalyticsEvent) => send(event);
+export const track = (event: AnalyticsEvent) => send(event.name, event.props);

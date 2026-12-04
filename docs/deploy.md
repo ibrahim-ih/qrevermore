@@ -14,7 +14,7 @@ is the domain (`qrevermore.com`). Repository: `ibrahim-ih/qrevermore`.
    over HTTPS: copy, share and design links need it.
 4. Add the domain and the `www` redirect (section 3), Email Routing (section 4).
 5. Production comes from `main`, which only gets the app with the v1.0.0 release (`release/1.0.0`
-   → `main`). Then: checks of section 5, Umami (section 6).
+   → `main`). Then: checks of section 5, analytics (section 6), search engines (section 7).
 
 ## What the build produces
 
@@ -65,7 +65,7 @@ Set them under **Settings → Environment variables**, separately for Production
 
 The brand variables default to the values in `apps/web/lib/brand.ts`; set them only to override.
 
-Analytics: see [section 6](#6-audience-measurement-umami-cloud). Sentry (`NEXT_PUBLIC_SENTRY_DSN`) stays empty until
+Analytics: see [section 6](#6-audience-measurement). Sentry (`NEXT_PUBLIC_SENTRY_DSN`) stays empty until
 it is set up; see `.env.example`.
 
 ## 2. Previews are staging
@@ -101,46 +101,68 @@ Routing**, free, forwards it to a personal address.
 - Run Lighthouse on `/`, `/fr/wifi` and a guide (expected: 100 for SEO, 95+ elsewhere).
 - Scan a Wi-Fi code and a contact card with an iPhone and an Android phone, and try copy, share
   and a design link on iOS Safari and Android Chrome.
-- Submit `https://qrevermore.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-- Ping IndexNow on each release.
+- Search engines: see [section 7](#7-search-engines).
 
-## 6. Audience measurement (Umami Cloud)
+## 6. Audience measurement
 
-Visitors, page views, codes made and downloaded, scan-check warnings and language changes, as aggregated numbers: no cookie, no
-identifier, no user content. Events go straight from the browser to Umami's API
-(`https://cloud.umami.is/api/send`): no Umami script is loaded, and the CSP allows that origin
-only when the three variables below are set.
+Two services, both switched on by Cloudflare Pages variables in **Settings → Variables and
+secrets → Production** (not Preview, so staging visits don't count), then a production redeploy
+(the variables are read at build time). Each one is added to the CSP and to the privacy
+policy's table of providers only when its variable is set.
 
-1. In Umami Cloud: **Settings → Websites → (the site) → Edit**. The **Website ID** is the UUID shown
-   there (the same as `data-website-id` in the tracking code).
-2. In Cloudflare Pages: **Settings → Environment variables → Production** (not Preview, so
-   staging visits don't count):
+| Variable                         | Value                                     |
+| -------------------------------- | ----------------------------------------- |
+| `NEXT_PUBLIC_GA_ID`              | the GA4 measurement ID (`G-…`)            |
+| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | the Cloudflare Web Analytics beacon token |
 
-   | Variable                         | Value                    |
-   | -------------------------------- | ------------------------ |
-   | `NEXT_PUBLIC_ANALYTICS_PROVIDER` | `umami`                  |
-   | `NEXT_PUBLIC_ANALYTICS_HOST`     | `https://cloud.umami.is` |
-   | `NEXT_PUBLIC_ANALYTICS_SITE`     | the Website ID           |
+### Cloudflare Web Analytics (every visit, no cookie)
 
-3. Redeploy production (**Deployments → latest production deployment → Retry deployment**): the
-   variables are read at build time.
+**Analytics & Logs → Web Analytics → Add a site** → `qrevermore.com`, **manual setup** (not
+automatic injection, which would load the beacon twice). Copy the `token` from the snippet.
+It counts visits, pages, referrers, countries and Core Web Vitals without cookies, so it needs
+no consent and also counts visitors who refuse Google Analytics.
 
-With these set, the privacy policy lists Umami among the service providers automatically.
+### Google Analytics 4 (with consent)
 
-What arrives in Umami:
+1. **analytics.google.com → Admin → Create → Property** "QRevermore", time zone Paris, then a
+   **Web** data stream for `https://qrevermore.com`. Copy the **Measurement ID**.
+2. In the data stream, **Enhanced measurement**: keep it on, but open its settings and turn off
+   **Page changes based on browser history events** (the site sends its own page views, without
+   the `#` part of the address) and **Form interactions**.
+3. **Admin → Data collection and modification → Data collection**: leave **Google signals** off.
+   **Data retention**: 14 months.
+4. **Admin → Product links → Search Console links**: link the Search Console property (section 7).
+
+Nothing is loaded before the visitor accepts in the banner. Refusing (or "Cookie settings" in the
+footer, then refusing) removes the `_ga` cookies. The answer is stored in `localStorage` for six
+months. Cookies last 13 months at most.
+
+Events (in GA4: **Reports → Engagement → Events**; register the properties as custom dimensions
+in **Admin → Custom definitions** to break them down):
 
 | Event               | Properties                                                      | When                                                    |
 | ------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
-| page view           | path, referrer (without query string), browser language         | every page                                              |
+| `page_view`         | page without `#…` and with `utm_*` only, referrer, language     | every page                                              |
 | `qr_type_selected`  | `type`                                                          | a content type is picked                                |
 | `qr_downloaded`     | `type`, `format` (`png` / `svg`), `has_logo`, `preset`          | a code is downloaded                                    |
 | `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable` | the scan check warns about a design                     |
 | `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                      | language menu, or the automatic redirect on first visit |
 | `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                       | a server job ends (server features on, v2)              |
 
-Add your own events to the `AnalyticsEvent` type in `apps/web/lib/analytics.ts`: names, counts,
-timings and codes only, never user content. In Umami: **Events** shows the counts per event;
-click an event to break it down by property.
+Mark `qr_downloaded` as a **key event** (Admin → Events): it is the site's conversion. Add your
+own events to the `AnalyticsEvent` type in `apps/web/lib/analytics.ts`: names, counts and codes
+only, never user content.
+
+## 7. Search engines
+
+1. **Google Search Console** → Add property → **Domain** `qrevermore.com` → verify with the DNS
+   TXT record (Cloudflare can add it in one click from Search Console). Then **Sitemaps** →
+   `https://qrevermore.com/sitemap.xml`, and **URL inspection → Request indexing** for the home
+   page in each language and the main type pages.
+2. **Bing Webmaster Tools** → **Import from Google Search Console** (sites and sitemaps come
+   over). Bing also feeds DuckDuckGo, Yahoo and Ecosia.
+3. **Cloudflare → Caching → Configuration → Crawler Hints**: on. Cloudflare then tells IndexNow
+   search engines (Bing, Yandex, Seznam, Naver) when pages change.
 
 ## Limits of the free plan (as of December 2026)
 

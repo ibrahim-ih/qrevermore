@@ -22,8 +22,9 @@ Spanish, German, Portuguese and Arabic.
 - **SEO**: sitemap with hreflang alternates, canonical URLs, `robots.txt`, JSON-LD, `llms.txt`,
   web app manifest, Open Graph image, noindex on staging and previews, Lighthouse in CI.
 - **Security**: strict content security policy, HSTS, `nosniff`, no framing, permissions policy.
-- **Privacy**: no cookie banner needed (one functional cookie), cookieless analytics with Umami or
-  Plausible (off until configured), optional Sentry error reports with scrubbing.
+- **Privacy**: Google Analytics 4 only after consent (banner in every language, refusing as easy
+  as accepting), cookieless visit counts with Cloudflare Web Analytics, both off until
+  configured; optional Sentry error reports with scrubbing.
 - **Legal pages**: privacy policy, terms and legal notice for a personal, non-commercial
   open-source project, in every language, with the name and contact as variables.
 - **API** (`apps/api`): Fastify 5 with a job queue (in-process, or BullMQ on Redis), daily

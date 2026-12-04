@@ -77,12 +77,12 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 ## Security headers
 
 - `lib/security.ts` builds the headers that `next.config.ts` sends with every response: CSP, HSTS (staging and production only), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, framing denied.
-- The CSP only allows scripts from our origin. `'unsafe-inline'` stays in `script-src` because the pages are static and Next.js writes its RSC payload in inline scripts (nonces would force dynamic rendering). `'wasm-unsafe-eval'` lets tools use WebAssembly. `connect-src` lists the API origin from `NEXT_PUBLIC_API_URL`.
+- The CSP only allows scripts from our origin (plus Google Tag Manager and Cloudflare Insights when analytics are configured). `'unsafe-inline'` stays in `script-src` because the pages are static and Next.js writes its RSC payload in inline scripts (nonces would force dynamic rendering). `'wasm-unsafe-eval'` lets tools use WebAssembly. `connect-src` lists the API origin from `NEXT_PUBLIC_API_URL`.
 - No `eval` in production code: Zod runs `jitless` (`lib/env.ts`). `e2e/security.spec.ts` fails on any CSP violation while using the tool, locally and on the server.
 
 ## Analytics and error reports
 
-- `lib/analytics.ts`: cookieless measurement with Umami or Plausible, configured by `NEXT_PUBLIC_ANALYTICS_PROVIDER`, `_HOST` and `_SITE` (see `.env.example`), off when empty. Events go to the provider's HTTP API with `fetch` (no third-party script). The provider origin is added to the CSP `connect-src`.
-- Events (`AnalyticsEvent` in `lib/analytics.ts`: `language_changed`, `tool_used`, `cloud_job`) are sent where they happen. Properties are names, counts, timings and codes, never user content.
+- `lib/analytics.ts`: Google Analytics 4 when `NEXT_PUBLIC_GA_ID` is set. `gtag.js` is loaded only after the visitor accepts in `components/ConsentBanner.tsx` (answer in `localStorage`, `lib/consent.ts`, asked again after six months or from "Cookie settings" in the footer); refusing removes the `_ga` cookies. Google signals and ad personalization are off; page addresses lose their fragment and keep only `utm_*` parameters. Cloudflare Web Analytics (cookieless) runs when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set. Their origins are added to the CSP only when configured.
+- Events (`AnalyticsEvent` in `lib/analytics.ts`: `qr_type_selected`, `qr_downloaded`, `scan_check_failed`, `language_changed`, `cloud_job`) are sent where they happen. Properties are names, counts and codes, never user content.
 - `lib/monitoring.ts`: Sentry for browser errors when `NEXT_PUBLIC_SENTRY_DSN` is set. Only a small listener ships with the page; `@sentry/browser` is imported on the first error. No breadcrumbs, no PII, e-mail addresses scrubbed.
 - `components/Telemetry.tsx` wires both in the layout.

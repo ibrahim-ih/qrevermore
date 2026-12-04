@@ -4,7 +4,7 @@ const de: LegalContent = {
   privacy: {
     title: 'Datenschutzerklärung',
     description:
-      'Was {name} mit deinen Daten macht: QR-Codes entstehen auf deinem Gerät, nichts wird an uns gesendet, ein Funktions-Cookie, kein Tracking.',
+      'Was {name} mit deinen Daten macht: QR-Codes entstehen auf deinem Gerät, nichts wird an uns gesendet, Analyse-Cookies nur mit deiner Zustimmung.',
     intro:
       '{name} hat keine Konten, fragt nach keiner E-Mail-Adresse und verkauft nichts. Hier steht genau, was mit deinen Eingaben geschieht und welche wenigen Daten der Dienst zum Betrieb braucht. {name} ist ein privates, nicht kommerzielles Open-Source-Projekt; der Code ist öffentlich unter {repo}.',
     sections: [
@@ -32,7 +32,7 @@ const de: LegalContent = {
       {
         heading: 'Cookies und Speicher in deinem Browser',
         body: [
-          '{name} verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist rein funktional, deshalb gibt es kein Cookie-Banner. Es gibt keine Werbe- oder Tracking-Cookies.',
+          '{name} setzt ein Funktions-Cookie, NEXT_LOCALE, und nur, wenn du über die Sprachauswahl eine Sprache wählst; es merkt sich diese Wahl ein Jahr lang. Cookies von Google Analytics (_ga und _ga_…) werden nur gesetzt, wenn du sie im Banner bei deinem ersten Besuch akzeptierst, und gelten höchstens 13 Monate. Ablehnen ist so einfach wie Akzeptieren und ändert nichts am Tool. Deine Antwort wird sechs Monate in deinem Browser gespeichert, und du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Es gibt keine Werbe-Cookies.',
           'Dein Browser speichert außerdem dein helles oder dunkles Design, nur auf deinem Gerät. Du kannst es jederzeit in den Browsereinstellungen löschen. Dort bleiben auch die 10 zuletzt heruntergeladenen Codes, damit du sie wieder öffnen kannst; sie verlassen nie dein Gerät, und die Schaltfläche „Verlauf löschen“ entfernt sie.',
           'Wenn du einen Link zu einem Design kopierst, stehen Inhalt und Stil hinter dem # der Adresse. Browser senden diesen Teil nie an einen Server, und der Link lässt WLAN-Passwörter und Logos weg.',
         ],
@@ -40,7 +40,7 @@ const de: LegalContent = {
       {
         heading: 'Reichweitenmessung und Fehlerberichte',
         body: [
-          'Wir zählen Seitenaufrufe und einige anonyme Ereignisse mit einem Analysedienst ohne Cookies, der keine IP-Adressen speichert und uns nur zusammengefasste Zahlen liefert: den gewählten Codetyp, einen Download (mit Format, ob ein Logo dabei ist und dem verwendeten Stil), einen Code, der eventuell nicht scannbar ist (mit Grund), und einen Sprachwechsel. Der Inhalt deiner Codes, dein Logo und alles, was dich identifizieren könnte, werden nie gesendet.',
+          'Wir zählen Besuche mit Cloudflare Web Analytics: ohne Cookies, ohne Speicherung von IP-Adressen und nur mit zusammengefassten Zahlen. Wenn du zustimmst, misst Google Analytics außerdem, wie die Website genutzt wird: aufgerufene Seiten, Herkunft der Besucher und einige Ereignisse: den gewählten Codetyp, einen Download (mit Format, ob ein Logo dabei ist und dem verwendeten Stil), einen Code, der eventuell nicht scannbar ist (mit Grund), und einen Sprachwechsel. Google-Signale und personalisierte Werbung sind deaktiviert, die Daten werden 14 Monate aufbewahrt, und Google kann sie im Rahmen des EU-US Data Privacy Framework in den USA verarbeiten. Der Inhalt deiner Codes, dein Logo und der Teil der Adresse nach dem # werden nie gesendet.',
           'Tritt auf der Website oder dem Server ein Fehler auf, kann ein technischer Bericht (Fehler, Seite, Browserversion) an unseren Dienst zur Fehlerüberwachung gesendet werden, damit wir ihn beheben können. Diese Berichte enthalten nichts von deinen Eingaben und keine IP-Adresse.',
         ],
       },
@@ -54,7 +54,7 @@ const de: LegalContent = {
       {
         heading: 'Rechtsgrundlage und deine Rechte',
         body: [
-          'Nach der DSGVO beruhen Serveraufträge auf deiner Anfrage (du startest sie), Missbrauchsschutz, Statistiken und Fehlerberichte auf unserem berechtigten Interesse an einem zuverlässigen Dienst.',
+          'Nach der DSGVO beruhen Serveraufträge auf deiner Anfrage (du startest sie), Google Analytics auf deiner Einwilligung, die du jederzeit widerrufen kannst, und Missbrauchsschutz, Besuchszählung und Fehlerberichte auf unserem berechtigten Interesse an einem zuverlässigen Dienst.',
           'Da wir weder Konten noch Profile führen, haben wir in der Regel nichts, was dich identifiziert. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Du kannst dich auch bei deiner Datenschutzbehörde beschweren (in Frankreich bei der CNIL).',
         ],
       },
@@ -134,7 +134,7 @@ const de: LegalContent = {
         '{name} hat keinen Server, der deine Eingaben empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten auszuliefern und vor Angriffen zu schützen.',
       ],
       '5': [
-        'Nach der DSGVO beruhen Statistiken und Fehlerberichte auf unserem berechtigten Interesse an einem zuverlässigen Dienst. Deine Eingaben im Tool verarbeiten wir nie.',
+        'Nach der DSGVO beruht Google Analytics auf deiner Einwilligung, die du jederzeit über „Cookie-Einstellungen“ widerrufen kannst; Besuchszählung und Fehlerberichte beruhen auf unserem berechtigten Interesse an einem zuverlässigen Dienst. Deine Eingaben im Tool verarbeiten wir nie.',
         'Da wir weder Konten noch Profile führen, haben wir nichts, was dich identifiziert. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Du kannst dich auch bei deiner Datenschutzbehörde beschweren (in Frankreich bei der CNIL).',
       ],
     },

@@ -4,7 +4,7 @@ const en: LegalContent = {
   privacy: {
     title: 'Privacy policy',
     description:
-      'How {name} handles your data: QR codes are made on your device, nothing you enter is sent to us, one functional cookie, no tracking, no account.',
+      'How {name} handles your data: QR codes are made on your device, nothing you enter is sent to us, analytics cookies only if you accept, no account.',
     intro:
       '{name} has no accounts, asks for no email address and sells nothing. This page explains exactly what happens to what you enter and to the little data the service needs to run. {name} is a personal, non-commercial open-source project; its code is public at {repo}.',
     sections: [
@@ -32,7 +32,7 @@ const en: LegalContent = {
       {
         heading: 'Cookies and storage in your browser',
         body: [
-          '{name} uses one cookie, NEXT_LOCALE, and only if you choose a language with the language button. It remembers that choice for one year. It is strictly functional, which is why there is no cookie banner. There are no advertising or tracking cookies.',
+          '{name} sets one functional cookie, NEXT_LOCALE, only if you choose a language with the language button; it remembers that choice for one year. Google Analytics cookies (_ga and _ga_…) are set only if you accept them in the banner shown on your first visit, and last 13 months at most. Refusing is as easy as accepting and changes nothing in the tool. Your answer is kept in your browser for six months, and you can change it at any time with “Cookie settings” at the bottom of every page. There are no advertising cookies.',
           'Your browser also keeps your light or dark theme on your device only. You can clear it at any time from your browser settings. The last 10 codes you download are also kept there, so you can reopen them; they never leave your device, and the “Clear history” button removes them.',
           'When you copy a link to a design, the content and style are written after the # in the address. Browsers never send that part to any server, and the link leaves out Wi-Fi passwords and logos.',
         ],
@@ -40,7 +40,7 @@ const en: LegalContent = {
       {
         heading: 'Audience measurement and error reports',
         body: [
-          'We count page visits and a few anonymous events with an analytics service that uses no cookies, does not store IP addresses and gives us only aggregated numbers: the type of code chosen, a download (with its format, whether it has a logo and the style used), a code that may not scan (with the reason) and a language change. What you put in your codes, your logo and anything that could identify you are never sent.',
+          'We count visits with Cloudflare Web Analytics, which uses no cookies, keeps no IP address and gives us only aggregated numbers. If you accept, Google Analytics also measures how the site is used: pages visited, where visitors come from, and a few events: the type of code chosen, a download (with its format, whether it has a logo and the style used), a code that may not scan (with the reason) and a language change. Google signals and ad personalization are off, the data is kept for 14 months, and Google may process it in the United States under the EU–US Data Privacy Framework. What you put in your codes, your logo and the part of the address after the # are never sent.',
           'When the site or the server hits an error, a technical report (the error, the page, the browser version) may be sent to our error monitoring service so we can fix it. These reports contain nothing you entered and no IP address.',
         ],
       },
@@ -54,7 +54,7 @@ const en: LegalContent = {
       {
         heading: 'Legal basis and your rights',
         body: [
-          'Under the GDPR, server jobs are based on your request (you start them), and abuse protection, statistics and error reports on our legitimate interest in running a reliable service.',
+          'Under the GDPR, server jobs are based on your request (you start them), Google Analytics on your consent, which you can withdraw at any time, and abuse protection, visit counts and error reports on our legitimate interest in running a reliable service.',
           'Since we keep no account and no personal profile, we usually hold nothing that identifies you. You still have the right to access, correct or erase your data, and to object to its processing: write to {email}. You can also lodge a complaint with your data protection authority (in France, the CNIL).',
         ],
       },
@@ -134,7 +134,7 @@ const en: LegalContent = {
         '{name} has no server that receives what you enter. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',
       ],
       '5': [
-        'Under the GDPR, statistics and error reports are based on our legitimate interest in running a reliable service. What you enter in the tool is never processed by us.',
+        'Under the GDPR, Google Analytics is based on your consent, which you can withdraw at any time with “Cookie settings”; visit counts and error reports are based on our legitimate interest in running a reliable service. What you enter in the tool is never processed by us.',
         'Since we keep no account and no personal profile, we hold nothing that identifies you. You still have the right to access, correct or erase your data, and to object to its processing: write to {email}. You can also lodge a complaint with your data protection authority (in France, the CNIL).',
       ],
     },

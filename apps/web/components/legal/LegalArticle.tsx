@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import type { Block, LegalDoc } from '@/content/legal/types.ts';
 import { fillTokens } from '@/content/legal/index.ts';
-import { analyticsEnabled } from '@/lib/analytics.ts';
+import { CF_BEACON, analyticsEnabled } from '@/lib/analytics.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { LEGAL, PENDING } from '@/lib/legal.ts';
 
@@ -40,6 +40,7 @@ export async function LegalArticle({ doc, date }: { doc: LegalDoc; date: string 
     apiHost: t('legal.roles.apiHost'),
     cdn: t('legal.roles.cdn'),
     analytics: t('legal.roles.analytics'),
+    visits: t('legal.roles.visits'),
     errors: t('legal.roles.errors'),
   };
 
@@ -95,8 +96,9 @@ export async function LegalArticle({ doc, date }: { doc: LegalDoc; date: string 
                     .filter((p) => CLOUD_ENABLED || p.role !== 'apiHost')
                     // Analytics: only when switched on in the build environment.
                     .filter((p) => analyticsEnabled() || p.role !== 'analytics')
+                    .filter((p) => CF_BEACON !== '' || p.role !== 'visits')
                     .map((p) => (
-                      <tr key={p.role}>
+                      <tr key={`${p.role}-${p.name}`}>
                         <td className="px-4 py-3">
                           {p.url ? (
                             <a href={p.url} className="underline underline-offset-2">

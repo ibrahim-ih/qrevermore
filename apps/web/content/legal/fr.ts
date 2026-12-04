@@ -4,7 +4,7 @@ const fr: LegalContent = {
   privacy: {
     title: 'Politique de confidentialité',
     description:
-      'Vos données sur {name} : QR codes créés sur votre appareil, rien de ce que vous saisissez n’est envoyé, un cookie fonctionnel, aucun pistage.',
+      'Vos données sur {name} : QR codes créés sur votre appareil, rien de ce que vous saisissez n’est envoyé, cookies de mesure seulement avec votre accord.',
     intro:
       '{name} n’a pas de comptes, ne demande aucune adresse e-mail et ne vend rien. Cette page explique précisément ce que deviennent les contenus que vous saisissez et le peu de données dont le service a besoin pour fonctionner. {name} est un projet open source personnel, sans activité commerciale ; son code est public sur {repo}.',
     sections: [
@@ -32,7 +32,7 @@ const fr: LegalContent = {
       {
         heading: 'Cookies et stockage dans votre navigateur',
         body: [
-          '{name} utilise un seul cookie, NEXT_LOCALE, et uniquement si vous choisissez une langue avec le bouton prévu à cet effet. Il mémorise ce choix pendant un an. Il est strictement fonctionnel, c’est pourquoi il n’y a pas de bandeau cookies. Aucun cookie publicitaire ni de pistage.',
+          '{name} dépose un cookie fonctionnel, NEXT_LOCALE, uniquement si vous choisissez une langue avec le bouton prévu à cet effet ; il mémorise ce choix pendant un an. Les cookies de Google Analytics (_ga et _ga_…) ne sont déposés que si vous les acceptez dans le bandeau affiché à votre première visite, et durent 13 mois au plus. Refuser est aussi simple qu’accepter et ne change rien à l’outil. Votre choix est conservé dans votre navigateur pendant six mois, et vous pouvez le modifier à tout moment avec « Gestion des cookies » en bas de chaque page. Aucun cookie publicitaire.',
           'Votre navigateur conserve aussi votre thème clair ou sombre, uniquement sur votre appareil. Vous pouvez l’effacer à tout moment depuis les réglages de votre navigateur. Les 10 derniers codes que vous téléchargez y sont aussi gardés, pour pouvoir les rouvrir ; ils ne quittent jamais votre appareil, et le bouton « Effacer l’historique » les supprime.',
           'Quand vous copiez le lien d’un design, le contenu et le style sont écrits après le # de l’adresse. Les navigateurs n’envoient jamais cette partie à un serveur, et le lien laisse de côté les mots de passe Wi-Fi et les logos.',
         ],
@@ -40,7 +40,7 @@ const fr: LegalContent = {
       {
         heading: 'Mesure d’audience et rapports d’erreur',
         body: [
-          'Nous comptons les visites et quelques événements anonymes avec un service de mesure d’audience sans cookie, qui ne conserve pas les adresses IP et ne nous donne que des chiffres agrégés : le type de code choisi, un téléchargement (avec son format, la présence d’un logo et le style utilisé), un code qui risque de ne pas se scanner (avec la raison) et un changement de langue. Le contenu de vos codes, votre logo et tout ce qui pourrait vous identifier ne sont jamais envoyés.',
+          'Nous comptons les visites avec Cloudflare Web Analytics, sans cookie, sans conserver les adresses IP et avec des chiffres agrégés uniquement. Si vous l’acceptez, Google Analytics mesure aussi l’utilisation du site : pages vues, provenance des visiteurs et quelques événements : le type de code choisi, un téléchargement (avec son format, la présence d’un logo et le style utilisé), un code qui risque de ne pas se scanner (avec la raison) et un changement de langue. Les signaux Google et la personnalisation publicitaire sont désactivés, les données sont conservées 14 mois, et Google peut les traiter aux États-Unis dans le cadre du Data Privacy Framework UE–États-Unis. Le contenu de vos codes, votre logo et la partie de l’adresse après le # ne sont jamais envoyés.',
           'Quand le site ou le serveur rencontre une erreur, un rapport technique (l’erreur, la page, la version du navigateur) peut être envoyé à notre service de suivi des erreurs pour que nous puissions la corriger. Ces rapports ne contiennent rien de ce que vous avez saisi ni aucune adresse IP.',
         ],
       },
@@ -54,7 +54,7 @@ const fr: LegalContent = {
       {
         heading: 'Base légale et vos droits',
         body: [
-          'Au sens du RGPD, les traitements serveur reposent sur votre demande (c’est vous qui les lancez), et la protection contre les abus, les statistiques et les rapports d’erreur sur notre intérêt légitime à faire fonctionner un service fiable.',
+          'Au sens du RGPD, les traitements serveur reposent sur votre demande (c’est vous qui les lancez), Google Analytics sur votre consentement, que vous pouvez retirer à tout moment, et la protection contre les abus, le comptage des visites et les rapports d’erreur sur notre intérêt légitime à faire fonctionner un service fiable.',
           'Comme nous ne gardons ni compte ni profil, nous ne détenons en général rien qui vous identifie. Vous disposez néanmoins d’un droit d’accès, de rectification, d’effacement et d’opposition : écrivez à {email}. Vous pouvez aussi introduire une réclamation auprès de la CNIL.',
         ],
       },
@@ -134,7 +134,7 @@ const fr: LegalContent = {
         '{name} n’a pas de serveur qui reçoit ce que vous saisissez. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour servir les pages et les protéger contre les attaques.',
       ],
       '5': [
-        'Au sens du RGPD, les statistiques et les rapports d’erreur reposent sur notre intérêt légitime à faire fonctionner un service fiable. Ce que vous saisissez dans l’outil n’est jamais traité par nous.',
+        'Au sens du RGPD, Google Analytics repose sur votre consentement, que vous pouvez retirer à tout moment avec « Gestion des cookies » ; le comptage des visites et les rapports d’erreur reposent sur notre intérêt légitime à faire fonctionner un service fiable. Ce que vous saisissez dans l’outil n’est jamais traité par nous.',
         'Comme nous ne gardons ni compte ni profil, nous ne détenons rien qui vous identifie. Vous disposez néanmoins d’un droit d’accès, de rectification, d’effacement et d’opposition : écrivez à {email}. Vous pouvez aussi introduire une réclamation auprès de la CNIL.',
       ],
     },

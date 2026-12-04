@@ -1,6 +1,6 @@
 {
   "name": "@qrevermore/qr",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "QR code engine: payload builders, matrix encoding, SVG rendering and PNG export.",
   "type": "module",

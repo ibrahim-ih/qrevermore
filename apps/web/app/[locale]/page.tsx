@@ -50,6 +50,18 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <Generator />
       <div className="mt-6 flex w-full max-w-3xl flex-col gap-10">
         <CloudNotice />
+        <Section id="why" title={t('home.why.title')}>
+          <ul className="flex list-disc flex-col gap-2 ps-5">
+            {[
+              t('home.why.free'),
+              t('home.why.forever'),
+              t('home.why.private'),
+              t('home.why.checked'),
+            ].map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Section>
         <Section id="how-it-works" title={t('home.how.title')}>
           <ol className="flex list-decimal flex-col gap-2 ps-5">
             {steps.map((step) => (

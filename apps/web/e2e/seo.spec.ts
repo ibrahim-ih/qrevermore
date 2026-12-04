@@ -15,9 +15,9 @@ test.describe('without JavaScript', () => {
 
   test('the home page is complete as static HTML', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('QRevermore — Free QR codes that never expire');
+    await expect(page).toHaveTitle('QRevermore — Free QR code generator, codes never expire');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Free QR codes that work forever',
+      'Free QR code generator: codes that work forever',
     );
     await expect(page.getByRole('textbox', { name: 'Website or link' })).toBeVisible();
     for (const h2 of ['How does it work?', 'Frequently asked questions']) {
@@ -58,7 +58,7 @@ test('every page has valid structured data, a canonical URL and its alternates',
 
 test('translated pages are written in their language, with every alternate', async ({ page }) => {
   await page.goto('/fr');
-  await expect(page).toHaveTitle('QRevermore — QR codes gratuits qui n’expirent jamais');
+  await expect(page).toHaveTitle('QRevermore — Générateur de QR code gratuit et permanent');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.getByRole('heading', { level: 2, name: 'Questions fréquentes' })).toBeVisible();
   for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {

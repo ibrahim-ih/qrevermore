@@ -19,7 +19,7 @@
     "@qrevermore/types": "workspace:*",
     "@sentry/browser": "11.21.0",
     "jsqr": "1.4.0",
-    "lucide-react": "1.84.0",
+    "lucide-react": "1.85.0",
     "next": "16.4.6",
     "next-intl": "4.16.2",
     "react": "19.3.1",
@@ -29,7 +29,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@lhci/cli": "0.16.1",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.1",
     "@qrevermore/config": "workspace:*",
     "@resvg/resvg-js": "2.6.2",
     "@tailwindcss/postcss": "4.3.5",

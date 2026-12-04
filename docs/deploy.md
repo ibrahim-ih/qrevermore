@@ -1,8 +1,20 @@
 # Deploying the web app on Cloudflare Pages
 
-By default the site is fully static: the tool runs in the browser, and server features are off
+The site is fully static: QR codes are made in the browser, and server features are off
 (`NEXT_PUBLIC_CLOUD_ENABLED=false`). It runs on the free plan of Cloudflare Pages; the only cost
 is the domain (`qrevermore.com`). Repository: `ibrahim-ih/qrevermore`.
+
+## Order of the steps
+
+1. Buy `qrevermore.com` (Cloudflare Registrar sells at cost and puts the DNS on Cloudflare
+   directly, which makes step 3 automatic).
+2. Connect the repository (section 1) and set the variables. The first build is the preview of
+   `develop`: the staging site.
+3. Give `develop` its alias `staging.<project>.pages.dev` (section 2) and test on real phones
+   over HTTPS: copy, share and design links need it.
+4. Add the domain and the `www` redirect (section 3), Email Routing (section 4).
+5. Production comes from `main`, which only gets the app with the v1.0.0 release (`release/1.0.0`
+   → `main`). Then: checks of section 5, Umami (section 6).
 
 ## What the build produces
 
@@ -86,12 +98,15 @@ Routing**, free, forwards it to a personal address.
 ## 5. After the first production deploy
 
 - Check the headers on https://securityheaders.com (expected: A).
+- Run Lighthouse on `/`, `/fr/wifi` and a guide (expected: 100 for SEO, 95+ elsewhere).
+- Scan a Wi-Fi code and a contact card with an iPhone and an Android phone, and try copy, share
+  and a design link on iOS Safari and Android Chrome.
 - Submit `https://qrevermore.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Ping IndexNow on each release.
 
 ## 6. Audience measurement (Umami Cloud)
 
-Visitors, page views, tool use and language changes, as aggregated numbers: no cookie, no
+Visitors, page views, codes made and downloaded, scan-check warnings and language changes, as aggregated numbers: no cookie, no
 identifier, no user content. Events go straight from the browser to Umami's API
 (`https://cloud.umami.is/api/send`): no Umami script is loaded, and the CSP allows that origin
 only when the three variables below are set.
@@ -114,12 +129,14 @@ With these set, the privacy policy lists Umami among the service providers autom
 
 What arrives in Umami:
 
-| Event              | Properties                                              | When                                                    |
-| ------------------ | ------------------------------------------------------- | ------------------------------------------------------- |
-| page view          | path, referrer (without query string), browser language | every page                                              |
-| `language_changed` | `from`, `to`, `method` (`button` / `auto`)              | language menu, or the automatic redirect on first visit |
-| `tool_used`        | `tool`                                                  | first use of the tool on a page                         |
-| `cloud_job`        | `task`, `status` (`done` / `error`), `ms`               | a server job ends (server features on)                  |
+| Event               | Properties                                                      | When                                                    |
+| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| page view           | path, referrer (without query string), browser language         | every page                                              |
+| `qr_type_selected`  | `type`                                                          | a content type is picked                                |
+| `qr_downloaded`     | `type`, `format` (`png` / `svg`), `has_logo`, `preset`          | a code is downloaded                                    |
+| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable` | the scan check warns about a design                     |
+| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                      | language menu, or the automatic redirect on first visit |
+| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                       | a server job ends (server features on, v2)              |
 
 Add your own events to the `AnalyticsEvent` type in `apps/web/lib/analytics.ts`: names, counts,
 timings and codes only, never user content. In Umami: **Events** shows the counts per event;

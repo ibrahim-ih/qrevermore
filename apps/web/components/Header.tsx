@@ -7,7 +7,7 @@ import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 import { Logo } from './Logo.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 
-/** Minimal header: logo and name, language button, theme toggle. */
+/** Minimal header: logo and name, the QR code reader, language button, theme toggle. */
 export async function Header() {
   const t = await getTranslations();
   return (
@@ -20,6 +20,12 @@ export async function Header() {
         >
           <Logo className="size-8" />
           <span className="hidden text-lg tracking-tight sm:inline">{BRAND.name}</span>
+        </Link>
+        <Link
+          href="/qr-code-reader"
+          className="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-zinc-700 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-300 dark:hover:text-zinc-100"
+        >
+          {t('header.reader')}
         </Link>
         <LanguageSwitcher />
         <ThemeToggle />

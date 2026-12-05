@@ -33,6 +33,8 @@ const DYNAMIC_PREFIXES = [
   'generator.preview.label.',
   'home.faq.q',
   'home.faq.a',
+  'reader.tool.kinds.',
+  'reader.tool.durability.',
 ];
 
 function flatten(tree, prefix = '', out = new Map()) {

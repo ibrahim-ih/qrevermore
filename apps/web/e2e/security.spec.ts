@@ -32,7 +32,7 @@ test('pages are served with the security headers', async ({ request }) => {
     expect(headers['x-content-type-options'], url).toBe('nosniff');
     expect(headers['referrer-policy'], url).toBe('strict-origin-when-cross-origin');
     expect(headers['x-frame-options'], url).toBe('DENY');
-    expect(headers['permissions-policy'], url).toContain('camera=()');
+    expect(headers['permissions-policy'], url).toContain('camera=(self)');
   }
 });
 

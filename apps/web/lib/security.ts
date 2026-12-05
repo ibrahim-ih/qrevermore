@@ -88,7 +88,8 @@ export function securityHeaders(options: SecurityOptions): Array<{ key: string; 
       value: [
         'accelerometer=()',
         'autoplay=()',
-        'camera=()',
+        // The QR code reader scans with the camera, on this site only.
+        'camera=(self)',
         'display-capture=()',
         'geolocation=()',
         'gyroscope=()',

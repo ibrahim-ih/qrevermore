@@ -45,4 +45,10 @@ export const ERROR_FIELD: Partial<Record<QrErrorCode, string>> = {
   INVALID_COORDINATES: 'query',
   MISSING_TITLE: 'title',
   INVALID_DATE: 'start',
+  MISSING_PAYEE: 'name',
+  INVALID_IBAN: 'iban',
+  INVALID_BIC: 'bic',
+  INVALID_AMOUNT: 'amount',
+  INVALID_PLACE_ID: 'placeId',
+  INVALID_HANDLE: 'handle',
 };

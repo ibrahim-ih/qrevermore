@@ -7,6 +7,7 @@ import {
   PNG_SIZES,
   PRESETS,
   type QrContentType,
+  SOCIAL_NETWORKS,
 } from '@qrevermore/qr';
 
 import {
@@ -89,6 +90,8 @@ export function decodeDesign(
   if (!type) return null;
 
   const form = { ...base[type], ...pick(base[type], shared.f) };
+  // Choice fields must hold one of their values, not just a string.
+  if ('network' in form) form.network = oneOf(SOCIAL_NETWORKS, form.network) ?? 'instagram';
   const d = (shared.d ?? {}) as Record<string, unknown>;
   const color = (value: unknown) =>
     typeof value === 'string' ? (normalizeHex(value) ?? undefined) : undefined;

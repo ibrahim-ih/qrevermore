@@ -43,6 +43,12 @@ function hint(content: QrContent): string {
       return content.query.trim().split(/\s+/).slice(0, 3).join(' ');
     case 'event':
       return content.title;
+    case 'sepa':
+      return content.name;
+    case 'review':
+      return 'google';
+    case 'social':
+      return `${content.network} ${content.handle.replace(/^.*\//, '').replace(/^@/, '')}`;
   }
 }
 

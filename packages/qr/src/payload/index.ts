@@ -9,7 +9,10 @@ import {
   type WhatsAppContent,
 } from './contact.ts';
 import { buildEvent, type EventContent } from './event.ts';
+import { buildSepa, type SepaContent } from './payment.ts';
 import { buildLocation, type LocationContent } from './place.ts';
+import { buildReview, type ReviewContent } from './review.ts';
+import { buildSocial, type SocialContent } from './social.ts';
 import { buildText } from './text.ts';
 import { buildUrl } from './url.ts';
 import { buildVCard, type VCardContent } from './vcard.ts';
@@ -17,7 +20,10 @@ import { buildWifi, type WifiContent } from './wifi.ts';
 
 export * from './contact.ts';
 export * from './event.ts';
+export * from './payment.ts';
 export * from './place.ts';
+export * from './review.ts';
+export * from './social.ts';
 export * from './text.ts';
 export * from './url.ts';
 export * from './vcard.ts';
@@ -34,7 +40,10 @@ export type QrContent =
   | ({ type: 'phone' } & PhoneContent)
   | ({ type: 'whatsapp' } & WhatsAppContent)
   | ({ type: 'location' } & LocationContent)
-  | ({ type: 'event' } & EventContent);
+  | ({ type: 'event' } & EventContent)
+  | ({ type: 'sepa' } & SepaContent)
+  | ({ type: 'review' } & ReviewContent)
+  | ({ type: 'social' } & SocialContent);
 
 export type QrContentType = QrContent['type'];
 
@@ -50,6 +59,9 @@ export const CONTENT_TYPES = [
   'whatsapp',
   'location',
   'event',
+  'social',
+  'review',
+  'sepa',
 ] as const satisfies readonly QrContentType[];
 
 /** The exact string stored in the QR code for a given content. */
@@ -75,5 +87,11 @@ export function buildPayload(content: QrContent): string {
       return buildLocation(content);
     case 'event':
       return buildEvent(content);
+    case 'sepa':
+      return buildSepa(content);
+    case 'review':
+      return buildReview(content);
+    case 'social':
+      return buildSocial(content);
   }
 }

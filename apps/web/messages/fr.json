@@ -76,7 +76,10 @@
       "phone": "Téléphone",
       "whatsapp": "WhatsApp",
       "location": "Lieu",
-      "event": "Événement"
+      "event": "Événement",
+      "social": "Réseaux sociaux",
+      "review": "Avis Google",
+      "sepa": "Paiement SEPA"
     },
     "url": {
       "label": "Site web ou lien",
@@ -128,7 +131,13 @@
       "INVALID_PHONE": "Saisissez un numéro valide (WhatsApp demande l’indicatif, comme +33).",
       "INVALID_COORDINATES": "La latitude va de -90 à 90 et la longitude de -180 à 180.",
       "MISSING_TITLE": "Donnez un nom à l’événement.",
-      "INVALID_DATE": "Vérifiez les dates : l’événement doit finir après son début."
+      "INVALID_DATE": "Vérifiez les dates : l’événement doit finir après son début.",
+      "MISSING_PAYEE": "Saisissez le nom du bénéficiaire.",
+      "INVALID_IBAN": "Cet IBAN n’est pas valide. Vérifiez-le sur votre RIB.",
+      "INVALID_BIC": "Un BIC fait 8 ou 11 lettres et chiffres, comme BNPAFRPP.",
+      "INVALID_AMOUNT": "Saisissez un montant en euros, comme 25,00.",
+      "INVALID_PLACE_ID": "Collez un identifiant de lieu (il commence par ChIJ…) ou le lien d’avis de votre fiche Google Business Profile.",
+      "INVALID_HANDLE": "Saisissez un nom d’utilisateur sans espace, ou un lien vers le profil sur ce réseau."
     },
     "preview": {
       "blank": "Votre QR code apparaît ici pendant que vous tapez.",
@@ -144,7 +153,10 @@
         "phone": "QR code pour appeler le {value}",
         "whatsapp": "QR code pour écrire au {value} sur WhatsApp",
         "location": "QR code du lieu {value}",
-        "event": "QR code de l’événement {value}"
+        "event": "QR code de l’événement {value}",
+        "social": "QR code du profil {value}",
+        "review": "QR code pour laisser un avis sur {value}",
+        "sepa": "QR code pour payer {value} par virement SEPA"
       }
     },
     "download": {
@@ -267,7 +279,10 @@
           "wifi": "Scannez pour le Wi-Fi",
           "contact": "Scannez pour mon contact",
           "event": "Scannez pour l’événement",
-          "call": "Scannez pour nous appeler"
+          "call": "Scannez pour nous appeler",
+          "follow": "Scannez pour nous suivre",
+          "review": "Scannez pour laisser un avis",
+          "pay": "Scannez pour payer"
         }
       }
     },
@@ -318,6 +333,35 @@
       "endHint": "Laissez vide pour une heure (ou une journée).",
       "location": "Lieu",
       "description": "Détails"
+    },
+    "social": {
+      "network": "Réseau",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Nom d’utilisateur ou lien du profil",
+      "hint": "Avec ou sans @. Un lien vers une page, une chaîne ou un groupe marche aussi."
+    },
+    "review": {
+      "placeId": "Identifiant de lieu ou lien d’avis",
+      "hint": "L’identifiant de lieu (Place ID) de votre établissement, ou le lien « Demander des avis » de votre fiche Google Business Profile.",
+      "finder": "Trouver votre identifiant sur Google"
+    },
+    "sepa": {
+      "name": "Bénéficiaire",
+      "iban": "IBAN",
+      "bic": "BIC (facultatif)",
+      "bicHint": "Utile seulement pour certaines banques hors EEE.",
+      "amount": "Montant en euros (facultatif)",
+      "amountHint": "Laissez vide pour que le payeur le saisisse.",
+      "reference": "Référence ou message (facultatif)",
+      "referenceHint": "Une référence créancier RF, ou jusqu’à 140 caractères pour le relevé du payeur."
     },
     "share": {
       "share": "Partager",

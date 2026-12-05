@@ -32,6 +32,15 @@ describe('design links', () => {
     });
   });
 
+  it('keeps a social network only when it is one we know', () => {
+    const social = (network: string) =>
+      `${LINK_PREFIX}${Buffer.from(
+        JSON.stringify({ v: 1, t: 'social', f: { network, handle: 'marie' }, d: {} }),
+      ).toString('base64url')}`;
+    expect(decodeDesign(social('tiktok'))?.social).toEqual({ network: 'tiktok', handle: 'marie' });
+    expect(decodeDesign(social('myspace'))?.social.network).toBe('instagram');
+  });
+
   it('never carries the Wi-Fi password or the logo', () => {
     const hash = encodeDesign(wifi);
     expect(

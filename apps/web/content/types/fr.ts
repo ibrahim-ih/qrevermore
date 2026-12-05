@@ -397,5 +397,122 @@ export const fr: TypePagesContent = {
         },
       ],
     },
+    social: {
+      title: 'QR code gratuit pour Instagram, TikTok et plus',
+      description:
+        'Créez un QR code qui ouvre votre profil Instagram, TikTok, Facebook, YouTube, LinkedIn, X ou Telegram. Gratuit, sans inscription, sans expiration.',
+      h1: 'QR code pour les réseaux sociaux',
+      name: 'QR code réseaux sociaux',
+      intro:
+        'Un QR code réseaux sociaux ouvre votre profil dans l’app Instagram, TikTok, Facebook, YouTube, LinkedIn, X ou Telegram : on vous suit en un scan, sans chercher votre nom.',
+      how: {
+        title: 'Comment créer un QR code pour mes réseaux sociaux ?',
+        steps: [
+          'Choisissez le réseau, puis saisissez votre nom d’utilisateur, avec ou sans @.',
+          'Vérifiez l’aperçu, et ajoutez le logo du réseau ou un cadre « Suivez-nous » si vous voulez.',
+          'Téléchargez-le en PNG, SVG ou PDF pour votre vitrine, vos flyers ou vos emballages.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les codes réseaux sociaux',
+        items: [
+          'Scannez le code avec votre téléphone avant d’imprimer : il doit ouvrir votre propre profil.',
+          'Si vous changez de nom d’utilisateur, l’ancien code ne vous trouve plus : créez-en un nouveau.',
+          'Un code par réseau, c’est plus simple. Pour plusieurs profils, faites un lien vers une page qui les liste.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Un QR code réseaux sociaux expire-t-il ?',
+          a: 'Non. Le code contient le lien de votre profil, sans service intermédiaire. Il marche tant que votre profil existe sous ce nom d’utilisateur.',
+        },
+        {
+          q: 'Est-ce qu’il ouvre l’app ou le site ?',
+          a: 'Sur un téléphone où l’app est installée, Instagram, TikTok, YouTube et les autres ouvrent le profil dans leur app. Sinon, il s’ouvre dans le navigateur.',
+        },
+        {
+          q: 'Puis-je l’utiliser pour une page, une chaîne ou un groupe ?',
+          a: 'Oui. Collez le lien de la page, de la chaîne ou du groupe à la place du nom d’utilisateur, et le code l’ouvrira.',
+        },
+      ],
+    },
+    review: {
+      title: 'QR code avis Google gratuit',
+      description:
+        'Obtenez plus d’avis Google : un QR code qui ouvre la fenêtre d’avis de votre établissement. Gratuit, sans inscription ni abonnement, sans expiration.',
+      h1: 'QR code pour les avis Google',
+      name: 'QR code avis Google',
+      intro:
+        'Un QR code avis Google ouvre la fenêtre « Donner un avis » de votre établissement sur Google, avec les étoiles prêtes à cocher. Vos clients laissent un avis en quelques secondes, sans vous chercher.',
+      how: {
+        title: 'Comment créer un QR code pour les avis Google ?',
+        steps: [
+          'Trouvez l’identifiant de lieu (Place ID) de votre établissement avec l’outil de Google, ou copiez le lien d’avis de votre fiche Google Business Profile.',
+          'Collez-le ici : l’aperçu affiche le code tout de suite.',
+          'Ajoutez un cadre « Laissez un avis », téléchargez-le et posez-le sur le comptoir, le ticket ou la table.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour obtenir plus d’avis',
+        items: [
+          'Demandez au bon moment : sur l’addition, le ticket de caisse ou le sac en caisse.',
+          'Scannez le code vous-même une fois : il doit ouvrir la fenêtre d’avis de votre établissement.',
+          'Google interdit de récompenser les avis : demandez simplement, et répondez aux avis reçus.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Où trouver mon identifiant de lieu ?',
+          a: 'Cherchez votre établissement dans l’outil Place ID Finder de Google : l’identifiant commence par ChIJ. Vous pouvez aussi utiliser le lien « Demander des avis » de votre fiche Google Business Profile.',
+        },
+        {
+          q: 'Le QR code d’avis peut-il cesser de marcher ?',
+          a: 'Non. Il contient le lien d’avis officiel de Google, sans redirection par nous ni par personne. Il marche tant que votre établissement est sur Google.',
+        },
+        {
+          q: 'Les clients ont-ils besoin d’un compte Google ?',
+          a: 'Oui, Google demande d’être connecté pour laisser un avis. La plupart des téléphones Android et beaucoup d’iPhone le sont déjà.',
+        },
+      ],
+    },
+    sepa: {
+      title: 'QR code de paiement SEPA gratuit (EPC)',
+      description:
+        'Créez un QR code EPC pour virement SEPA : l’app bancaire remplit l’IBAN, le nom, le montant et la référence. Gratuit, privé, sans expiration.',
+      h1: 'QR code pour un paiement SEPA',
+      name: 'QR code paiement SEPA',
+      intro:
+        'Un QR code de paiement SEPA (norme EPC, aussi appelée GiroCode) remplit un virement dans l’app bancaire du payeur : votre nom, votre IBAN, le montant et la référence. Plus personne ne recopie d’IBAN.',
+      how: {
+        title: 'Comment créer un QR code pour un virement ?',
+        steps: [
+          'Saisissez le nom du bénéficiaire et l’IBAN. L’IBAN est vérifié pendant la saisie.',
+          'Ajoutez le montant et une référence si vous les connaissez, ou laissez-les au payeur.',
+          'Téléchargez le code et mettez-le sur votre facture, votre appel aux dons ou votre porte.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les codes de paiement',
+        items: [
+          'Testez-le avec votre propre app bancaire avant de l’imprimer sur vos factures.',
+          'Beaucoup d’apps bancaires en Allemagne, Autriche, aux Pays-Bas et en Belgique le lisent ; ailleurs, cela dépend de la banque.',
+          'Laissez le montant vide pour les dons, chacun choisit ce qu’il donne.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Un QR code SEPA est-il sûr ?',
+          a: 'Le scanner ne paie rien : il remplit seulement le virement, que le payeur vérifie et confirme dans son app bancaire. Votre IBAN reste sur votre appareil pendant la création.',
+        },
+        {
+          q: 'Quelles banques lisent le QR code EPC ?',
+          a: 'C’est une norme du Conseil européen des paiements. La plupart des apps bancaires en Allemagne, Autriche, aux Pays-Bas, en Belgique et en Finlande la lisent, et d’autres banques s’y mettent chaque année.',
+        },
+        {
+          q: 'Puis-je l’utiliser pour une autre devise ?',
+          a: 'Non. Le QR code EPC sert aux virements SEPA en euros. Pour d’autres paiements, un QR code vers votre page de paiement convient mieux.',
+        },
+      ],
+    },
   },
 };

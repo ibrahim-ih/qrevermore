@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 
 import { encodeMatrix } from './encode.ts';
 import {
+  helveticaBoldWidth,
   type PrintEnv,
   type PrintOptions,
   type RasterImage,
@@ -32,7 +33,6 @@ const env: PrintEnv = {
       for (let x = 0; x < width; x++) rgba[(y * width + x) * 4 + 3] = 255;
     return { width, height: pixels * 2, rgba };
   },
-  measureText: (text) => text.length * 0.6,
   deflate: async (data) => new Uint8Array(deflateSync(data)),
 };
 
@@ -229,4 +229,11 @@ describe.each([
     },
     30_000,
   );
+});
+
+describe('helveticaBoldWidth', () => {
+  it('uses the Helvetica-Bold widths', () => {
+    expect(helveticaBoldWidth('Scan me')).toBeCloseTo(4.113);
+    expect(helveticaBoldWidth('café')).toBeCloseTo(2.001);
+  });
 });

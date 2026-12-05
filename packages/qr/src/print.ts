@@ -21,8 +21,6 @@ export interface PrintEnv {
    * printers' built-in font lacks (Arabic, emoji…).
    */
   rasterizeText: (text: string, pixels: number) => Promise<RasterImage>;
-  /** Width of a Latin-1 text set in Helvetica Bold, in ems. */
-  measureText: (text: string) => number;
   /** zlib compression (PDF and PostScript FlateDecode). */
   deflate: (data: Uint8Array) => Promise<Uint8Array>;
 }
@@ -40,6 +38,38 @@ const TEXT_PIXELS = 240;
 
 /** Characters the printers' built-in Helvetica can show (Latin-1). */
 const LATIN1 = /^[\u0020-\u007e\u00a0-\u00ff]*$/;
+
+/**
+ * Advance widths of Helvetica-Bold (Adobe's AFM, 1/1000 em) for U+0020–U+007E and U+00A0–U+00FF:
+ * the PDF centers frame text itself, the same way on every device.
+ */
+const HELVETICA_BOLD_ASCII = [
+  278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556,
+  556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667,
+  611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667,
+  667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556,
+  278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
+];
+const HELVETICA_BOLD_LATIN1 = [
+  278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333,
+  333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722,
+  1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778,
+  722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556,
+  278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611,
+  556,
+];
+
+/** Width of a Latin-1 text in Helvetica-Bold, in em. */
+export function helveticaBoldWidth(text: string): number {
+  let width = 0;
+  for (const char of text) {
+    const code = char.charCodeAt(0);
+    width +=
+      (code >= 0xa0 ? HELVETICA_BOLD_LATIN1[code - 0xa0] : HELVETICA_BOLD_ASCII[code - 0x20]) ??
+      556;
+  }
+  return width / 1000;
+}
 
 /** Rounds to 4 decimals, short and exact enough for print coordinates. */
 const f = (value: number): string => {
@@ -302,7 +332,7 @@ export async function renderPdf(
         case 'text': {
           if (LATIN1.test(item.text)) {
             usesFont = true;
-            const x = item.x - (env.measureText(item.text) * item.size) / 2;
+            const x = item.x - (helveticaBoldWidth(item.text) * item.size) / 2;
             const y = item.y + BASELINE * item.size;
             ops.push(
               `BT ${rgbText(item.fill)} rg /F1 ${f(item.size)} Tf 1 0 0 -1 ${f(x)} ${f(y)} Tm ${pdfString(item.text)} Tj ET`,
@@ -618,12 +648,6 @@ export function browserPrintEnv(): PrintEnv {
         height: pixels * 2,
         rgba: context.getImageData(0, 0, width, pixels * 2).data,
       };
-    },
-    measureText(text) {
-      // Arial has the same widths as Helvetica, and every system has one of them.
-      const { context } = canvas();
-      context.font = '700 1000px Helvetica, Arial, sans-serif';
-      return context.measureText(text).width / 1000;
     },
     deflate: deflateWithStreams,
   };

@@ -151,3 +151,22 @@ test('the open panel has no accessibility violations (RTL)', async ({ page }) =>
     results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
   ).toEqual([]);
 });
+
+test('a gradient and two-part corners give a code that scans', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
+  await openCustomize(page);
+  await page.getByRole('checkbox', { name: 'Gradient on the dots' }).check();
+  await page.getByRole('radio', { name: 'Radial' }).check();
+  await page.getByRole('textbox', { name: 'Hex code for Corner centers' }).fill('#b91c1c');
+  await page
+    .getByRole('group', { name: 'Corner centers' })
+    .getByRole('radio', { name: 'Circle' })
+    .check();
+  await expect(page.getByText('Custom', { exact: true })).toBeVisible();
+  const svg = async () =>
+    decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
+  await expect.poll(svg).toContain('<radialGradient');
+  expect(await svg()).toContain('fill="#b91c1c"');
+  expect(await scan(page, await downloadPng(page))).toBe('https://qrevermore.com/menu');
+});

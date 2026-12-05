@@ -174,9 +174,24 @@
         "title": "Farben",
         "foreground": "Punkte",
         "background": "Hintergrund",
-        "eyes": "Ecken",
+        "eyes": "Eckenrahmen",
         "hex": "Hex-Code: {name}",
-        "transparent": "Transparenter Hintergrund"
+        "transparent": "Transparenter Hintergrund",
+        "eyeCenters": "Eckenmitte",
+        "gradient": "Farbverlauf auf den Punkten",
+        "gradientEnd": "Ende des Verlaufs",
+        "gradientType": "Art des Verlaufs",
+        "gradientTypes": {
+          "linear": "Linear",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Richtung",
+        "gradientAngles": {
+          "a0": "Waagerecht",
+          "a45": "Diagonal",
+          "a90": "Senkrecht",
+          "a135": "Diagonal umgekehrt"
+        }
       },
       "contrast": {
         "good": "Kontrast {ratio}:1, gut scannbar.",
@@ -213,7 +228,8 @@
       "shape": {
         "title": "Form",
         "dots": "Punkte",
-        "eyes": "Ecken",
+        "eyes": "Eckenrahmen",
+        "eyeCenters": "Eckenmitte",
         "dotStyle": {
           "square": "Eckig",
           "rounded": "Abgerundet",

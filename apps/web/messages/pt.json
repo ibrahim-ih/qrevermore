@@ -174,9 +174,24 @@
         "title": "Cores",
         "foreground": "Pontos",
         "background": "Fundo",
-        "eyes": "Cantos",
+        "eyes": "Contorno dos cantos",
         "hex": "Código hexadecimal: {name}",
-        "transparent": "Fundo transparente"
+        "transparent": "Fundo transparente",
+        "eyeCenters": "Centro dos cantos",
+        "gradient": "Degradê nos pontos",
+        "gradientEnd": "Fim do degradê",
+        "gradientType": "Tipo de degradê",
+        "gradientTypes": {
+          "linear": "Linear",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Direção",
+        "gradientAngles": {
+          "a0": "Horizontal",
+          "a45": "Diagonal",
+          "a90": "Vertical",
+          "a135": "Diagonal inversa"
+        }
       },
       "contrast": {
         "good": "Contraste {ratio}:1, lê bem.",
@@ -213,7 +228,8 @@
       "shape": {
         "title": "Forma",
         "dots": "Pontos",
-        "eyes": "Cantos",
+        "eyes": "Contorno dos cantos",
+        "eyeCenters": "Centro dos cantos",
         "dotStyle": {
           "square": "Quadrados",
           "rounded": "Arredondados",

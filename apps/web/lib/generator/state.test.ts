@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { contentOf, generatorReducer, INITIAL_STATE, isBlank } from './state.ts';
+import { DEFAULT_DESIGN } from './design.ts';
+import {
+  contentOf,
+  generatorReducer,
+  type GeneratorState,
+  INITIAL_STATE,
+  isBlank,
+} from './state.ts';
 
 describe('generatorReducer', () => {
   it('switches type and keeps what was typed in each form', () => {
@@ -113,5 +120,29 @@ describe('new content types', () => {
     expect(
       isBlank({ ...INITIAL_STATE, type: 'event', event: { ...INITIAL_STATE.event, allDay: true } }),
     ).toBe(true);
+  });
+});
+
+describe('restore', () => {
+  it('completes a state saved by an older version', () => {
+    const {
+      eyeInnerColor: _c,
+      eyeInnerStyle: _s,
+      gradient: _g,
+      ...oldDesign
+    } = {
+      ...DEFAULT_DESIGN,
+      eyeColor: '#a21caf',
+      eyeStyle: 'circle' as const,
+    };
+    const { text: _text, ...oldForms } = INITIAL_STATE;
+    const saved = { ...oldForms, type: 'url', design: oldDesign } as unknown as GeneratorState;
+    const restored = generatorReducer(INITIAL_STATE, { kind: 'restore', state: saved });
+    expect(restored.text).toEqual(INITIAL_STATE.text);
+    expect(restored.design).toMatchObject({
+      gradient: null,
+      eyeInnerColor: '#a21caf',
+      eyeInnerStyle: 'circle',
+    });
   });
 });

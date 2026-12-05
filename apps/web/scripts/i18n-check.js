@@ -25,6 +25,8 @@ const DYNAMIC_PREFIXES = [
   'generator.customize.logo.icon.',
   'generator.customize.shape.dotStyle.',
   'generator.customize.shape.eyeStyle.',
+  'generator.customize.colors.gradientTypes.',
+  'generator.customize.colors.gradientAngles.',
   'generator.customize.advanced.ec',
   'generator.scan.issue.',
   'generator.scan.fix.',

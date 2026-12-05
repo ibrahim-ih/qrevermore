@@ -2,12 +2,20 @@ import {
   CONTENT_TYPES,
   DOT_STYLES,
   EYE_STYLES,
+  GRADIENT_ANGLES,
+  GRADIENT_TYPES,
   PNG_SIZES,
   PRESETS,
   type QrContentType,
 } from '@qrevermore/qr';
 
-import { type Design, normalizeHex, updateDesign } from './design.ts';
+import {
+  completeDesign,
+  type Design,
+  type DesignGradient,
+  normalizeHex,
+  updateDesign,
+} from './design.ts';
 import { type GeneratorState, INITIAL_STATE } from './state.ts';
 
 /** The URL fragment that carries a design: `#d=<base64url JSON>`. Never sent to a server. */
@@ -95,21 +103,38 @@ export function decodeDesign(
       : d.frame === null
         ? null
         : undefined;
+  let gradient: DesignGradient | null | undefined;
+  if (d.gradient === null) gradient = null;
+  else if (d.gradient && typeof d.gradient === 'object') {
+    const g = d.gradient as Record<string, unknown>;
+    const type = oneOf(GRADIENT_TYPES, g.type);
+    const gradientColor = color(g.color);
+    gradient =
+      type && gradientColor
+        ? { type, color: gradientColor, angle: oneOf(GRADIENT_ANGLES, g.angle) ?? 0 }
+        : undefined;
+  }
+  const eyeColor = color(d.eyeColor);
+  const eyeStyle = oneOf(EYE_STYLES, d.eyeStyle);
   const patch = Object.fromEntries(
     Object.entries({
       foreground: color(d.foreground),
       background: color(d.background),
-      eyeColor: color(d.eyeColor),
+      eyeColor,
+      // Links made before the eyes had two parts: the center follows the ring.
+      eyeInnerColor: color(d.eyeInnerColor) ?? eyeColor,
+      gradient,
       transparent: typeof d.transparent === 'boolean' ? d.transparent : undefined,
       dotStyle: oneOf(DOT_STYLES, d.dotStyle),
-      eyeStyle: oneOf(EYE_STYLES, d.eyeStyle),
+      eyeStyle,
+      eyeInnerStyle: oneOf(EYE_STYLES, d.eyeInnerStyle) ?? eyeStyle,
       errorCorrection: oneOf(['auto', 'L', 'M', 'Q', 'H'] as const, d.errorCorrection),
       quietZone: typeof d.quietZone === 'number' ? d.quietZone : undefined,
       pngSize: oneOf(PNG_SIZES, d.pngSize),
       frame,
     }).filter(([, value]) => value !== undefined),
   );
-  let design = updateDesign({ ...base.design, logo: null }, patch);
+  let design = updateDesign(completeDesign({ ...base.design, logo: null }), patch);
   const preset = oneOf(
     PRESETS.map((p) => p.id),
     d.preset,
@@ -121,8 +146,11 @@ export function decodeDesign(
     match.foreground === design.foreground &&
     match.background === design.background &&
     match.eyeColor === design.eyeColor &&
+    match.eyeColor === design.eyeInnerColor &&
     match.dotStyle === design.dotStyle &&
-    match.eyeStyle === design.eyeStyle
+    match.eyeStyle === design.eyeStyle &&
+    match.eyeStyle === design.eyeInnerStyle &&
+    design.gradient === null
   ) {
     design = { ...design, preset: match.id };
   }

@@ -63,8 +63,40 @@ describe('candidateFixes', () => {
   it('swaps inverted colors', () => {
     expect(candidateFixes(design({ foreground: '#ffffff', background: '#000000' }))[0]).toEqual({
       id: 'swapColors',
-      patch: { foreground: '#000000', background: '#ffffff', eyeColor: '#000000' },
+      patch: {
+        foreground: '#000000',
+        background: '#ffffff',
+        gradient: null,
+        eyeColor: '#000000',
+        eyeInnerColor: '#000000',
+      },
     });
+  });
+});
+
+describe('gradient and eye colors', () => {
+  it('checks the contrast of every gradient color and of both parts of the eyes', () => {
+    expect(colorIssue(design({ gradient: { type: 'linear', color: '#e4e4e7', angle: 0 } }))).toBe(
+      'lowContrast',
+    );
+    expect(colorIssue(design({ eyeInnerColor: '#fde68a' }))).toBe('lowContrast');
+    expect(colorIssue(design({ gradient: { type: 'radial', color: '#1e3a8a', angle: 0 } }))).toBe(
+      null,
+    );
+  });
+
+  it('darkens only the colors that need it', () => {
+    const fix = candidateFixes(
+      design({
+        gradient: { type: 'linear', color: '#e4e4e7', angle: 45 },
+        eyeInnerColor: '#fde68a',
+      }),
+    ).find((f) => f.id === 'darkerDots');
+    expect(fix?.patch.foreground).toBe(DEFAULT_DESIGN.foreground);
+    expect(fix?.patch.eyeColor).toBe(DEFAULT_DESIGN.eyeColor);
+    expect(fix?.patch.gradient).toMatchObject({ type: 'linear', angle: 45 });
+    expect(fix?.patch.gradient?.color).not.toBe('#e4e4e7');
+    expect(colorIssue(updateDesign(DEFAULT_DESIGN, fix?.patch ?? {}))).toBeNull();
   });
 });
 
@@ -88,7 +120,12 @@ describe('checkScan', () => {
   });
 
   it('fixes inverted colors by swapping them', async () => {
-    const bad = design({ foreground: '#ffffff', background: '#111827', eyeColor: '#ffffff' });
+    const bad = design({
+      foreground: '#ffffff',
+      background: '#111827',
+      eyeColor: '#ffffff',
+      eyeInnerColor: '#ffffff',
+    });
     const report = await checkScan(matrix, PAYLOAD, bad, decode);
     expect(report).toMatchObject({ issue: 'inverted', fix: { id: 'swapColors' } });
   });

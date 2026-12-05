@@ -174,9 +174,24 @@
         "title": "Colors",
         "foreground": "Dots",
         "background": "Background",
-        "eyes": "Corners",
+        "eyes": "Corner frames",
         "hex": "Hex code for {name}",
-        "transparent": "Transparent background"
+        "transparent": "Transparent background",
+        "eyeCenters": "Corner centers",
+        "gradient": "Gradient on the dots",
+        "gradientEnd": "Gradient end",
+        "gradientType": "Gradient type",
+        "gradientTypes": {
+          "linear": "Linear",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Direction",
+        "gradientAngles": {
+          "a0": "Horizontal",
+          "a45": "Diagonal",
+          "a90": "Vertical",
+          "a135": "Reverse diagonal"
+        }
       },
       "contrast": {
         "good": "Contrast {ratio}:1, scans well.",
@@ -213,7 +228,8 @@
       "shape": {
         "title": "Shape",
         "dots": "Dots",
-        "eyes": "Corners",
+        "eyes": "Corner frames",
+        "eyeCenters": "Corner centers",
         "dotStyle": {
           "square": "Square",
           "rounded": "Rounded",

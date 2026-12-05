@@ -44,7 +44,7 @@
       "title": "How does it work?",
       "step1": "Choose what the code opens: a link, a Wi-Fi network, a contact card or text.",
       "step2": "Fill in the form: the preview updates as you type.",
-      "step3": "Download it as PNG or SVG, then print it or share it anywhere."
+      "step3": "Download it as PNG, SVG, PDF or EPS, then print it or share it anywhere."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -54,12 +54,12 @@
       "a2": "No. The code is made in your browser. Your links, Wi-Fi password and contact details never leave your device.",
       "q3": "Is it really free?",
       "a3": "Yes: free, with no sign-up, no watermark, no ads and no limit, including for commercial use.",
-      "q4": "PNG or SVG?",
-      "a4": "PNG works everywhere, on screens and for most printing. SVG stays sharp at any size: best for print shops and large formats."
+      "q4": "Which format: PNG, SVG, PDF or EPS?",
+      "a4": "PNG works everywhere, on screens and for most printing. SVG, PDF and EPS are vector files that stay sharp at any size, with your colors, gradient, logo and frame: best for print shops and large formats."
     },
     "why": {
       "title": "Why make your QR code with QRevermore?",
-      "free": "Free for real: no sign-up, no watermark, no ads, PNG and SVG at any size.",
+      "free": "Free for real: no sign-up, no watermark, no ads, PNG, SVG, PDF and EPS at any size.",
       "forever": "Static codes that never expire: no redirect, no trial that switches your printed codes off.",
       "private": "Private by design: your links, Wi-Fi passwords and contacts never leave your device.",
       "checked": "Checked before you download: every code is read back, with a one-click fix if a design might not scan."
@@ -152,6 +152,9 @@
     "download": {
       "png": "Download PNG",
       "svg": "Download SVG",
+      "pdf": "Download PDF (vector, for print)",
+      "eps": "Download EPS (vector, for print)",
+      "more": "Other formats",
       "done": "Downloaded",
       "error": "The download failed. Please try again.",
       "local": "Made on your device: nothing is uploaded."

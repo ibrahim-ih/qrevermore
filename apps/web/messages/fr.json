@@ -44,7 +44,7 @@
       "title": "Comment ça marche ?",
       "step1": "Choisissez ce que le code ouvre : un lien, un réseau Wi-Fi, une fiche contact ou un texte.",
       "step2": "Remplissez le formulaire : l’aperçu se met à jour pendant que vous tapez.",
-      "step3": "Téléchargez-le en PNG ou en SVG, puis imprimez-le ou partagez-le où vous voulez."
+      "step3": "Téléchargez-le en PNG, SVG, PDF ou EPS, puis imprimez-le ou partagez-le où vous voulez."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -54,12 +54,12 @@
       "a2": "Non. Le code est créé dans votre navigateur. Vos liens, votre mot de passe Wi-Fi et vos coordonnées ne quittent jamais votre appareil.",
       "q3": "C’est vraiment gratuit ?",
       "a3": "Oui : gratuit, sans inscription, sans filigrane, sans publicité et sans limite, y compris pour un usage commercial.",
-      "q4": "PNG ou SVG ?",
-      "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG reste net à toutes les tailles : idéal pour les imprimeurs et les grands formats."
+      "q4": "Quel format : PNG, SVG, PDF ou EPS ?",
+      "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG, le PDF et l’EPS sont des fichiers vectoriels qui restent nets à toutes les tailles, avec vos couleurs, votre dégradé, votre logo et votre cadre : idéal pour les imprimeurs et les grands formats."
     },
     "why": {
       "title": "Pourquoi créer votre QR code avec QRevermore ?",
-      "free": "Vraiment gratuit : sans inscription, sans filigrane, sans publicité, en PNG et SVG à toutes les tailles.",
+      "free": "Vraiment gratuit : sans inscription, sans filigrane, sans publicité, en PNG, SVG, PDF et EPS à toutes les tailles.",
       "forever": "Des codes statiques qui n’expirent jamais : pas de redirection, pas d’essai qui coupe vos codes imprimés.",
       "private": "Privé par conception : vos liens, mots de passe Wi-Fi et coordonnées ne quittent jamais votre appareil.",
       "checked": "Vérifié avant le téléchargement : chaque code est relu, avec une correction en un clic si un design risque de ne pas se scanner."
@@ -152,6 +152,9 @@
     "download": {
       "png": "Télécharger en PNG",
       "svg": "Télécharger en SVG",
+      "pdf": "Télécharger en PDF (vectoriel, pour l’impression)",
+      "eps": "Télécharger en EPS (vectoriel, pour l’impression)",
+      "more": "Autres formats",
       "done": "Téléchargé",
       "error": "Le téléchargement a échoué. Réessayez.",
       "local": "Créé sur votre appareil : rien n’est envoyé."

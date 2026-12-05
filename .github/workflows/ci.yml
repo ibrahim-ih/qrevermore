@@ -61,6 +61,9 @@ jobs:
       - name: Translations
         run: pnpm i18n:check
 
+      - name: Install Ghostscript (renders the PDF and EPS exports in the tests)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ghostscript
+
       - name: Unit and integration tests (with coverage thresholds)
         run: pnpm test:coverage
         env:

@@ -46,8 +46,11 @@ function hint(content: QrContent): string {
   }
 }
 
+/** Download formats. */
+export type QrFileFormat = 'png' | 'svg' | 'pdf' | 'eps';
+
 /** `qrevermore-<type>-<short-slug>.<ext>`, or `qrevermore-<type>.<ext>` when nothing fits a slug. */
-export function qrFileName(content: QrContent, extension: 'png' | 'svg'): string {
+export function qrFileName(content: QrContent, extension: QrFileFormat): string {
   const slug = slugify(hint(content));
   return `qrevermore-${content.type}${slug ? `-${slug}` : ''}.${extension}`;
 }

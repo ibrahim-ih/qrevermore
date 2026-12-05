@@ -7,7 +7,8 @@
     "skipToContent": "Ir para o conteúdo"
   },
   "header": {
-    "home": "Início do {name}"
+    "home": "Início do {name}",
+    "reader": "Leitor de QR code"
   },
   "language": {
     "label": "Idioma: {language}. Mudar de idioma",
@@ -30,7 +31,8 @@
     "github": "Código-fonte",
     "contact": "Contato",
     "guides": "Guias",
-    "cookies": "Configurar cookies"
+    "cookies": "Configurar cookies",
+    "reader": "Leitor de QR code"
   },
   "home": {
     "hero": {
@@ -385,5 +387,56 @@
     "refuse": "Recusar",
     "more": "Política de privacidade",
     "label": "Consentimento de cookies"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Solte aqui uma foto ou captura de tela de um QR code",
+      "choose": "Escolher uma imagem",
+      "camera": "Usar a câmera",
+      "stopCamera": "Parar a câmera",
+      "cameraHint": "Aponte a câmera para o QR code.",
+      "cameraError": "A câmera não está disponível. Permita-a nas configurações do navegador ou escolha uma foto.",
+      "paste": "Você também pode colar uma captura de tela (Ctrl+V ou ⌘V).",
+      "reading": "Lendo o código…",
+      "notFound": "Nenhum QR code encontrado nesta imagem. Tente uma foto mais nítida, mais perto do código.",
+      "resultTitle": "Este código contém {kind}",
+      "copy": "Copiar o conteúdo",
+      "copied": "Copiado",
+      "open": "Abrir o link",
+      "finalUrl": "Endereço final",
+      "finalUrlHint": "Abra o link uma vez para ver aonde ele leva e cole esse endereço aqui.",
+      "makeStatic": "Criar um código estático",
+      "makeCopy": "Criar uma cópia estática deste código",
+      "privacy": "A imagem é lida no seu dispositivo: nada é enviado.",
+      "kinds": {
+        "url": "um link",
+        "wifi": "uma rede Wi-Fi",
+        "contact": "um cartão de contato",
+        "event": "um evento",
+        "email": "um e-mail",
+        "phone": "um número de telefone",
+        "sms": "um SMS",
+        "geo": "um local",
+        "text": "texto"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Este código pode parar de funcionar",
+          "text": "Ele passa pelo {service} ({host}), um serviço de QR codes dinâmicos. Só funciona enquanto a conta do dono estiver ativa: quando o teste ou a assinatura termina, os visitantes veem a página do serviço."
+        },
+        "shortener": {
+          "title": "Este código depende de um encurtador de links",
+          "text": "Ele passa pelo {service} ({host}). Quem controla o link curto pode mudar o destino, e o código para de funcionar se o link for apagado."
+        },
+        "link": {
+          "title": "Este código não vai expirar",
+          "text": "Ele aponta direto para {host}, sem serviço de QR no meio. Funciona enquanto o site existir."
+        },
+        "self-contained": {
+          "title": "Este código funciona para sempre",
+          "text": "Tudo está guardado no próprio código: sem link, sem serviço, nada que possa expirar."
+        }
+      }
+    }
   }
 }

@@ -9,6 +9,8 @@ const pages = [
   '/ar/vcard',
   '/es/event',
   '/contact',
+  '/qr-code-reader',
+  '/ar/qr-code-reader',
   '/guides',
   '/guides/wifi-security',
   '/ar/guides/colors',

@@ -7,7 +7,13 @@ import {
   scanContrast,
 } from '@qrevermore/qr';
 
-import { type Design, type DesignPatch, svgOptionsOf, updateDesign } from './design.ts';
+import {
+  type Design,
+  type DesignPatch,
+  dotColorsOf,
+  svgOptionsOf,
+  updateDesign,
+} from './design.ts';
 
 /** Reads a code drawn as SVG and returns its text, or null when nothing could be read. */
 export type Decoder = (svg: string) => Promise<string | null>;
@@ -51,39 +57,55 @@ export function darken(color: string, background: string): string {
 /** The background the code is seen on: white when it is transparent. */
 const backgroundOf = (design: Design) => (design.transparent ? '#ffffff' : design.background);
 
+/** Contrast of the dots (worst of the gradient's colors) and of the eyes (worst of both parts). */
+function contrasts(design: Design) {
+  const background = backgroundOf(design);
+  const dots = dotColorsOf(design).map((c) => scanContrast(c, background));
+  const eyes = [design.eyeColor, design.eyeInnerColor].map((c) => scanContrast(c, background));
+  return {
+    background,
+    inverted: dots.some((c) => c.inverted),
+    dotsGood: dots.every((c) => c.level === 'good'),
+    eyesGood: eyes.every((c) => c.level === 'good'),
+  };
+}
+
 /** What the check looks at, apart from decoding: the colors. */
 export function colorIssue(design: Design): ScanIssue | null {
-  const background = backgroundOf(design);
-  const dots = scanContrast(design.foreground, background);
-  if (dots.inverted) return 'inverted';
-  const eyes = scanContrast(design.eyeColor, background);
-  if (dots.level !== 'good' || eyes.level !== 'good') return 'lowContrast';
+  const { inverted, dotsGood, eyesGood } = contrasts(design);
+  if (inverted) return 'inverted';
+  if (!dotsGood || !eyesGood) return 'lowContrast';
   return null;
 }
 
 /** Candidate fixes for a design, most specific first. */
 export function candidateFixes(design: Design): ScanFix[] {
   const fixes: ScanFix[] = [];
-  const background = backgroundOf(design);
-  const dots = scanContrast(design.foreground, background);
-  if (dots.inverted && !design.transparent) {
+  const { background, inverted, dotsGood, eyesGood } = contrasts(design);
+  if (inverted && !design.transparent) {
     fixes.push({
       id: 'swapColors',
       patch: {
         foreground: design.background,
         background: design.foreground,
+        gradient: null,
         eyeColor: design.background,
+        eyeInnerColor: design.background,
       },
     });
   }
-  const eyes = scanContrast(design.eyeColor, background);
-  if (!dots.inverted && (dots.level !== 'good' || eyes.level !== 'good')) {
+  if (!inverted && (!dotsGood || !eyesGood)) {
+    const safe = (c: string) =>
+      scanContrast(c, background).level === 'good' ? c : darken(c, background);
     fixes.push({
       id: 'darkerDots',
       patch: {
-        foreground:
-          dots.level === 'good' ? design.foreground : darken(design.foreground, background),
-        eyeColor: eyes.level === 'good' ? design.eyeColor : darken(design.eyeColor, background),
+        foreground: safe(design.foreground),
+        gradient: design.gradient
+          ? { ...design.gradient, color: safe(design.gradient.color) }
+          : null,
+        eyeColor: safe(design.eyeColor),
+        eyeInnerColor: safe(design.eyeInnerColor),
       },
     });
   }

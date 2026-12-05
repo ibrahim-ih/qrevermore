@@ -5,6 +5,10 @@ import {
   EYE_STYLES,
   type EyeStyle,
   type ErrorCorrection,
+  GRADIENT_ANGLES,
+  GRADIENT_TYPES,
+  type GradientAngle,
+  type GradientType,
   MAX_QUIET_ZONE,
   MIN_QUIET_ZONE,
   PNG_SIZES,
@@ -14,11 +18,16 @@ import {
   renderSvg,
   scanContrast,
 } from '@qrevermore/qr';
-import { AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-import { type Design, type DesignPatch, errorCorrectionOf } from '@/lib/generator/design.ts';
+import {
+  type Design,
+  type DesignPatch,
+  dotColorsOf,
+  errorCorrectionOf,
+} from '@/lib/generator/design.ts';
 
 import { Field, inputClass } from '../forms/Field.tsx';
 import { ChoiceGroup } from './ChoiceGroup.tsx';
@@ -34,6 +43,14 @@ const THUMBNAILS = Object.fromEntries(
     `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderSvg(SAMPLE, { ...preset, quietZone: 2 }))}`,
   ]),
 );
+
+/** A second color that shows when a gradient is turned on: the eyes' color, or a dark blue. */
+const gradientEndFor = (design: Design) =>
+  design.eyeColor !== design.foreground
+    ? design.eyeColor
+    : design.foreground === '#1d4ed8'
+      ? '#047857'
+      : '#1d4ed8';
 
 const EC_LEVELS: ErrorCorrection[] = ['L', 'M', 'Q', 'H'];
 
@@ -60,8 +77,12 @@ interface CustomizePanelProps {
  */
 export default function CustomizePanel({ design, type, onChange, onPreset }: CustomizePanelProps) {
   const t = useTranslations();
-  const contrast = scanContrast(design.foreground, design.background);
+  // The weakest of the dots' colors (both ends of a gradient) is the one that counts.
+  const contrast = dotColorsOf(design)
+    .map((color) => scanContrast(color, design.background))
+    .reduce((worst, c) => (c.ratio < worst.ratio || c.inverted ? c : worst));
   const ratio = contrast.ratio.toFixed(1);
+  const gradient = design.gradient;
 
   return (
     <div className="flex flex-col gap-6 pt-4" data-testid="customize-panel">
@@ -96,7 +117,7 @@ export default function CustomizePanel({ design, type, onChange, onPreset }: Cus
       </Section>
 
       <Section title={t('generator.customize.colors.title')}>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <ColorField
             label={t('generator.customize.colors.foreground')}
             value={design.foreground}
@@ -107,10 +128,72 @@ export default function CustomizePanel({ design, type, onChange, onPreset }: Cus
             value={design.background}
             onChange={(background) => onChange({ background })}
           />
+        </div>
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={gradient !== null}
+            onChange={(event) =>
+              onChange({
+                gradient: event.target.checked
+                  ? { type: 'linear', color: gradientEndFor(design), angle: 45 }
+                  : null,
+              })
+            }
+            className="size-5 accent-accent"
+          />
+          {t('generator.customize.colors.gradient')}
+        </label>
+        {gradient && (
+          <div className="flex flex-col gap-4 rounded-(--radius-input) border border-zinc-200 p-4 dark:border-zinc-800">
+            <ColorField
+              label={t('generator.customize.colors.gradientEnd')}
+              value={gradient.color}
+              onChange={(color) => onChange({ gradient: { ...gradient, color } })}
+            />
+            <ChoiceGroup<GradientType>
+              legend={t('generator.customize.colors.gradientType')}
+              name="qr-gradient-type"
+              value={gradient.type}
+              onChange={(type) => onChange({ gradient: { ...gradient, type } })}
+              options={GRADIENT_TYPES.map((type) => ({
+                value: type,
+                label: t(`generator.customize.colors.gradientTypes.${type}`),
+              }))}
+            />
+            {gradient.type === 'linear' && (
+              <ChoiceGroup<`${GradientAngle}`>
+                legend={t('generator.customize.colors.gradientAngle')}
+                name="qr-gradient-angle"
+                value={`${gradient.angle}`}
+                onChange={(angle) =>
+                  onChange({ gradient: { ...gradient, angle: Number(angle) as GradientAngle } })
+                }
+                options={GRADIENT_ANGLES.map((angle) => ({
+                  value: `${angle}` as const,
+                  label: t(`generator.customize.colors.gradientAngles.a${angle}`),
+                  visual: (
+                    <ArrowRight
+                      className="size-4"
+                      style={{ transform: `rotate(${angle}deg)` }}
+                      aria-hidden="true"
+                    />
+                  ),
+                }))}
+              />
+            )}
+          </div>
+        )}
+        <div className="grid gap-4 sm:grid-cols-2">
           <ColorField
             label={t('generator.customize.colors.eyes')}
             value={design.eyeColor}
             onChange={(eyeColor) => onChange({ eyeColor })}
+          />
+          <ColorField
+            label={t('generator.customize.colors.eyeCenters')}
+            value={design.eyeInnerColor}
+            onChange={(eyeInnerColor) => onChange({ eyeInnerColor })}
           />
         </div>
         <p
@@ -176,6 +259,16 @@ export default function CustomizePanel({ design, type, onChange, onPreset }: Cus
           name="qr-eye-style"
           value={design.eyeStyle}
           onChange={(eyeStyle) => onChange({ eyeStyle })}
+          options={EYE_STYLES.map((style) => ({
+            value: style,
+            label: t(`generator.customize.shape.eyeStyle.${style}`),
+          }))}
+        />
+        <ChoiceGroup<EyeStyle>
+          legend={t('generator.customize.shape.eyeCenters')}
+          name="qr-eye-inner-style"
+          value={design.eyeInnerStyle}
+          onChange={(eyeInnerStyle) => onChange({ eyeInnerStyle })}
           options={EYE_STYLES.map((style) => ({
             value: style,
             label: t(`generator.customize.shape.eyeStyle.${style}`),

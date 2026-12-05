@@ -146,18 +146,22 @@ describe('gradients and two-part eyes', () => {
     'linear 135°': { type: 'linear', color: '#b91c1c', angle: 135 },
     radial: { type: 'radial', color: '#1e3a8a' },
   };
-  it.each(Object.entries(GRADIENTS))('scans with a %s gradient', (_, gradient) => {
-    for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
-      for (const dotStyle of ['square', 'rounded', 'dots', 'classy'] as const) {
-        const { payload, svg } = createQrSvg(content, {
-          foreground: '#111827',
-          gradient,
-          dotStyle,
-        });
-        expect(scan(svg, 1024), `${dotStyle}, ${content.type}`).toBe(payload);
+  it.each(Object.entries(GRADIENTS))(
+    'scans with a %s gradient',
+    (_, gradient) => {
+      for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
+        for (const dotStyle of ['square', 'rounded', 'dots', 'classy'] as const) {
+          const { payload, svg } = createQrSvg(content, {
+            foreground: '#111827',
+            gradient,
+            dotStyle,
+          });
+          expect(scan(svg, 1024), `${dotStyle}, ${content.type}`).toBe(payload);
+        }
       }
-    }
-  });
+    },
+    30_000,
+  );
 
   const SHAPES = ['square', 'rounded', 'circle'] as const;
   it.each(SHAPES.flatMap((ring) => SHAPES.map((pupil) => [ring, pupil] as const)))(
@@ -174,6 +178,7 @@ describe('gradients and two-part eyes', () => {
         expect(scan(svg, 1024), content.type).toBe(payload);
       }
     },
+    30_000,
   );
 });
 

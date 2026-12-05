@@ -19,7 +19,8 @@ test('dots that are too light get a warning, and the one-click fix makes it scan
   await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
   await openCustomize(page);
   await page.getByRole('textbox', { name: 'Hex code for Dots' }).fill('#d4d4d8');
-  await page.getByRole('textbox', { name: 'Hex code for Corners' }).fill('#e4e4e7');
+  await page.getByRole('textbox', { name: 'Hex code for Corner frames' }).fill('#e4e4e7');
+  await page.getByRole('textbox', { name: 'Hex code for Corner centers' }).fill('#e4e4e7');
 
   const badge = page.getByTestId('scan-badge');
   await expect(badge.getByRole('status')).toBeVisible();
@@ -34,7 +35,8 @@ test('light dots on a dark background can be swapped back', async ({ page }) => 
   await openCustomize(page);
   await page.getByRole('textbox', { name: 'Hex code for Background' }).fill('#111827');
   await page.getByRole('textbox', { name: 'Hex code for Dots' }).fill('#ffffff');
-  await page.getByRole('textbox', { name: 'Hex code for Corners' }).fill('#ffffff');
+  await page.getByRole('textbox', { name: 'Hex code for Corner frames' }).fill('#ffffff');
+  await page.getByRole('textbox', { name: 'Hex code for Corner centers' }).fill('#ffffff');
 
   const badge = page.getByTestId('scan-badge');
   await expect(badge).toContainText('Light dots on a dark background');

@@ -172,9 +172,24 @@
         "title": "الألوان",
         "foreground": "النقاط",
         "background": "الخلفية",
-        "eyes": "الزوايا",
+        "eyes": "إطار الزوايا",
         "hex": "الرمز السداسي: {name}",
-        "transparent": "خلفية شفافة"
+        "transparent": "خلفية شفافة",
+        "eyeCenters": "مركز الزوايا",
+        "gradient": "تدرّج لوني على النقاط",
+        "gradientEnd": "نهاية التدرّج",
+        "gradientType": "نوع التدرّج",
+        "gradientTypes": {
+          "linear": "خطّي",
+          "radial": "دائري"
+        },
+        "gradientAngle": "الاتجاه",
+        "gradientAngles": {
+          "a0": "أفقي",
+          "a45": "قُطري",
+          "a90": "عمودي",
+          "a135": "قُطري معكوس"
+        }
       },
       "contrast": {
         "good": "التباين {ratio}:1، يُمسح بسهولة.",
@@ -211,7 +226,8 @@
       "shape": {
         "title": "الشكل",
         "dots": "النقاط",
-        "eyes": "الزوايا",
+        "eyes": "إطار الزوايا",
+        "eyeCenters": "مركز الزوايا",
         "dotStyle": {
           "square": "مربعة",
           "rounded": "مستديرة الحواف",

@@ -7,6 +7,8 @@ import {
   type DotStyle,
   type ErrorCorrection,
   type EyeStyle,
+  type GradientAngle,
+  type GradientType,
   parseHex,
   type PngSize,
   PRESETS,
@@ -22,6 +24,14 @@ export interface DesignLogo {
   plate: boolean;
 }
 
+/** Two-color gradient on the dots, from `foreground` to `color`. */
+export interface DesignGradient {
+  type: GradientType;
+  color: string;
+  /** Direction of a linear gradient, in degrees. */
+  angle: GradientAngle;
+}
+
 /** How the code looks. Kept apart from the content: switching type keeps the design. */
 export interface Design {
   /** The preset in use, or null once a color or a shape has been changed by hand. */
@@ -29,9 +39,17 @@ export interface Design {
   foreground: string;
   background: string;
   transparent: boolean;
+  /** Gradient on the dots, or null for a flat color. */
+  gradient: DesignGradient | null;
+  /** Outer ring of the eyes. */
   eyeColor: string;
+  /** Center of the eyes. */
+  eyeInnerColor: string;
   dotStyle: DotStyle;
+  /** Shape of the eyes' outer ring. */
   eyeStyle: EyeStyle;
+  /** Shape of the eyes' center. */
+  eyeInnerStyle: EyeStyle;
   logo: DesignLogo | null;
   /** Frame with a call to action under the code; its color follows the dots when null. */
   frame: { text: string; color: string | null } | null;
@@ -46,9 +64,12 @@ export const DEFAULT_DESIGN: Design = {
   foreground: DEFAULT_PRESET.foreground,
   background: DEFAULT_PRESET.background,
   transparent: false,
+  gradient: null,
   eyeColor: DEFAULT_PRESET.eyeColor,
+  eyeInnerColor: DEFAULT_PRESET.eyeColor,
   dotStyle: DEFAULT_PRESET.dotStyle,
   eyeStyle: DEFAULT_PRESET.eyeStyle,
+  eyeInnerStyle: DEFAULT_PRESET.eyeStyle,
   logo: null,
   frame: null,
   errorCorrection: 'auto',
@@ -57,7 +78,16 @@ export const DEFAULT_DESIGN: Design = {
 };
 
 /** Fields that belong to a preset: changing one of them leaves the preset. */
-const PRESET_FIELDS = ['foreground', 'background', 'eyeColor', 'dotStyle', 'eyeStyle'] as const;
+const PRESET_FIELDS = [
+  'foreground',
+  'background',
+  'gradient',
+  'eyeColor',
+  'eyeInnerColor',
+  'dotStyle',
+  'eyeStyle',
+  'eyeInnerStyle',
+] as const;
 
 export type DesignPatch = Partial<Omit<Design, 'preset'>>;
 
@@ -79,11 +109,32 @@ export function applyPreset(design: Design, id: string): Design {
     foreground,
     background,
     eyeColor,
+    eyeInnerColor: eyeColor,
     dotStyle,
     eyeStyle,
+    eyeInnerStyle: eyeStyle,
+    gradient: null,
     transparent: false,
   };
 }
+
+/**
+ * A design saved before some options existed (recent codes, design links), completed with the
+ * defaults. The eyes' center follows the ring, as it did when it couldn't be set apart.
+ */
+export function completeDesign(saved: Partial<Design>): Design {
+  const design = { ...DEFAULT_DESIGN, ...saved };
+  return {
+    ...design,
+    gradient: saved.gradient ?? null,
+    eyeInnerColor: saved.eyeInnerColor ?? design.eyeColor,
+    eyeInnerStyle: saved.eyeInnerStyle ?? design.eyeStyle,
+  };
+}
+
+/** Every color the dots take: the foreground, and the gradient's end when there is one. */
+export const dotColorsOf = (design: Design): string[] =>
+  design.gradient ? [design.foreground, design.gradient.color] : [design.foreground];
 
 /** The error correction actually used. */
 export const errorCorrectionOf = (design: Design): ErrorCorrection =>
@@ -94,9 +145,12 @@ export function svgOptionsOf(design: Design): SvgOptions {
   return {
     foreground: design.foreground,
     background: design.transparent ? null : design.background,
+    gradient: design.gradient,
     eyeColor: design.eyeColor,
+    eyeInnerColor: design.eyeInnerColor,
     dotStyle: design.dotStyle,
     eyeStyle: design.eyeStyle,
+    eyeInnerStyle: design.eyeInnerStyle,
     quietZone: design.quietZone,
     logo: design.logo
       ? { src: design.logo.src, size: design.logo.size, plate: design.logo.plate }

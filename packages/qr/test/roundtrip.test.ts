@@ -138,6 +138,45 @@ it('every preset is dark on light with a contrast of at least 4.5:1', () => {
   }
 });
 
+describe('gradients and two-part eyes', () => {
+  const GRADIENTS: Record<string, SvgOptions['gradient']> = {
+    'linear 0°': { type: 'linear', color: '#1d4ed8', angle: 0 },
+    'linear 45°': { type: 'linear', color: '#7e22ce', angle: 45 },
+    'linear 90°': { type: 'linear', color: '#0f766e', angle: 90 },
+    'linear 135°': { type: 'linear', color: '#b91c1c', angle: 135 },
+    radial: { type: 'radial', color: '#1e3a8a' },
+  };
+  it.each(Object.entries(GRADIENTS))('scans with a %s gradient', (_, gradient) => {
+    for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
+      for (const dotStyle of ['square', 'rounded', 'dots', 'classy'] as const) {
+        const { payload, svg } = createQrSvg(content, {
+          foreground: '#111827',
+          gradient,
+          dotStyle,
+        });
+        expect(scan(svg, 1024), `${dotStyle}, ${content.type}`).toBe(payload);
+      }
+    }
+  });
+
+  const SHAPES = ['square', 'rounded', 'circle'] as const;
+  it.each(SHAPES.flatMap((ring) => SHAPES.map((pupil) => [ring, pupil] as const)))(
+    'scans with a %s ring and a %s center in another color',
+    (eyeStyle, eyeInnerStyle) => {
+      for (const content of [CONTENTS.url, CONTENTS.vcard] as QrContent[]) {
+        const { payload, svg } = createQrSvg(content, {
+          eyeStyle,
+          eyeInnerStyle,
+          eyeColor: '#064e3b',
+          eyeInnerColor: '#b91c1c',
+          dotStyle: 'rounded',
+        });
+        expect(scan(svg, 1024), content.type).toBe(payload);
+      }
+    },
+  );
+});
+
 describe('frame', () => {
   it.each([
     ['Scan me', {}],

@@ -9,6 +9,7 @@ import type {
 
 import {
   applyPreset,
+  completeDesign,
   DEFAULT_DESIGN,
   type Design,
   type DesignPatch,
@@ -106,8 +107,21 @@ export function generatorReducer(state: GeneratorState, action: GeneratorAction)
     case 'preset':
       return { ...state, design: applyPreset(state.design, action.id) };
     case 'restore':
-      return action.state;
+      return restoreState(action.state);
   }
+}
+
+/**
+ * A state saved by an older version (recent codes): forms and design options added since then
+ * take their defaults, so nothing reads a missing field.
+ */
+export function restoreState(saved: GeneratorState): GeneratorState {
+  const state = { ...INITIAL_STATE, ...saved };
+  for (const type of Object.keys(INITIAL_STATE) as Array<keyof GeneratorState>) {
+    if (type === 'type' || type === 'design') continue;
+    Object.assign(state, { [type]: { ...INITIAL_STATE[type], ...saved[type] } });
+  }
+  return { ...state, design: completeDesign(saved.design ?? {}) };
 }
 
 /** True while the current form has nothing typed in it: no code, no error to show yet. */

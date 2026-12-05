@@ -172,9 +172,24 @@
         "title": "Couleurs",
         "foreground": "Points",
         "background": "Fond",
-        "eyes": "Coins",
+        "eyes": "Contour des coins",
         "hex": "Code hexadécimal : {name}",
-        "transparent": "Fond transparent"
+        "transparent": "Fond transparent",
+        "eyeCenters": "Centre des coins",
+        "gradient": "Dégradé sur les points",
+        "gradientEnd": "Fin du dégradé",
+        "gradientType": "Type de dégradé",
+        "gradientTypes": {
+          "linear": "Linéaire",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Direction",
+        "gradientAngles": {
+          "a0": "Horizontale",
+          "a45": "Diagonale",
+          "a90": "Verticale",
+          "a135": "Diagonale inverse"
+        }
       },
       "contrast": {
         "good": "Contraste {ratio}:1, se scanne bien.",
@@ -211,7 +226,8 @@
       "shape": {
         "title": "Forme",
         "dots": "Points",
-        "eyes": "Coins",
+        "eyes": "Contour des coins",
+        "eyeCenters": "Centre des coins",
         "dotStyle": {
           "square": "Carrés",
           "rounded": "Arrondis",

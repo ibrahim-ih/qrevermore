@@ -42,7 +42,7 @@
       "title": "¿Cómo funciona?",
       "step1": "Elige qué abre el código: un enlace, una red wifi, una tarjeta de contacto o un texto.",
       "step2": "Rellena el formulario: la vista previa se actualiza mientras escribes.",
-      "step3": "Descárgalo en PNG o SVG y luego imprímelo o compártelo donde quieras."
+      "step3": "Descárgalo en PNG, SVG, PDF o EPS y luego imprímelo o compártelo donde quieras."
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -52,12 +52,12 @@
       "a2": "No. El código se crea en tu navegador. Tus enlaces, tu contraseña wifi y tus datos de contacto nunca salen de tu dispositivo.",
       "q3": "¿De verdad es gratis?",
       "a3": "Sí: gratis, sin registro, sin marca de agua, sin anuncios y sin límites, también para uso comercial.",
-      "q4": "¿PNG o SVG?",
-      "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. El SVG se ve nítido a cualquier tamaño: ideal para imprentas y grandes formatos."
+      "q4": "¿Qué formato: PNG, SVG, PDF o EPS?",
+      "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. SVG, PDF y EPS son archivos vectoriales que se ven nítidos a cualquier tamaño, con tus colores, degradado, logo y marco: ideales para imprentas y grandes formatos."
     },
     "why": {
       "title": "¿Por qué crear tu código QR con QRevermore?",
-      "free": "Gratis de verdad: sin registro, sin marca de agua, sin anuncios, en PNG y SVG a cualquier tamaño.",
+      "free": "Gratis de verdad: sin registro, sin marca de agua, sin anuncios, en PNG, SVG, PDF y EPS a cualquier tamaño.",
       "forever": "Códigos estáticos que nunca caducan: sin redirección ni pruebas que apaguen tus códigos impresos.",
       "private": "Privado por diseño: tus enlaces, contraseñas wifi y contactos nunca salen de tu dispositivo.",
       "checked": "Comprobado antes de descargar: cada código se lee de nuevo, con un arreglo de un clic si un diseño podría no escanearse."
@@ -150,6 +150,9 @@
     "download": {
       "png": "Descargar PNG",
       "svg": "Descargar SVG",
+      "pdf": "Descargar en PDF (vectorial, para imprimir)",
+      "eps": "Descargar en EPS (vectorial, para imprimir)",
+      "more": "Otros formatos",
       "done": "Descargado",
       "error": "La descarga ha fallado. Inténtalo de nuevo.",
       "local": "Hecho en tu dispositivo: no se sube nada."

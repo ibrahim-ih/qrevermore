@@ -42,7 +42,7 @@
       "title": "Wie funktioniert es?",
       "step1": "Wählen Sie, was der Code öffnet: einen Link, ein WLAN, eine Visitenkarte oder einen Text.",
       "step2": "Füllen Sie das Formular aus: Die Vorschau aktualisiert sich beim Tippen.",
-      "step3": "Laden Sie ihn als PNG oder SVG herunter und drucken oder teilen Sie ihn, wo Sie möchten."
+      "step3": "Laden Sie ihn als PNG, SVG, PDF oder EPS herunter und drucken oder teilen Sie ihn, wo Sie möchten."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -52,12 +52,12 @@
       "a2": "Nein. Der Code wird in Ihrem Browser erstellt. Ihre Links, Ihr WLAN-Passwort und Ihre Kontaktdaten verlassen nie Ihr Gerät.",
       "q3": "Ist es wirklich kostenlos?",
       "a3": "Ja: kostenlos, ohne Anmeldung, ohne Wasserzeichen, ohne Werbung und ohne Limit, auch für die gewerbliche Nutzung.",
-      "q4": "PNG oder SVG?",
-      "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG bleibt in jeder Größe scharf: ideal für Druckereien und große Formate."
+      "q4": "Welches Format: PNG, SVG, PDF oder EPS?",
+      "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG, PDF und EPS sind Vektordateien, die in jeder Größe scharf bleiben, mit Ihren Farben, Ihrem Farbverlauf, Logo und Rahmen: ideal für Druckereien und große Formate."
     },
     "why": {
       "title": "Warum Ihren QR-Code mit QRevermore erstellen?",
-      "free": "Wirklich kostenlos: ohne Anmeldung, ohne Wasserzeichen, ohne Werbung, als PNG und SVG in jeder Größe.",
+      "free": "Wirklich kostenlos: ohne Anmeldung, ohne Wasserzeichen, ohne Werbung, als PNG, SVG, PDF und EPS in jeder Größe.",
       "forever": "Statische Codes, die nie ablaufen: keine Weiterleitung, keine Testphase, die gedruckte Codes abschaltet.",
       "private": "Privat by Design: Ihre Links, WLAN-Passwörter und Kontakte verlassen nie Ihr Gerät.",
       "checked": "Vor dem Download geprüft: Jeder Code wird nachgelesen, mit einer Korrektur per Klick, falls ein Design nicht scannbar sein könnte."
@@ -150,6 +150,9 @@
     "download": {
       "png": "PNG herunterladen",
       "svg": "SVG herunterladen",
+      "pdf": "Als PDF herunterladen (Vektor, für den Druck)",
+      "eps": "Als EPS herunterladen (Vektor, für den Druck)",
+      "more": "Weitere Formate",
       "done": "Heruntergeladen",
       "error": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
       "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen."

@@ -154,5 +154,8 @@ test('tracking parameters can be removed, and the robustness test runs', async (
   await health.getByRole('button', { name: 'Remove tracking parameters' }).click();
   await expect(link).toHaveValue('example.com/menu?id=4');
   await health.getByRole('button', { name: 'Test robustness' }).click();
-  await expect(health.getByTestId('robustness')).toHaveAttribute('data-score', /[34]/);
+  await expect(health.getByTestId('robustness')).toHaveAttribute('data-score', /[34]/, {
+    // Four renders read back on the device: slow CI machines need more than the default.
+    timeout: 30_000,
+  });
 });

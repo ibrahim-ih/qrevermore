@@ -609,5 +609,8 @@
       "progress": "Codes werden erstellt: {done} / {total}",
       "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen."
     }
+  },
+  "offline": {
+    "banner": "Sie sind offline. Generator, Scanner und Massen-Tool funktionieren auf diesem Gerät weiter."
   }
 }

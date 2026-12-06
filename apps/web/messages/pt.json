@@ -609,5 +609,8 @@
       "progress": "Criando códigos: {done} / {total}",
       "local": "Criado no seu aparelho: nada é enviado."
     }
+  },
+  "offline": {
+    "banner": "Você está offline. O gerador, o leitor e a ferramenta em massa continuam funcionando neste dispositivo."
   }
 }

@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer.tsx';
 import { Header } from '@/components/Header.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion.tsx';
+import { OfflineSupport } from '@/components/OfflineSupport.tsx';
 import { Telemetry } from '@/components/Telemetry.tsx';
 import {
   DEFAULT_LOCALE,
@@ -99,6 +100,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
               dismiss: t('language.suggestion.dismiss'),
             }}
           />
+          <OfflineSupport text={t('offline.banner')} />
           <Header />
           <main id="main" className="flex flex-1 flex-col">
             {children}

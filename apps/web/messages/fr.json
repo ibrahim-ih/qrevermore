@@ -609,5 +609,8 @@
       "progress": "Création des codes : {done} / {total}",
       "local": "Créé sur votre appareil : rien n’est envoyé."
     }
+  },
+  "offline": {
+    "banner": "Vous êtes hors ligne. Le générateur, le lecteur et l’outil en masse fonctionnent toujours sur cet appareil."
   }
 }

@@ -609,5 +609,8 @@
       "progress": "Making codes: {done} / {total}",
       "local": "Made on your device: nothing is uploaded."
     }
+  },
+  "offline": {
+    "banner": "You're offline. The generator, the reader and the bulk tool keep working on this device."
   }
 }

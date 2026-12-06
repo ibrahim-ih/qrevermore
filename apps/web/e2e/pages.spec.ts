@@ -100,10 +100,20 @@ test('the contact page offers email and GitHub, in every language', async ({ pag
     'href',
     'mailto:contact@qrevermore.com',
   );
-  await expect(page.getByRole('link', { name: 'Open an issue on GitHub' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Email about a scan problem' })).toHaveAttribute(
     'href',
-    'https://github.com/ibrahim-ih/qrevermore/issues',
+    'mailto:contact@qrevermore.com?subject=A%20QR%20code%20that%20won%E2%80%99t%20scan',
   );
+  await expect(page.getByRole('link', { name: 'Report a bug' })).toHaveAttribute(
+    'href',
+    'https://github.com/ibrahim-ih/qrevermore/issues/new?template=bug.yml',
+  );
+  await expect(page.getByRole('link', { name: 'Report privately' })).toHaveAttribute(
+    'href',
+    'https://github.com/ibrahim-ih/qrevermore/security/advisories/new',
+  );
+  await page.getByRole('link', { name: 'QR code reader' }).last().click();
+  await expect(page).toHaveURL(/\/qr-code-reader$/);
   await page.goto('/ar/contact');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('اتصل بنا');
 });

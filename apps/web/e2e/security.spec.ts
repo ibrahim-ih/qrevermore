@@ -23,7 +23,7 @@ test('pages are served with the security headers', async ({ request }) => {
     const headers = (await request.get(url)).headers();
     const csp = headers['content-security-policy'] ?? '';
     expect(csp, url).toContain("script-src 'self' 'unsafe-inline';");
-    expect(csp, url).toContain("worker-src 'none'");
+    expect(csp, url).toContain("worker-src 'self'");
     expect(csp, url).toContain("object-src 'none'");
     expect(csp, url).toContain("frame-ancestors 'none'");
     expect(csp, url).toContain('connect-src');

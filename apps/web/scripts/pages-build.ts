@@ -6,14 +6,17 @@
  * - each language keeps its own 404.html, which Pages serves for a missing URL below it;
  * - _headers carries the security headers of lib/security.ts (+ noindex outside production),
  *   and long caching for hashed assets;
- * - _routes.json runs the language Function (functions/_middleware.ts) on unprefixed pages only.
+ * - _routes.json runs the language Function (functions/_middleware.ts) on unprefixed pages only;
+ * - sw.js, the offline worker (lib/offline/sw.ts), keeps the site's JavaScript and CSS.
  * Run by `pnpm build`, after `next build`.
  */
-import { cp, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../i18n/config.ts';
+import { serviceWorkerSource } from '../lib/offline/sw.ts';
 import { pageHeaders } from '../lib/security.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,6 +60,8 @@ await writeFile(
     // The pages.dev addresses serve the same site: only the custom domain may be indexed.
     rule('https://:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
     rule('https://:version.:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
+    // The offline worker must be checked for updates on every visit.
+    rule('/sw.js', [{ key: 'Cache-Control', value: 'no-cache' }]),
     rule('/_next/static/*', [
       { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
     ]),
@@ -69,11 +74,27 @@ await writeFile(
   `/${DEFAULT_LOCALE} / 301\n/${DEFAULT_LOCALE}/* /:splat 301\n`,
 );
 
-// 5. Where the language Function runs: unprefixed pages only (free plan: 100k requests a day).
+// 5. Offline worker: the hashed JavaScript and CSS, named after their content.
+const statics = (await readdir(path.join(out, '_next', 'static'), { recursive: true }))
+  .filter((f) => /\.(js|css)$/.test(f))
+  .map((f) => `/_next/static/${f.split(path.sep).join('/')}`)
+  .sort();
+const hash = createHash('sha256');
+for (const file of statics) hash.update(file).update(await readFile(path.join(out, file)));
+await writeFile(
+  path.join(out, 'sw.js'),
+  serviceWorkerSource({
+    version: hash.digest('hex').slice(0, 16),
+    precache: statics,
+    locales: LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE),
+  }),
+);
+
+// 6. Where the language Function runs: unprefixed pages only (free plan: 100k requests a day).
 // Root files (robots.txt, sitemap.xml…) are excluded; the RSC payloads (*.txt) next to the English
 // pages are too many for the 100-rule limit, and the Function lets any file through untouched.
 const files = (await readdir(out)).filter((f) =>
-  /\.(xml|svg|ico|png|json|webmanifest)$|^(robots|llms)\.txt$/.test(f),
+  /\.(xml|svg|ico|png|json|webmanifest)$|^(robots|llms)\.txt$|^sw\.js$/.test(f),
 );
 await writeFile(
   path.join(out, '_routes.json'),

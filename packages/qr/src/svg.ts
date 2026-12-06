@@ -7,11 +7,19 @@ export const DEFAULT_QUIET_ZONE = 4;
 export const MIN_QUIET_ZONE = 2;
 export const MAX_QUIET_ZONE = 8;
 
-export const DOT_STYLES = ['square', 'rounded', 'dots', 'classy'] as const;
+export const DOT_STYLES = [
+  'square',
+  'rounded',
+  'dots',
+  'classy',
+  'diamond',
+  'vertical',
+  'horizontal',
+] as const;
 export type DotStyle = (typeof DOT_STYLES)[number];
 
 /** Shapes of the eyes; the ring and the pupil each take one. */
-export const EYE_STYLES = ['square', 'rounded', 'circle'] as const;
+export const EYE_STYLES = ['square', 'rounded', 'circle', 'leaf'] as const;
 export type EyeStyle = (typeof EYE_STYLES)[number];
 
 export const GRADIENT_TYPES = ['linear', 'radial'] as const;
@@ -69,6 +77,11 @@ export interface SvgOptions {
   label?: string;
   /** A colored frame around the code with a call to action under it ("Scan me"). */
   frame?: FrameOptions | null;
+  /**
+   * A line of text under the code, such as the link it opens, for people who can't scan it.
+   * Up to 80 characters; empty or null draws nothing.
+   */
+  caption?: string | null;
 }
 
 export interface FrameOptions {
@@ -79,6 +92,7 @@ export interface FrameOptions {
 }
 
 export const MAX_FRAME_TEXT = 40;
+export const MAX_CAPTION = 80;
 
 /** Fonts for the frame text: the page's own, then what every system has (Arabic included). */
 export const FRAME_FONT =
@@ -101,7 +115,8 @@ export type SceneItem =
   | { kind: 'image'; x: number; y: number; width: number; height: number; src: string }
   /** One line of bold text, centered on (x, y) both ways. */
   | { kind: 'text'; x: number; y: number; size: number; text: string; fill: string }
-  | { kind: 'group'; dx: number; dy: number; items: SceneItem[] };
+  /** Items moved by (dx, dy), scaled by `scale` (1) and turned upside down when `flip`. */
+  | { kind: 'group'; dx: number; dy: number; scale?: number; flip?: boolean; items: SceneItem[] };
 
 export interface Scene {
   width: number;
@@ -153,6 +168,19 @@ function square(x: number, y: number, tl: number, tr: number, br: number, bl: nu
   );
 }
 
+/** A w × h rectangle at (x, y) with its own radius per corner: top-left, top-right, bottom-right, bottom-left. */
+function rect4(x: number, y: number, w: number, h: number, [tl, tr, br, bl]: number[]): string {
+  const arc = (r: number, dx: number, dy: number) =>
+    r ? `a${n(r)} ${n(r)} 0 0 1 ${n(dx)} ${n(dy)}` : '';
+  const [a = 0, b = 0, c = 0, d = 0] = [tl, tr, br, bl];
+  return (
+    `M${n(x + a)} ${n(y)}h${n(w - a - b)}${arc(b, b, b)}` +
+    `v${n(h - b - c)}${arc(c, -c, c)}` +
+    `h${n(-(w - c - d))}${arc(d, -d, -d)}` +
+    `v${n(-(h - d - a))}${arc(a, a, -a)}z`
+  );
+}
+
 const circle = (cx: number, cy: number, r: number): string =>
   `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2 * r)} 0z`;
 
@@ -161,7 +189,14 @@ const circleReversed = (cx: number, cy: number, r: number): string =>
   `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 1 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 1 ${n(-2 * r)} 0z`;
 
 /** A rounded rectangle; `reverse` draws it counter-clockwise (to cut a hole with nonzero fill). */
-function roundedRect(x: number, y: number, w: number, h: number, r: number, reverse = false) {
+export function roundedRect(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  reverse = false,
+) {
   if (!r)
     return reverse
       ? `M${n(x)} ${n(y)}v${n(h)}h${n(w)}v${n(-h)}z`
@@ -172,9 +207,22 @@ function roundedRect(x: number, y: number, w: number, h: number, r: number, reve
     : `M${n(x + r)} ${n(y)}h${n(w - 2 * r)}${a(r, r)}v${n(h - 2 * r)}${a(-r, r)}h${n(-(w - 2 * r))}${a(-r, -r)}v${n(-(h - 2 * r))}${a(r, -r)}z`;
 }
 
+/**
+ * A rectangle whose top-left and bottom-right corners are rounded by `r` and the two others are
+ * sharp: a leaf. `reverse` draws it counter-clockwise, to cut a hole with the nonzero fill rule.
+ */
+function leafRect(x: number, y: number, w: number, h: number, r: number, reverse = false) {
+  if (reverse) {
+    return `M${n(x + r)} ${n(y)}a${n(r)} ${n(r)} 0 0 0 ${n(-r)} ${n(r)}v${n(h - r)}h${n(w - r)}a${n(r)} ${n(r)} 0 0 0 ${n(r)} ${n(-r)}v${n(-(h - r))}z`;
+  }
+  return `M${n(x + r)} ${n(y)}h${n(w - r)}v${n(h - r)}a${n(r)} ${n(r)} 0 0 1 ${n(-r)} ${n(r)}h${n(-(w - r))}v${n(-(h - r))}a${n(r)} ${n(r)} 0 0 1 ${n(r)} ${n(-r)}z`;
+}
+
 /** The outer ring (7 × 7, one module thick) of a finder pattern whose top-left corner is (x, y). */
 function eyeRing(style: EyeStyle, x: number, y: number): string {
   switch (style) {
+    case 'leaf':
+      return leafRect(x, y, 7, 7, 2.5) + leafRect(x + 1, y + 1, 5, 5, 1.5, true);
     case 'square':
       return roundedRect(x, y, 7, 7, 0) + roundedRect(x + 1, y + 1, 5, 5, 0, true);
     case 'rounded':
@@ -195,6 +243,8 @@ function eyePupil(style: EyeStyle, ring: EyeStyle, x: number, y: number): string
       return roundedRect(x + 2, y + 2, 3, 3, ring === 'circle' ? 0.6 : 0);
     case 'rounded':
       return roundedRect(x + 2, y + 2, 3, 3, 0.9);
+    case 'leaf':
+      return leafRect(x + 2, y + 2, 3, 3, 0.9);
     case 'circle':
       return ring === 'square' ? circle(x + 3.5, y + 3.5, 1.8) : circle(x + 3.5, y + 3.5, 1.5);
   }
@@ -301,8 +351,13 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
       const py = y + quiet;
       // Dots, except on the timing and alignment patterns: readers measure the grid with
       // them, and round dots there throw some of them off.
-      if (dotStyle === 'dots' && !matrix.pattern[y]?.[x]) {
+      const free = !matrix.pattern[y]?.[x];
+      if (dotStyle === 'dots' && free) {
         data += circle(px + 0.5, py + 0.5, 0.5);
+        continue;
+      }
+      if (dotStyle === 'diamond' && free) {
+        data += `M${n(px + 0.5)} ${n(py - 0.1)}l0.6 0.6l-0.6 0.6l-0.6 -0.6z`;
         continue;
       }
       // A corner is rounded only where both neighbors on its sides are light, so touching
@@ -312,7 +367,28 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
       const left = dark(x - 1, y);
       const right = dark(x + 1, y);
       const r = 0.5;
-      if (dotStyle === 'rounded' || dotStyle === 'dots') {
+      if ((dotStyle === 'vertical' || dotStyle === 'horizontal') && free) {
+        // Bars: modules merge with their neighbors along one axis and are thinner across it.
+        const along = dotStyle === 'vertical';
+        const before = along ? up : left;
+        const after = along ? down : right;
+        const inset = 0.07;
+        const round = 0.5 - inset;
+        const [x0, y0, w, h] = along
+          ? [px + inset, py, 1 - 2 * inset, 1]
+          : [px, py + inset, 1, 1 - 2 * inset];
+        data += rect4(
+          x0,
+          y0,
+          w,
+          h,
+          along
+            ? [before ? 0 : round, before ? 0 : round, after ? 0 : round, after ? 0 : round]
+            : [before ? 0 : round, after ? 0 : round, after ? 0 : round, before ? 0 : round],
+        );
+        continue;
+      }
+      if (dotStyle !== 'classy') {
         data += square(
           px,
           py,
@@ -377,11 +453,27 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
 
   const crisp = dotStyle === 'square' && eyeStyle === 'square' && eyeInnerStyle === 'square';
 
+  // The caption sits under the code, in the lower part of the quiet zone and a band below it:
+  // about three modules stay blank between the code and the text.
+  const caption = (options.caption ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_CAPTION);
+  const captionBand = caption ? Math.max(3, total * 0.1) : 0;
+  const codeHeight = total + captionBand;
+  if (caption) {
+    code.push({
+      kind: 'text',
+      x: total / 2,
+      y: total + captionBand / 2 - Math.min(quiet, 4) * 0.4,
+      size: Math.min(captionBand * 0.55, (total * 0.9) / (Math.max(1, [...caption].length) * 0.58)),
+      text: caption,
+      fill: foreground,
+    });
+  }
+
   if (!options.frame) {
     const items: SceneItem[] = background
-      ? [{ kind: 'rect', width: total, height: total, fill: background }, ...code]
+      ? [{ kind: 'rect', width: total, height: codeHeight, fill: background }, ...code]
       : code;
-    return { width: total, height: total, items, crisp };
+    return { width: total, height: codeHeight, items, crisp };
   }
 
   const text = options.frame.text.trim().slice(0, MAX_FRAME_TEXT);
@@ -389,27 +481,35 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
   const border = 1.5;
   const band = text ? Math.max(5, total * 0.2) : 0;
   const width = total + border * 2;
-  const height = total + border * 2 + band;
+  const height = codeHeight + border * 2 + band;
   // The code sits on a light card inside the frame, even with a transparent background.
   const card = background ?? '#ffffff';
   // About 0.58 em per character: shrink long texts so they fit on one line.
   const fontSize = Math.min(band * 0.46, (width * 0.88) / (Math.max(1, [...text].length) * 0.58));
   const items: SceneItem[] = [
     { kind: 'path', d: roundedRect(0, 0, width, height, 2.5), fill: frameColor },
-    { kind: 'path', d: roundedRect(border, border, total, total, 1.5), fill: card },
+    { kind: 'path', d: roundedRect(border, border, total, codeHeight, 1.5), fill: card },
     { kind: 'group', dx: border, dy: border, items: code },
   ];
   if (text) {
     items.push({
       kind: 'text',
       x: width / 2,
-      y: total + border * 2 + band / 2 - border / 2,
+      y: codeHeight + border * 2 + band / 2 - border / 2,
       size: fontSize,
       text,
       fill: card,
     });
   }
   return { width, height, items, crisp };
+}
+
+/** The SVG transform of a group: its translation, then its scale and half turn. */
+function groupTransform(item: Extract<SceneItem, { kind: 'group' }>): string {
+  const s = (item.scale ?? 1) * (item.flip ? -1 : 1);
+  return s === 1
+    ? `translate(${n(item.dx)} ${n(item.dy)})`
+    : `matrix(${n(s)} 0 0 ${n(s)} ${n(item.dx)} ${n(item.dy)})`;
 }
 
 /** Writes a paint as a fill attribute, adding its gradient definition to `defs` when needed. */
@@ -438,7 +538,7 @@ function svgItems(items: SceneItem[], defs: string[]): string {
         case 'text':
           return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${FRAME_FONT}" font-size="${n(item.size)}" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeXml(item.text)}</text>`;
         case 'group':
-          return `<g transform="translate(${n(item.dx)} ${n(item.dy)})">${svgItems(item.items, defs)}</g>`;
+          return `<g transform="${groupTransform(item)}">${svgItems(item.items, defs)}</g>`;
       }
     })
     .join('');
@@ -446,7 +546,12 @@ function svgItems(items: SceneItem[], defs: string[]): string {
 
 /** The code as a standalone SVG document. */
 export function renderSvg(matrix: QrMatrix, options: SvgOptions = {}): string {
-  const { width, height, items, crisp } = drawQr(matrix, options);
+  return sceneToSvg(drawQr(matrix, options), options);
+}
+
+/** Any scene (a code, a printable kit) as a standalone SVG document. */
+export function sceneToSvg(scene: Scene, options: Pick<SvgOptions, 'size' | 'label'> = {}): string {
+  const { width, height, items, crisp } = scene;
   const defs: string[] = [];
   const body = svgItems(items, defs);
   const pixels = options.size !== undefined ? Math.round(options.size) : null;

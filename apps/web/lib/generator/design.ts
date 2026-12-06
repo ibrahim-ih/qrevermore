@@ -53,6 +53,8 @@ export interface Design {
   logo: DesignLogo | null;
   /** Frame with a call to action under the code; its color follows the dots when null. */
   frame: { text: string; color: string | null } | null;
+  /** Text under the code; an empty text shows what the code holds (the link, the network…). */
+  caption: { text: string } | null;
   /** `auto`: M, or H as soon as there is a logo (it hides part of the code). */
   errorCorrection: 'auto' | ErrorCorrection;
   quietZone: number;
@@ -72,6 +74,7 @@ export const DEFAULT_DESIGN: Design = {
   eyeInnerStyle: DEFAULT_PRESET.eyeStyle,
   logo: null,
   frame: null,
+  caption: null,
   errorCorrection: 'auto',
   quietZone: DEFAULT_QUIET_ZONE,
   pngSize: 1024,
@@ -127,6 +130,7 @@ export function completeDesign(saved: Partial<Design>): Design {
   return {
     ...design,
     gradient: saved.gradient ?? null,
+    caption: saved.caption ?? null,
     eyeInnerColor: saved.eyeInnerColor ?? design.eyeColor,
     eyeInnerStyle: saved.eyeInnerStyle ?? design.eyeStyle,
   };
@@ -140,8 +144,11 @@ export const dotColorsOf = (design: Design): string[] =>
 export const errorCorrectionOf = (design: Design): ErrorCorrection =>
   design.errorCorrection === 'auto' ? (design.logo ? 'H' : 'M') : design.errorCorrection;
 
-/** Rendering options for the engine (colors, shapes, logo, quiet zone). */
-export function svgOptionsOf(design: Design): SvgOptions {
+/**
+ * Rendering options for the engine (colors, shapes, logo, quiet zone). `autoCaption` is what an
+ * empty caption shows: a short form of what the code holds (`captionOf`).
+ */
+export function svgOptionsOf(design: Design, autoCaption = ''): SvgOptions {
   return {
     foreground: design.foreground,
     background: design.transparent ? null : design.background,
@@ -158,6 +165,7 @@ export function svgOptionsOf(design: Design): SvgOptions {
     frame: design.frame
       ? { text: design.frame.text, ...(design.frame.color ? { color: design.frame.color } : {}) }
       : null,
+    caption: design.caption ? design.caption.text.trim() || autoCaption : null,
   };
 }
 

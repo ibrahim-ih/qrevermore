@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 import {
   createQrSvg,
+  DOT_STYLES,
+  EYE_STYLES,
   type ErrorCorrection,
   MAX_LOGO_SIZE,
   PRESETS,
+  TEMPLATES,
   scanContrast,
   type QrContent,
   type SvgOptions,
@@ -166,7 +169,7 @@ describe('gradients and two-part eyes', () => {
     'scans with a %s gradient',
     (_, gradient) => {
       for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
-        for (const dotStyle of ['square', 'rounded', 'dots', 'classy'] as const) {
+        for (const dotStyle of DOT_STYLES) {
           const { payload, svg } = createQrSvg(content, {
             foreground: '#111827',
             gradient,
@@ -179,7 +182,7 @@ describe('gradients and two-part eyes', () => {
     30_000,
   );
 
-  const SHAPES = ['square', 'rounded', 'circle'] as const;
+  const SHAPES = EYE_STYLES;
   it.each(SHAPES.flatMap((ring) => SHAPES.map((pupil) => [ring, pupil] as const)))(
     'scans with a %s ring and a %s center in another color',
     (eyeStyle, eyeInnerStyle) => {
@@ -208,6 +211,57 @@ describe('frame', () => {
     for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.event] as QrContent[]) {
       const { payload, svg } = createQrSvg(content, { ...style, frame: { text } });
       expect(scan(svg, 1024)).toBe(payload);
+    }
+  });
+});
+
+describe('shapes', () => {
+  it.each(DOT_STYLES.flatMap((dotStyle) => EYE_STYLES.map((eyeStyle) => [dotStyle, eyeStyle])))(
+    '%s dots with %s eyes scan, with and without a logo',
+    (dotStyle, eyeStyle) => {
+      for (const content of [CONTENTS.url, CONTENTS.vcard] as QrContent[]) {
+        for (const logo of [null, { src: LOGO, plate: true }]) {
+          const { payload, svg } = createQrSvg(content, {
+            dotStyle: dotStyle as (typeof DOT_STYLES)[number],
+            eyeStyle: eyeStyle as (typeof EYE_STYLES)[number],
+            logo,
+            errorCorrection: logo ? 'H' : 'M',
+          });
+          expect(scan(svg, 1024), `${content.type}, logo ${Boolean(logo)}`).toBe(payload);
+        }
+      }
+    },
+    30_000,
+  );
+});
+
+describe('caption', () => {
+  it.each([
+    ['qrevermore.com/menu', {}],
+    ['Wi-Fi: Café Home', { frame: { text: 'Scan me' } }],
+    ['مطعمنا', { background: null }],
+  ] as const)('the code with the caption %j still scans', (caption, style) => {
+    for (const content of [CONTENTS.url, CONTENTS.wifi] as QrContent[]) {
+      const { payload, svg } = createQrSvg(content, { ...style, caption });
+      expect(scan(svg, 1024)).toBe(payload);
+    }
+  });
+});
+
+describe.each(TEMPLATES.map((t) => [t.id, t] as const))('template %s', (_, template) => {
+  it('is dark on light and scans in its frame, with and without a logo', () => {
+    expect(scanContrast(template.foreground, template.background).level).toBe('good');
+    expect(scanContrast(template.eyeColor, template.background).level).toBe('good');
+    for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
+      for (const logo of [null, { src: LOGO, plate: true }]) {
+        const { payload, svg } = createQrSvg(content, {
+          ...template,
+          logo,
+          frame: { text: 'Scan for the menu', color: template.eyeColor },
+          errorCorrection: logo ? 'H' : 'M',
+        });
+        expect(scan(svg, 1024), `${content.type}, logo ${Boolean(logo)}`).toBe(payload);
+      }
     }
   });
 });

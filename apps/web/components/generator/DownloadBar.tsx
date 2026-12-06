@@ -14,6 +14,7 @@ import { track } from '@/lib/analytics.ts';
 import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
 import { saveFile } from '@/lib/generator/download.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
+import { captionOf } from '@/lib/generator/subject.ts';
 
 type Format = QrFileFormat;
 
@@ -66,7 +67,7 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
     setState({ format, status: 'busy' });
     try {
       const size = design.pngSize;
-      const options = { ...svgOptionsOf(design), size, label };
+      const options = { ...svgOptionsOf(design, captionOf(current)), size, label };
       let blob: Blob;
       if (format === 'pdf' || format === 'eps') {
         const bytes = await printFile(format, current.matrix, options);

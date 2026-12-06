@@ -5,7 +5,7 @@
  * its RSC payload into inline <script> tags: script-src keeps 'unsafe-inline' for those. Everything
  * else is locked down: scripts only from our origin (plus the analytics scripts when configured), no
  * plugins, no <base> injection, no framing, forms only to ourselves, and network requests only to
- * our own origins. no WebAssembly, workers or media, and
+ * our own origins. No WebAssembly or media, workers only from our origin (offline mode), and
  * 'unsafe-eval' only for the development server.
  */
 export interface SecurityOptions {
@@ -61,7 +61,8 @@ export function contentSecurityPolicy({
     'img-src': ["'self'", 'blob:', 'data:', ...images],
     'font-src': ["'self'"],
     'connect-src': ["'self'", ...new Set(connect)],
-    'worker-src': ["'none'"],
+    // The offline worker (/sw.js) only.
+    'worker-src': ["'self'"],
     'manifest-src': ["'self'"],
     'media-src': ["'none'"],
     'object-src': ["'none'"],

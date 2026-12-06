@@ -20,6 +20,13 @@ const DYNAMIC_PREFIXES = [
   'generator.vcard.',
   'generator.wifi.security',
   'generator.customize.presets.',
+  'generator.customize.templates.',
+  'home.tools.',
+  'contact.topics.',
+  'generator.print.kits.',
+  'generator.health.verdict.',
+  'generator.health.trials.',
+  'generator.print.about.',
   'generator.customize.contrast.',
   'generator.customize.logo.errors.',
   'generator.customize.logo.icon.',
@@ -37,6 +44,7 @@ const DYNAMIC_PREFIXES = [
   'home.faq.q',
   'home.faq.a',
   'reader.tool.kinds.',
+  'reader.tool.safety.',
   'reader.tool.durability.',
 ];
 

@@ -100,10 +100,20 @@ test('the contact page offers email and GitHub, in every language', async ({ pag
     'href',
     'mailto:contact@qrevermore.com',
   );
-  await expect(page.getByRole('link', { name: 'Open an issue on GitHub' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Email about a scan problem' })).toHaveAttribute(
     'href',
-    'https://github.com/ibrahim-ih/qrevermore/issues',
+    'mailto:contact@qrevermore.com?subject=A%20QR%20code%20that%20won%E2%80%99t%20scan',
   );
+  await expect(page.getByRole('link', { name: 'Report a bug' })).toHaveAttribute(
+    'href',
+    'https://github.com/ibrahim-ih/qrevermore/issues/new?template=bug.yml',
+  );
+  await expect(page.getByRole('link', { name: 'Report privately' })).toHaveAttribute(
+    'href',
+    'https://github.com/ibrahim-ih/qrevermore/security/advisories/new',
+  );
+  await page.getByRole('link', { name: 'QR code reader' }).last().click();
+  await expect(page).toHaveURL(/\/qr-code-reader$/);
   await page.goto('/ar/contact');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('اتصل بنا');
 });
@@ -125,4 +135,18 @@ test('guides answer first, link to each other and to the generator', async ({ pa
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('<loc>http://localhost:3000/ar/guides/static-vs-dynamic</loc>');
   expect((await request.get('/guides/nope')).status()).toBe(404);
+});
+
+test('the home page links to the other tools, and the new guides answer first', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'bulk QR code generator' }).click();
+  await expect(page).toHaveURL(/\/batch$/);
+  await page.goto('/fr/guides/qr-code-not-working');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Pourquoi mon QR code ne fonctionne plus ?',
+  );
+  await page.goto('/guides');
+  await expect(page.getByRole('link', { name: 'How do I add a logo to a QR code?' })).toBeVisible();
 });

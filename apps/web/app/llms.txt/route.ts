@@ -18,7 +18,17 @@ export function GET() {
     `> ${BRAND.tagline} Free, no sign-up, and what you type never leaves your device.`,
     '',
     '## Tool',
-    link(BRAND.name, '/', 'the QR code generator, on the home page'),
+    link(
+      BRAND.name,
+      '/',
+      'the QR code generator, on the home page: templates, logo, frame, print kits (Wi-Fi card, table tent, business card, A4 sheet) and a robustness test',
+    ),
+    link(
+      'QR code reader',
+      '/qr-code-reader',
+      'reads a code, says whether it can expire and warns about phishing links',
+    ),
+    link('Bulk QR code generator', '/batch', 'a CSV file or a list to a ZIP of up to 500 codes'),
     '',
     '## QR codes by type',
     ...CONTENT_TYPES.map((type) => {

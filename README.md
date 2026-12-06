@@ -2,16 +2,54 @@
 
 **Beautiful QR codes that work forever. Free, private, no sign-up.**
 
+[![CI](https://github.com/ibrahim-ih/qrevermore/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ibrahim-ih/qrevermore/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![Site](https://img.shields.io/badge/site-qrevermore.com-047857.svg)](https://qrevermore.com)
+
 QRevermore is a free QR code generator that runs entirely in the browser. Codes are static: the
 content lives inside the code itself, so they keep working forever, with no redirect, no expiry
 and no account. Nothing you type or upload (links, Wi-Fi passwords, contact cards, logos) leaves
 your device.
 
-Site: [qrevermore.com](https://qrevermore.com) (not live yet). Available in English, French,
-Spanish, German, Portuguese and Arabic.
+**[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese
+and Arabic.
 
-> Status: in development. The QR generator is being built; the page still shows a placeholder
-> tool.
+![The generator: a link with the restaurant template, its frame and the text under the code](docs/screenshots/generator.webp)
+
+## Features
+
+- **13 content types**: link, text, Wi-Fi, contact card (vCard), email, SMS, phone, WhatsApp,
+  location, calendar event, social profiles, Google review and SEPA payment (EPC "GiroCode"),
+  each with its own page.
+- **Design**: colors and gradients, dot and corner shapes (rounded, dots, diamonds, bars,
+  leaf…), a logo or an icon, a frame with a call to action, a line of text under the code,
+  8 trade templates (restaurant, café, hotel, shop, event, real estate, salon, reviews) and
+  styles saved on the device. Every design is checked: the preview tells you if it scans.
+- **Downloads**: PNG, SVG, PDF and EPS, vector and print-ready, made on the device.
+- **Print kits**: Wi-Fi card, table tent, business card and an A4 sheet of codes with cut lines,
+  with print size guidance (width in cm, scanning distance, pixels at 300 DPI).
+- **Bulk generator**: a CSV file (or a pasted list) to a ZIP of up to 500 codes.
+- **Robustness test**: a simulated field test (far away, blurred, dim light, damaged), and a
+  one-click removal of tracking parameters for a smaller, sturdier code.
+- **QR code reader**: reads a photo, a screenshot or the camera, tells you what the code holds,
+  warns about dynamic QR services that can stop working and about links that look like phishing.
+- **Works offline** once visited (service worker), with no account and no tracking without
+  consent.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/print-kit.webp" alt="Print kit dialog: a table tent with its preview and print size guidance"></td>
+    <td width="50%"><img src="docs/screenshots/reader.webp" alt="The QR code reader warning about a link that imitates PayPal"></td>
+  </tr>
+  <tr>
+    <td align="center">Print kits with size guidance</td>
+    <td align="center">Reader with a phishing warning</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile.webp" width="300" alt="The Wi-Fi QR code page on a phone, in dark mode">
+</p>
 
 ## Stack
 
@@ -74,7 +112,7 @@ packages/
   types/      shared API types and error codes
   config/     tsconfig and ESLint presets
 docker/       API image, local compose stack and smoke test
-docs/         deployment and new-project checklist
+docs/         deployment, security notes and README screenshots
 ```
 
 ## Conventions
@@ -91,6 +129,12 @@ docs/         deployment and new-project checklist
   `i18n:check` can find unused keys.
 - **Install scripts**: pnpm only runs the build scripts of packages listed under `allowBuilds` in
   `pnpm-workspace.yaml`.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). Security issues: please follow [SECURITY.md](SECURITY.md)
+and report them privately. Questions: [qrevermore.com/contact](https://qrevermore.com/contact).
 
 ## License
 

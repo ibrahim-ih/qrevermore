@@ -1,13 +1,14 @@
 {
   "name": "@qrevermore/qr",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "QR code engine: payload builders, matrix encoding, SVG rendering, PNG, PDF and EPS export.",
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./print": "./src/print.ts"
+    "./print": "./src/print.ts",
+    "./kits": "./src/kits.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

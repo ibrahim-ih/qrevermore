@@ -6,11 +6,13 @@ import {
   CameraOff,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
   ImageUp,
   Loader2,
   QrCode,
+  ShieldAlert,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -298,15 +300,48 @@ export function QrReader() {
               )}
             </div>
 
+            {result.safety.level !== 'ok' && (
+              <div
+                role="alert"
+                data-testid="reader-safety"
+                data-level={result.safety.level}
+                className={`flex items-start gap-3 rounded-(--radius-input) p-4 ${
+                  result.safety.level === 'danger'
+                    ? 'bg-red-50 text-red-950 dark:bg-red-950/40 dark:text-red-100'
+                    : 'bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100'
+                }`}
+              >
+                <ShieldAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <div className="flex flex-col gap-1">
+                  <p className="font-semibold">{t(`reader.tool.safety.${result.safety.level}`)}</p>
+                  <ul className="flex list-disc flex-col gap-1 ps-5 text-sm">
+                    {result.safety.signs.map((sign) => (
+                      <li key={sign}>
+                        {t(`reader.tool.safety.signs.${sign}`, {
+                          brand: result.safety.brand ?? '',
+                        })}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs">{t('reader.tool.safety.note')}</p>
+                </div>
+              </div>
+            )}
+
             <div
               className={`flex items-start gap-3 rounded-(--radius-input) p-4 ${
                 warn
                   ? 'bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100'
-                  : 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100'
+                  : result.safety.level !== 'ok'
+                    ? // Lasting doesn't make it safe: no reassuring green next to a phishing sign.
+                      'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+                    : 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100'
               }`}
             >
               {warn ? (
                 <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              ) : result.safety.level !== 'ok' ? (
+                <Clock className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
               ) : (
                 <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
               )}
@@ -363,7 +398,8 @@ export function QrReader() {
                   </button>
                 </div>
               </form>
-            ) : (
+            ) : result.safety.level === 'danger' ? null : (
+              // No copy offered of a link that looks like phishing.
               <a href={generatorLink(locale, result)} className={`${primaryClass} self-start`}>
                 {t('reader.tool.makeCopy')}
               </a>

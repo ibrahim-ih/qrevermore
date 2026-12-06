@@ -41,6 +41,9 @@ export async function Footer() {
         <Link href="/qr-code-reader" className={linkClass}>
           {t('footer.reader')}
         </Link>
+        <Link href="/batch" className={linkClass}>
+          {t('footer.batch')}
+        </Link>
         <Link href="/guides" className={linkClass}>
           {t('footer.guides')}
         </Link>

@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ibrahim-ih/qrevermore/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
+  - name: A QR code that won't scan, or another question
+    url: https://qrevermore.com/contact
+    about: Write to us by email from the contact page.

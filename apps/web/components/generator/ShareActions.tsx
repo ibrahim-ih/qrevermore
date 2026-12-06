@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
+import { captionOf } from '@/lib/generator/subject.ts';
 import { copyPng, sharePng, useShareSupport } from '@/lib/generator/share.ts';
 
 type Action = 'copy' | 'share' | 'link';
@@ -35,7 +36,11 @@ export function ShareActions({ result, latest, link }: ShareActionsProps) {
   function png() {
     const { result: current, label, design } = latest();
     if (current.status !== 'ready') return null;
-    const svg = renderSvg(current.matrix, { ...svgOptionsOf(design), size: design.pngSize, label });
+    const svg = renderSvg(current.matrix, {
+      ...svgOptionsOf(design, captionOf(current)),
+      size: design.pngSize,
+      label,
+    });
     return { blob: svgToPng(svg, design.pngSize), name: qrFileName(current.content, 'png'), label };
   }
 

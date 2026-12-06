@@ -32,7 +32,8 @@
     "contact": "Contacto",
     "guides": "Guías",
     "cookies": "Configurar cookies",
-    "reader": "Lector de QR"
+    "reader": "Lector de QR",
+    "batch": "Generación masiva"
   },
   "home": {
     "hero": {
@@ -63,6 +64,13 @@
       "forever": "Códigos estáticos que nunca caducan: sin redirección ni pruebas que apaguen tus códigos impresos.",
       "private": "Privado por diseño: tus enlaces, contraseñas wifi y contactos nunca salen de tu dispositivo.",
       "checked": "Comprobado antes de descargar: cada código se lee de nuevo, con un arreglo de un clic si un diseño podría no escanearse."
+    },
+    "tools": {
+      "title": "Más herramientas gratis",
+      "batch": "¿Muchos códigos a la vez? El <link>generador masivo de códigos QR</link> convierte un CSV o una lista en un ZIP de hasta 500 códigos.",
+      "reader": "¿Dudas sobre un código que encontraste? El <link>lector de códigos QR</link> muestra qué contiene, si puede caducar, y avisa de enlaces de phishing.",
+      "print": "Los kits de impresión colocan tu código en una tarjeta Wi-Fi, un expositor de mesa, una tarjeta de visita o una hoja A4, al tamaño adecuado.",
+      "offline": "Tras una primera visita, el generador, el lector y la herramienta masiva funcionan sin conexión."
     }
   },
   "generator": {
@@ -249,12 +257,16 @@
           "square": "Cuadrados",
           "rounded": "Redondeados",
           "dots": "Círculos",
-          "classy": "Elegantes"
+          "classy": "Elegantes",
+          "diamond": "Rombos",
+          "vertical": "Barras verticales",
+          "horizontal": "Barras horizontales"
         },
         "eyeStyle": {
           "square": "Cuadradas",
           "rounded": "Redondeadas",
-          "circle": "Circulares"
+          "circle": "Circulares",
+          "leaf": "Hoja"
         }
       },
       "advanced": {
@@ -287,8 +299,37 @@
           "call": "Escanea para llamarnos",
           "follow": "Escanea para seguirnos",
           "review": "Escanea para dejar una reseña",
-          "pay": "Escanea para pagar"
+          "pay": "Escanea para pagar",
+          "shop": "Escanea para comprar",
+          "listing": "Escanea para ver el anuncio",
+          "book": "Escanea para reservar"
         }
+      },
+      "templates": {
+        "title": "Plantillas",
+        "hint": "Un estilo y una llamada a la acción para tu negocio, en un clic.",
+        "restaurant": "Restaurante",
+        "cafe": "Cafetería",
+        "hotel": "Hotel",
+        "shop": "Tienda",
+        "event": "Evento",
+        "realEstate": "Inmobiliaria",
+        "salon": "Salón",
+        "reviews": "Reseñas"
+      },
+      "saved": {
+        "title": "Mis estilos",
+        "name": "Estilo {number}",
+        "remove": "Eliminar {name}",
+        "save": "Guardar este estilo",
+        "failed": "Tu navegador no permitió guardar el estilo (modo privado o almacenamiento lleno).",
+        "hint": "Se guardan solo en este dispositivo, hasta {max} estilos."
+      },
+      "caption": {
+        "title": "Texto bajo el código",
+        "enable": "Mostrar una línea de texto bajo el código",
+        "text": "Texto",
+        "hint": "Si lo dejas vacío, muestra lo que abre el código, para quien no pueda escanearlo."
       }
     },
     "scan": {
@@ -383,6 +424,60 @@
       "hint": "Tus 10 últimas descargas, guardadas solo en este dispositivo.",
       "restore": "Volver a abrir: {label}",
       "clear": "Borrar el historial"
+    },
+    "print": {
+      "open": "Kit para imprimir",
+      "title": "Kit para imprimir",
+      "close": "Cerrar",
+      "kit": "Diseño",
+      "headline": "Texto grande",
+      "subline": "Texto pequeño (opcional)",
+      "defaultHeadline": "Escanéame",
+      "showPassword": "Imprimir la contraseña",
+      "sheetSize": "Tamaño de cada código",
+      "sheetSizeValue": "{cm, number} cm de ancho",
+      "guideTitle": "Tamaño de impresión",
+      "guide": "El código se imprime a {cm, number} cm de ancho: se escanea desde unos {meters, number} m. Un PNG de este tamaño necesita {pixels, number} px a 300 DPI.",
+      "tooSmall": "Cada punto mide solo {mm, number} mm: puede salir borroso al imprimir. Elige un tamaño mayor o menos contenido.",
+      "download": "Descargar PDF",
+      "error": "No se pudo crear el PDF. Inténtalo de nuevo.",
+      "local": "PDF vectorial creado en tu dispositivo: imprime al 100 % (tamaño real).",
+      "preview": "Vista previa: {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Escanea para conectarte",
+      "network": "Red",
+      "password": "Contraseña",
+      "kits": {
+        "wifi-card": "Tarjeta Wi-Fi",
+        "table-tent": "Tarjeta de mesa",
+        "business-card": "Tarjeta de visita",
+        "sheet": "Hoja A4"
+      },
+      "about": {
+        "wifi-card": "Una tarjeta A6 para la nevera o la recepción, con el nombre de la red y la contraseña bajo el código.",
+        "table-tent": "Una hoja A4 apaisada: dóblala por la mitad y se sostiene sobre la mesa, legible por ambos lados.",
+        "business-card": "Una tarjeta de 85 × 55 mm con tu nombre y tus datos junto al código, lista para la imprenta.",
+        "sheet": "Una página A4 llena del mismo código, con líneas discontinuas para recortar."
+      }
+    },
+    "health": {
+      "run": "Probar la robustez",
+      "tracking": "Tu enlace tiene parámetros de seguimiento: sin ellos es {count, plural, one {# carácter} other {# caracteres}} más corto, así el código es más simple y se escanea mejor.",
+      "removeTracking": "Quitar los parámetros de seguimiento",
+      "verdict": {
+        "strong": "Robusto: se leyó en todas las pruebas.",
+        "good": "Bueno: se leyó en 3 de 4 pruebas.",
+        "fragile": "Frágil: falló varias pruebas."
+      },
+      "trials": {
+        "small": "De lejos",
+        "blur": "Borroso",
+        "dim": "Poca luz",
+        "damage": "Dañado"
+      },
+      "passed": "superada",
+      "failed": "fallida",
+      "advice": "Para hacerlo más resistente: sube la corrección de errores, usa puntos más oscuros, un logo más pequeño, más margen o un enlace más corto."
     }
   },
   "cloud": {
@@ -414,16 +509,45 @@
   },
   "contact": {
     "title": "Contacto",
-    "description": "¿Una pregunta, una idea o un código QR que no funciona? Escríbenos por correo o informa de un error en GitHub. Respondemos a todos los mensajes.",
+    "description": "¿Preguntas, ideas o un código QR que no se escanea? Escríbenos por correo o en GitHub: leemos todos los mensajes.",
     "h1": "Contacto",
-    "intro": "¿Una pregunta, una idea o un código QR que no se escanea? Leemos todos los mensajes y respondemos lo antes posible.",
-    "emailTitle": "Por correo",
-    "emailText": "Escríbenos a {email}. Cuéntanos qué has probado y, si es un problema de escaneo, qué móvil usaste.",
-    "emailButton": "Escribir un correo",
-    "issuesTitle": "Errores e ideas",
-    "issuesText": "{name} es de código abierto. Puedes informar de un error o proponer una función públicamente en GitHub.",
-    "issuesButton": "Abrir una issue en GitHub",
-    "privacy": "Tu correo solo se usa para responderte y nunca se comparte. No envíes el contenido de tus códigos QR si es privado: nunca necesitamos tu contraseña wifi."
+    "intro": "¿Una pregunta, una idea o un código QR que no se escanea? Aquí no hay formulario: escríbenos por correo o en GitHub, como prefieras. Leemos todos los mensajes.",
+    "topicsTitle": "¿Cómo podemos ayudarte?",
+    "topics": {
+      "scan": {
+        "title": "Un código que no se escanea",
+        "text": "Dinos qué teléfono y aplicación usaste, el tamaño impreso y, si puedes, adjunta una foto del código.",
+        "button": "Escribir sobre un problema de escaneo",
+        "subject": "Un código QR que no se escanea"
+      },
+      "bug": {
+        "title": "Un error en el sitio",
+        "text": "¿Algo no funciona? Repórtalo públicamente en GitHub, donde podrás seguir la corrección.",
+        "button": "Reportar un error"
+      },
+      "idea": {
+        "title": "Una idea o una función",
+        "text": "¿Te falta un tipo de contenido, una plantilla o un formato? Propónlo en GitHub: otros podrán apoyarlo.",
+        "button": "Proponer una función"
+      },
+      "security": {
+        "title": "Un problema de seguridad",
+        "text": "¿Encontraste una vulnerabilidad? Repórtala en privado mediante los avisos de seguridad de GitHub, no en una incidencia pública.",
+        "button": "Reportar en privado"
+      },
+      "other": {
+        "title": "Otra cosa",
+        "text": "Prensa, colaboraciones, una traducción que corregir o simplemente un agradecimiento: escribe a {email}.",
+        "button": "Escribir un correo"
+      }
+    },
+    "beforeTitle": "Antes de escribir",
+    "before": {
+      "reader": "Para ver qué contiene un código, o si puede dejar de funcionar, ábrelo en el <link>lector de códigos QR</link>.",
+      "print": "¿Demasiado pequeño para escanearlo de lejos? Mira <link>a qué tamaño imprimir un código QR</link>.",
+      "expire": "Nuestros códigos nunca caducan: <link>por qué los códigos estáticos siguen funcionando</link>."
+    },
+    "privacy": "Tu correo solo se usa para responderte y nunca se comparte. No envíes el contenido de tus códigos QR si es privado: nunca necesitamos tu contraseña Wi-Fi."
   },
   "consent": {
     "message": "{name} usa cookies de Google Analytics, solo si las aceptas, para saber qué páginas y funciones son útiles. Tus códigos QR, enlaces y contraseñas Wi-Fi nunca se envían.",
@@ -481,7 +605,48 @@
           "title": "Este código funciona para siempre",
           "text": "Todo está guardado en el propio código: sin enlace, sin servicio, nada que pueda caducar."
         }
+      },
+      "safety": {
+        "danger": "Cuidado: este enlace parece phishing",
+        "caution": "Revisa este enlace antes de abrirlo",
+        "note": "Comprobado en tu dispositivo con reglas simples: ninguna comprobación garantiza que un enlace sea seguro. Nunca escribas una contraseña en una página abierta desde un código QR inesperado.",
+        "signs": {
+          "scheme": "Ejecuta un script o abre un archivo en lugar de una página web.",
+          "userinfo": "La dirección oculta su destino real tras una «@».",
+          "ip": "Apunta a una dirección numérica (IP) en lugar de un nombre de sitio.",
+          "punycode": "Su nombre usa letras de otros alfabetos, que pueden imitar un sitio conocido.",
+          "brand": "Menciona {brand}, pero no es la web oficial de {brand}.",
+          "lookalike": "Su nombre está a una letra de {brand}: una imitación clásica.",
+          "insecure": "La conexión no está cifrada (http).",
+          "tld": "Su terminación de dominio se usa a menudo para sitios desechables.",
+          "subdomains": "Tiene muchos subdominios anidados, lo que puede ocultar el sitio real."
+        }
       }
     }
+  },
+  "batch": {
+    "tool": {
+      "label": "Generador de códigos QR masivo",
+      "list": "Enlaces o CSV, un código por fila",
+      "hint": "Pega enlaces o texto, uno por línea, o un CSV con las columnas url, nombre y etiqueta. Hasta {max} filas.",
+      "file": "Abrir un archivo CSV",
+      "example": "Cargar un ejemplo",
+      "fileTooBig": "Este archivo es demasiado grande: una lista de enlaces pesa mucho menos de 2 MB.",
+      "style": "Estilo",
+      "presets": "Nuestros estilos",
+      "format": "Formato",
+      "caption": "Texto bajo cada código (la columna etiqueta, o el enlace)",
+      "summary": "{count, plural, =0 {Aún no hay códigos listos.} one {# código listo.} other {# códigos listos.}}",
+      "skipped": "{count, plural, one {Se omitió # fila} other {Se omitieron # filas}}: {max} como máximo.",
+      "rowError": "Línea {line}: {reason}",
+      "moreErrors": "…y {count} más.",
+      "previews": "Primeros códigos",
+      "download": "{count, plural, =0 {Descargar ZIP} one {Descargar ZIP (# código)} other {Descargar ZIP (# códigos)}}",
+      "progress": "Creando códigos: {done} / {total}",
+      "local": "Creado en tu dispositivo: no se sube nada."
+    }
+  },
+  "offline": {
+    "banner": "Estás sin conexión. El generador, el lector y la herramienta masiva siguen funcionando en este dispositivo."
   }
 }

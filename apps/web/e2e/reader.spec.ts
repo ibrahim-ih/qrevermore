@@ -52,6 +52,15 @@ test('a plain link is safe, and a copy opens in the generator', async ({ page })
   );
 });
 
+test('a link that imitates a brand is flagged as phishing', async ({ page }) => {
+  const png = await codePng(page, 'https://paypal.secure-login.top/verify');
+  await read(page, '/qr-code-reader', png);
+  const safety = page.getByTestId('reader-safety');
+  await expect(safety).toHaveAttribute('data-level', 'danger');
+  await expect(safety).toContainText('paypal');
+  await expect(page.getByRole('link', { name: 'Make a static copy of this code' })).toHaveCount(0);
+});
+
 test('an image without a code says so', async ({ page }) => {
   await page.goto('/ar/qr-code-reader');
   const blank = await page.evaluate(async () => {

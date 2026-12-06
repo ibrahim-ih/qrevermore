@@ -7,6 +7,7 @@ import {
   type ErrorCorrection,
   GRADIENT_ANGLES,
   GRADIENT_TYPES,
+  MAX_CAPTION,
   type GradientAngle,
   type GradientType,
   MAX_QUIET_ZONE,
@@ -29,11 +30,12 @@ import {
   errorCorrectionOf,
 } from '@/lib/generator/design.ts';
 
-import { Field, inputClass } from '../forms/Field.tsx';
+import { Field, inputClass, TextField } from '../forms/Field.tsx';
 import { ChoiceGroup } from './ChoiceGroup.tsx';
 import { ColorField } from './ColorField.tsx';
 import { FrameField } from './FrameField.tsx';
 import { LogoField } from './LogoField.tsx';
+import { SavedStyles, TemplateGallery } from './StyleLibrary.tsx';
 
 /** One small code drawn in every preset for the gallery. */
 const SAMPLE = encodeMatrix('https://qrevermore.com');
@@ -69,13 +71,21 @@ interface CustomizePanelProps {
   type: QrContentType;
   onChange: (patch: DesignPatch) => void;
   onPreset: (id: string) => void;
+  /** What an empty caption shows: the link, the network name… */
+  autoCaption: string;
 }
 
 /**
  * Design options: presets, colors, logo, shapes, advanced settings. Loaded when the panel is
  * first opened, so it stays out of the landing page's JavaScript.
  */
-export default function CustomizePanel({ design, type, onChange, onPreset }: CustomizePanelProps) {
+export default function CustomizePanel({
+  design,
+  type,
+  onChange,
+  onPreset,
+  autoCaption,
+}: CustomizePanelProps) {
   const t = useTranslations();
   // The weakest of the dots' colors (both ends of a gradient) is the one that counts.
   const contrast = dotColorsOf(design)
@@ -114,6 +124,17 @@ export default function CustomizePanel({ design, type, onChange, onPreset }: Cus
             {t('generator.customize.presets.custom')}
           </p>
         )}
+      </Section>
+
+      <Section title={t('generator.customize.templates.title')}>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {t('generator.customize.templates.hint')}
+        </p>
+        <TemplateGallery onChange={onChange} />
+      </Section>
+
+      <Section title={t('generator.customize.saved.title')}>
+        <SavedStyles design={design} onChange={onChange} />
       </Section>
 
       <Section title={t('generator.customize.colors.title')}>
@@ -241,6 +262,28 @@ export default function CustomizePanel({ design, type, onChange, onPreset }: Cus
 
       <Section title={t('generator.customize.frame.title')}>
         <FrameField design={design} type={type} onChange={onChange} />
+      </Section>
+
+      <Section title={t('generator.customize.caption.title')}>
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={design.caption !== null}
+            onChange={(event) => onChange({ caption: event.target.checked ? { text: '' } : null })}
+            className="size-5 accent-accent"
+          />
+          {t('generator.customize.caption.enable')}
+        </label>
+        {design.caption && (
+          <TextField
+            label={t('generator.customize.caption.text')}
+            hint={t('generator.customize.caption.hint')}
+            value={design.caption.text}
+            placeholder={autoCaption}
+            onValue={(text) => onChange({ caption: { text } })}
+            maxLength={MAX_CAPTION}
+          />
+        )}
       </Section>
 
       <Section title={t('generator.customize.shape.title')}>

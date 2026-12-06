@@ -165,5 +165,133 @@ export const es: GuidesContent = {
       ],
       cta: { type: 'wifi', label: 'Crear un código QR de wifi' },
     },
+    'qr-code-not-working': {
+      title: '¿Por qué mi código QR dejó de funcionar?',
+      description:
+        'Un código QR que deja de funcionar solía ser dinámico: su servicio cortó la redirección. Cómo comprobar el tuyo y cambiarlo por uno que nunca caduca.',
+      h1: '¿Por qué mi código QR dejó de funcionar?',
+      intro:
+        'Lo más habitual es que el código fuera dinámico: pasaba por un servicio de códigos QR que redirigía a tu página, y la redirección se cortó al terminar la prueba o la suscripción. Un código estático contiene el enlace en sí: nadie puede apagarlo.',
+      sections: [
+        {
+          title: '¿Mi código era dinámico?',
+          paragraphs: [
+            'Escanéalo, o abre una foto en un lector de códigos QR, y mira la dirección antes de abrirla. Si empieza por el dominio de un servicio de QR o de un acortador en lugar del de tu web, cada escaneo depende de ese servicio.',
+          ],
+          list: [
+            'Un código dinámico muestra una dirección corta en el dominio de otro.',
+            'Un código estático muestra tu propia dirección, o directamente la red Wi-Fi, el contacto o el texto.',
+          ],
+        },
+        {
+          title: '¿Qué más puede impedir que funcione?',
+          paragraphs: [
+            'Si la dirección es correcta, el problema está en la página o en la impresión.',
+          ],
+          list: [
+            'La página se movió o se borró: el código sigue abriendo la dirección antigua.',
+            'El código es demasiado pequeño para la distancia de escaneo.',
+            'Poco contraste, un margen recortado o un logo que tapa demasiado.',
+          ],
+        },
+        {
+          title: '¿Cómo lo arreglo sin reimprimir todo?',
+          paragraphs: [
+            'Si aún controlas la dirección del código, redirígela a la página correcta. Si el código pasa por un servicio que ya no pagas, no se puede cambiar: crea un código estático con la dirección final y sustituye las impresiones, empezando por las más escaneadas.',
+          ],
+        },
+        {
+          title: '¿Cómo me aseguro de que el nuevo dure?',
+          paragraphs: [
+            'Hazlo estático, hacia una dirección tuya, y pruébalo antes de imprimir: QRevermore lee cada código en tu dispositivo y puede simular un escaneo de lejos, borroso o dañado.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Crear un código estático de reemplazo',
+      },
+    },
+    'restaurant-menu-qr-code': {
+      title: 'Código QR para el menú de un restaurante',
+      description:
+        'Publica tu menú, crea un código QR gratis que nunca caduca, imprímelo en un expositor de mesa y pruébalo. Paso a paso, con tamaños y consejos.',
+      h1: '¿Cómo hago un código QR para el menú de mi restaurante?',
+      intro:
+        'Publica el menú (una página de tu web o un PDF que alojes), crea un código QR estático con su dirección, imprímelo en un expositor de mesa de al menos 3 cm y escanéalo una vez desde una silla antes de imprimir el resto.',
+      sections: [
+        {
+          title: '¿Dónde debe estar el menú?',
+          paragraphs: [
+            'En una dirección que controles: una página de tu web o un PDF en tu propio almacenamiento con un enlace estable. Así puedes cambiar el menú sin tocar el código, que funciona mientras exista la dirección.',
+          ],
+        },
+        {
+          title: '¿Cómo debe verse el código?',
+          paragraphs: [
+            'Puntos oscuros sobre fondo claro, tus colores en el marco y una llamada a la acción como «Escanea para ver el menú». La plantilla Restaurante de QRevermore lo hace en un clic, y el texto bajo el código muestra la dirección para quien no pueda escanear.',
+          ],
+        },
+        {
+          title: '¿De qué tamaño imprimirlo?',
+          paragraphs: [
+            'Una mesa se escanea a 30–50 cm, así que el código necesita 3 a 5 cm. Un expositor doblado lo muestra a ambos lados de la mesa; una pegatina de escaparate leída desde la calle necesita 15 cm o más.',
+          ],
+          list: [
+            'Expositor o carta: 3–5 cm.',
+            'Mostrador o cartel de pared: 10 cm.',
+            'Escaparate: 15–30 cm.',
+          ],
+        },
+        {
+          title: '¿Qué compruebo antes de imprimir?',
+          paragraphs: [
+            'Escanea una prueba con dos teléfonos distintos, con la luz del restaurante. La sala oscura es la trampa habitual: mantén un buen contraste y evita plastificados brillantes, que reflejan.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Crear un QR para el menú',
+      },
+    },
+    'qr-code-with-logo': {
+      title: 'Cómo hacer un código QR con logo',
+      description:
+        'Añade un logo a un código QR sin romperlo: menos del 30 % del ancho, corrección de errores alta, un fondo claro y una prueba. Gratis y privado.',
+      h1: '¿Cómo añado un logo a un código QR?',
+      intro:
+        'Mantén el logo por debajo del 30 % del ancho del código, sube la corrección de errores a H, pon un fondo claro detrás y comprueba que sigue escaneándose. QRevermore ajusta la corrección y hace la comprobación por ti.',
+      sections: [
+        {
+          title: '¿Por qué un QR puede perder puntos y seguir funcionando?',
+          paragraphs: [
+            'Los códigos QR llevan datos redundantes, la corrección de errores. En el nivel H puede faltar hasta un 30 % del código y el lector reconstruye el contenido. El logo usa parte de ese margen, por eso debe ser pequeño.',
+          ],
+        },
+        {
+          title: '¿Dónde va el logo?',
+          paragraphs: [
+            'En el centro. Nunca tapes los tres cuadrados grandes de las esquinas, que el lector usa para encontrar el código, y deja vacío el margen alrededor.',
+          ],
+        },
+        {
+          title: '¿Qué archivo de logo funciona mejor?',
+          paragraphs: [
+            'Una versión cuadrada, simple y legible en pequeño: un símbolo o iniciales mejor que el nombre completo. Un SVG o un PNG con fondo transparente da el resultado más nítido al imprimir.',
+          ],
+        },
+        {
+          title: '¿Cómo sé que sigue escaneándose?',
+          paragraphs: [
+            'Pruébalo antes de imprimir. QRevermore lee el código en tu dispositivo tras cada cambio, y su prueba de robustez simula un escaneo de lejos, borroso, con poca luz o dañado. Si le cuesta, reduce el logo o acorta el contenido.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Añadir un logo a un código QR',
+      },
+    },
   },
 };

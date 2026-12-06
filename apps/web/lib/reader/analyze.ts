@@ -1,3 +1,5 @@
+import { checkLink, type Safety } from './safety.ts';
+
 /**
  * Domains that dynamic QR code services redirect through. A code that points to one of them
  * works only while its owner's account is active: when a subscription or trial ends, the
@@ -103,6 +105,8 @@ export type Durability =
 
 export interface ReadResult {
   text: string;
+  /** Phishing signs in the link (or a script link), checked on the device. */
+  safety: Safety;
   kind: ReadKind;
   /** The link, when the code holds one (normalized with https:// if it had no scheme). */
   url: string | null;
@@ -157,8 +161,15 @@ function kindOf(text: string): ReadKind {
  */
 export function analyze(text: string): ReadResult {
   const url = linkOf(text);
+  const safety = checkLink(text);
   if (!url)
-    return { text, kind: kindOf(text), url: null, durability: { status: 'self-contained' } };
+    return {
+      text,
+      safety,
+      kind: kindOf(text),
+      url: null,
+      durability: { status: 'self-contained' },
+    };
   const host = url.hostname.toLowerCase().replace(/^www\./, '');
   const dynamic = lookup(REDIRECTORS, host);
   const shortener = dynamic ? null : lookup(SHORTENERS, host);
@@ -167,5 +178,5 @@ export function analyze(text: string): ReadResult {
     : shortener
       ? { status: 'shortener', service: shortener, host }
       : { status: 'link', host };
-  return { text, kind: 'url', url: url.toString(), durability };
+  return { text, safety, kind: 'url', url: url.toString(), durability };
 }

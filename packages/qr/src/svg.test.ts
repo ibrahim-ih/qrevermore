@@ -204,3 +204,38 @@ describe('renderSvg two-part eyes', () => {
     expect(svg.match(/fill="#111111"/g)).toHaveLength(1);
   });
 });
+
+describe('renderSvg caption', () => {
+  it('adds a line of text under the code, in the dots color', () => {
+    const svg = renderSvg(matrix, { caption: '  qrevermore.com/menu \n', foreground: '#064e3b' });
+    expect(svg).toMatch(/viewBox="0 0 33 36\.3"/);
+    expect(svg).toContain('<rect width="33" height="36.3" fill="#ffffff"/>');
+    expect(svg).toMatch(/<text [^>]*fill="#064e3b"[^>]*>qrevermore\.com\/menu<\/text>/);
+  });
+
+  it('cuts a long caption and puts it inside the frame', () => {
+    const svg = renderSvg(matrix, { caption: 'x'.repeat(200), frame: { text: 'Scan' } });
+    expect(svg).toContain(`>${'x'.repeat(80)}<`);
+    expect(svg).not.toContain('x'.repeat(81));
+    expect(svg.match(/<text /g)).toHaveLength(2);
+  });
+
+  it('draws nothing for an empty caption', () => {
+    expect(renderSvg(matrix, { caption: '  ' })).toBe(renderSvg(matrix));
+  });
+});
+
+describe('renderSvg new shapes', () => {
+  it.each(['diamond', 'vertical', 'horizontal'] as const)('draws %s dots', (dotStyle) => {
+    const svg = renderSvg(matrix, { dotStyle });
+    expect(svg).toContain('shape-rendering="geometricPrecision"');
+    expect(svg).not.toBe(renderSvg(matrix, { dotStyle: 'rounded' }));
+  });
+
+  it('draws leaf eyes', () => {
+    const svg = renderSvg(matrix, { eyeStyle: 'leaf' });
+    expect(svg).toContain(
+      'M6.5 4h4.5v4.5a2.5 2.5 0 0 1 -2.5 2.5h-4.5v-4.5a2.5 2.5 0 0 1 2.5 -2.5z',
+    );
+  });
+});

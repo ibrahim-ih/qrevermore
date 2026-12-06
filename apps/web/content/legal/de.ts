@@ -33,7 +33,7 @@ const de: LegalContent = {
         heading: 'Cookies und Speicher in deinem Browser',
         body: [
           '{name} setzt ein Funktions-Cookie, NEXT_LOCALE, und nur, wenn du über die Sprachauswahl eine Sprache wählst; es merkt sich diese Wahl ein Jahr lang. Cookies von Google Analytics (_ga und _ga_…) werden nur gesetzt, wenn du sie im Banner bei deinem ersten Besuch akzeptierst, und gelten höchstens 13 Monate. Ablehnen ist so einfach wie Akzeptieren und ändert nichts am Tool. Deine Antwort wird sechs Monate in deinem Browser gespeichert, und du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Es gibt keine Werbe-Cookies.',
-          'Dein Browser speichert außerdem dein helles oder dunkles Design, nur auf deinem Gerät. Du kannst es jederzeit in den Browsereinstellungen löschen. Dort bleiben auch die 10 zuletzt heruntergeladenen Codes, damit du sie wieder öffnen kannst; sie verlassen nie dein Gerät, und die Schaltfläche „Verlauf löschen“ entfernt sie.',
+          'Dein Browser speichert außerdem dein helles oder dunkles Design, nur auf deinem Gerät. Du kannst es jederzeit in den Browsereinstellungen löschen. Dort bleiben auch die 10 zuletzt heruntergeladenen Codes, damit du sie wieder öffnen kannst; sie verlassen nie dein Gerät, und die Schaltfläche „Verlauf löschen“ entfernt sie. Auch die Stile, die du unter „Meine Stile“ speicherst, bleiben dort, und du kannst jeden einzeln entfernen.',
           'Wenn du einen Link zu einem Design kopierst, stehen Inhalt und Stil hinter dem # der Adresse. Browser senden diesen Teil nie an einen Server, und der Link lässt WLAN-Passwörter und Logos weg.',
         ],
       },

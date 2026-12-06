@@ -16,7 +16,10 @@ import {
   type RasterImage,
   renderEps,
   renderPdf,
+  renderScenePdf,
 } from './print.ts';
+import { businessCard, KIT_PAGES, mmToPt, tableTent, wifiCard } from './kits.ts';
+import { drawQr } from './svg.ts';
 
 /** What the browser gives, in Node: resvg for the logo pixels, a block of ink for text. */
 const env: PrintEnv = {
@@ -236,4 +239,39 @@ describe('helveticaBoldWidth', () => {
     expect(helveticaBoldWidth('Scan me')).toBeCloseTo(4.113);
     expect(helveticaBoldWidth('café')).toBeCloseTo(2.001);
   });
+});
+
+describe('printable kits rendered by Ghostscript', () => {
+  const code = drawQr(matrix, { foreground: '#064e3b', frame: { text: 'Scan me' } });
+  it.each([
+    [
+      'wifi-card',
+      wifiCard(
+        code,
+        { title: 'Wi-Fi', subtitle: 'Scan', lines: [{ label: 'Network', value: 'Café' }] },
+        '#047857',
+      ),
+    ],
+    ['table-tent', tableTent(code, { headline: 'Scan for the menu', subline: 'مرحبا' }, '#7c2d12')],
+    ['business-card', businessCard(code, { name: 'Sara', lines: ['Designer'] }, '#4c1d95')],
+  ] as const)(
+    'the %s scans',
+    async (kit, scene) => {
+      const pdf = await renderScenePdf(scene, mmToPt(KIT_PAGES[kit].width), kit, env);
+      expect(new TextDecoder().decode(pdf.subarray(0, 8))).toBe('%PDF-1.4');
+      const image = ghostscript(pdf, 'pdf');
+      if (!image) return; // Ghostscript is installed in CI only.
+      // The tent has the code twice: read the lower (upright) half on its own.
+      const top = kit === 'table-tent' ? Math.round((image.width * 210) / 297 / 2) : 0;
+      const pixels = new Uint8ClampedArray(
+        image.rgba.buffer,
+        image.rgba.byteOffset + top * image.width * 4,
+        (image.height - top) * image.width * 4,
+      );
+      expect(jsQR(pixels, image.width, image.height - top)?.data).toBe(
+        'https://qrevermore.com/menu',
+      );
+    },
+    30_000,
+  );
 });

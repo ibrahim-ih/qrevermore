@@ -32,7 +32,8 @@
     "contact": "Kontakt",
     "guides": "Ratgeber",
     "cookies": "Cookie-Einstellungen",
-    "reader": "QR-Code-Leser"
+    "reader": "QR-Code-Leser",
+    "batch": "Massenerstellung"
   },
   "home": {
     "hero": {
@@ -63,6 +64,13 @@
       "forever": "Statische Codes, die nie ablaufen: keine Weiterleitung, keine Testphase, die gedruckte Codes abschaltet.",
       "private": "Privat by Design: Ihre Links, WLAN-Passwörter und Kontakte verlassen nie Ihr Gerät.",
       "checked": "Vor dem Download geprüft: Jeder Code wird nachgelesen, mit einer Korrektur per Klick, falls ein Design nicht scannbar sein könnte."
+    },
+    "tools": {
+      "title": "Weitere kostenlose Tools",
+      "batch": "Viele Codes auf einmal? Der <link>Massen-QR-Code-Generator</link> macht aus einer CSV-Datei oder Liste ein ZIP mit bis zu 500 Codes.",
+      "reader": "Unsicher bei einem gefundenen Code? Der <link>QR-Code-Scanner</link> zeigt, was er enthält, ob er ablaufen kann, und warnt vor Phishing-Links.",
+      "print": "Druckvorlagen setzen Ihren Code auf eine WLAN-Karte, einen Tischaufsteller, eine Visitenkarte oder einen A4-Bogen, in der passenden Größe.",
+      "offline": "Nach dem ersten Besuch funktionieren Generator, Scanner und Massen-Tool auch offline."
     }
   },
   "generator": {
@@ -249,12 +257,16 @@
           "square": "Eckig",
           "rounded": "Abgerundet",
           "dots": "Rund",
-          "classy": "Elegant"
+          "classy": "Elegant",
+          "diamond": "Rauten",
+          "vertical": "Senkrechte Balken",
+          "horizontal": "Waagerechte Balken"
         },
         "eyeStyle": {
           "square": "Eckig",
           "rounded": "Abgerundet",
-          "circle": "Rund"
+          "circle": "Rund",
+          "leaf": "Blatt"
         }
       },
       "advanced": {
@@ -287,8 +299,37 @@
           "call": "Scannen, um uns anzurufen",
           "follow": "Scannen und folgen",
           "review": "Scannen und bewerten",
-          "pay": "Scannen und bezahlen"
+          "pay": "Scannen und bezahlen",
+          "shop": "Zum Shop scannen",
+          "listing": "Zum Exposé scannen",
+          "book": "Zum Buchen scannen"
         }
+      },
+      "templates": {
+        "title": "Vorlagen",
+        "hint": "Ein Look und ein Aufruf zum Handeln für Ihre Branche, mit einem Klick.",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hotel": "Hotel",
+        "shop": "Laden",
+        "event": "Veranstaltung",
+        "realEstate": "Immobilien",
+        "salon": "Salon",
+        "reviews": "Bewertungen"
+      },
+      "saved": {
+        "title": "Meine Stile",
+        "name": "Stil {number}",
+        "remove": "{name} entfernen",
+        "save": "Diesen Stil speichern",
+        "failed": "Ihr Browser hat das Speichern verhindert (privater Modus oder Speicher voll).",
+        "hint": "Nur auf diesem Gerät gespeichert, bis zu {max} Stile."
+      },
+      "caption": {
+        "title": "Text unter dem Code",
+        "enable": "Eine Textzeile unter dem Code anzeigen",
+        "text": "Text",
+        "hint": "Leer gelassen, zeigt er, was der Code öffnet, für alle, die ihn nicht scannen können."
       }
     },
     "scan": {
@@ -383,6 +424,60 @@
       "hint": "Ihre letzten 10 Downloads, nur auf diesem Gerät gespeichert.",
       "restore": "Wieder öffnen: {label}",
       "clear": "Verlauf löschen"
+    },
+    "print": {
+      "open": "Druckvorlage",
+      "title": "Druckvorlage",
+      "close": "Schließen",
+      "kit": "Layout",
+      "headline": "Großer Text",
+      "subline": "Kleiner Text (optional)",
+      "defaultHeadline": "Scan mich",
+      "showPassword": "Passwort mitdrucken",
+      "sheetSize": "Größe jedes Codes",
+      "sheetSizeValue": "{cm, number} cm breit",
+      "guideTitle": "Druckgröße",
+      "guide": "Der Code wird {cm, number} cm breit gedruckt: Er lässt sich aus etwa {meters, number} m scannen. Ein PNG in dieser Größe braucht {pixels, number} px bei 300 DPI.",
+      "tooSmall": "Jeder Punkt ist nur {mm, number} mm groß: Er kann im Druck verschwimmen. Wählen Sie eine größere Größe oder weniger Inhalt.",
+      "download": "PDF herunterladen",
+      "error": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
+      "local": "Vektor-PDF, auf Ihrem Gerät erstellt: mit 100 % (Originalgröße) drucken.",
+      "preview": "Vorschau: {kit}",
+      "wifiTitle": "WLAN",
+      "wifiSubtitle": "Zum Verbinden scannen",
+      "network": "Netzwerk",
+      "password": "Passwort",
+      "kits": {
+        "wifi-card": "WLAN-Karte",
+        "table-tent": "Tischaufsteller",
+        "business-card": "Visitenkarte",
+        "sheet": "A4-Bogen"
+      },
+      "about": {
+        "wifi-card": "Eine A6-Karte für den Kühlschrank oder die Rezeption, mit Netzwerkname und Passwort unter dem Code.",
+        "table-tent": "Ein A4-Blatt im Querformat: in der Mitte falten, und es steht auf dem Tisch, von beiden Seiten lesbar.",
+        "business-card": "Eine Karte mit 85 × 55 mm, mit Ihrem Namen und Ihren Daten neben dem Code, bereit für die Druckerei.",
+        "sheet": "Eine A4-Seite voller gleicher Codes, mit gestrichelten Schnittlinien."
+      }
+    },
+    "health": {
+      "run": "Robustheit testen",
+      "tracking": "Ihr Link enthält Tracking-Parameter: Ohne sie ist er {count, plural, one {# Zeichen} other {# Zeichen}} kürzer, der Code wird einfacher und lässt sich leichter scannen.",
+      "removeTracking": "Tracking-Parameter entfernen",
+      "verdict": {
+        "strong": "Robust: in jedem Test gelesen.",
+        "good": "Gut: in 3 von 4 Tests gelesen.",
+        "fragile": "Anfällig: mehrere Tests fehlgeschlagen."
+      },
+      "trials": {
+        "small": "Aus der Ferne",
+        "blur": "Unscharf",
+        "dim": "Wenig Licht",
+        "damage": "Beschädigt"
+      },
+      "passed": "bestanden",
+      "failed": "fehlgeschlagen",
+      "advice": "Robuster wird er mit höherer Fehlerkorrektur, dunkleren Punkten, einem kleineren Logo, einem breiteren Rand oder einem kürzeren Link."
     }
   },
   "cloud": {
@@ -414,16 +509,45 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Eine Frage, eine Idee oder ein QR-Code, der nicht funktioniert? Schreiben Sie uns per E-Mail oder melden Sie einen Fehler auf GitHub.",
+    "description": "Fragen, Ideen oder ein QR-Code, der sich nicht scannen lässt? Schreiben Sie uns per E-Mail oder auf GitHub: Wir lesen jede Nachricht.",
     "h1": "Kontakt",
-    "intro": "Eine Frage, eine Idee oder ein QR-Code, der sich nicht scannen lässt? Wir lesen jede Nachricht und antworten so schnell wie möglich.",
-    "emailTitle": "Per E-Mail",
-    "emailText": "Schreiben Sie uns an {email}. Sagen Sie uns, was Sie versucht haben, und bei Scanproblemen, welches Handy Sie genutzt haben.",
-    "emailButton": "E-Mail schreiben",
-    "issuesTitle": "Fehler und Ideen",
-    "issuesText": "{name} ist Open Source. Fehler und Wünsche können Sie öffentlich auf GitHub melden.",
-    "issuesButton": "Issue auf GitHub eröffnen",
-    "privacy": "Ihre E-Mail dient nur dazu, Ihnen zu antworten, und wird nie weitergegeben. Senden Sie keine privaten QR-Inhalte: Ihr WLAN-Passwort brauchen wir nie."
+    "intro": "Eine Frage, eine Idee oder ein QR-Code, der sich nicht scannen lässt? Hier gibt es kein Formular: Schreiben Sie uns per E-Mail oder auf GitHub, wie es Ihnen lieber ist. Wir lesen jede Nachricht.",
+    "topicsTitle": "Wie können wir helfen?",
+    "topics": {
+      "scan": {
+        "title": "Ein Code lässt sich nicht scannen",
+        "text": "Nennen Sie uns Telefon und App, die gedruckte Größe, und hängen Sie wenn möglich ein Foto des Codes an.",
+        "button": "E-Mail zu einem Scanproblem",
+        "subject": "Ein QR-Code lässt sich nicht scannen"
+      },
+      "bug": {
+        "title": "Ein Fehler auf der Website",
+        "text": "Etwas funktioniert nicht? Melden Sie es öffentlich auf GitHub, dort können Sie die Behebung verfolgen.",
+        "button": "Fehler melden"
+      },
+      "idea": {
+        "title": "Eine Idee oder Funktion",
+        "text": "Fehlt Ihnen ein Inhaltstyp, eine Vorlage oder ein Format? Schlagen Sie es auf GitHub vor: Andere können es unterstützen.",
+        "button": "Funktion vorschlagen"
+      },
+      "security": {
+        "title": "Ein Sicherheitsproblem",
+        "text": "Eine Schwachstelle gefunden? Melden Sie sie vertraulich über die GitHub-Sicherheitshinweise, nicht in einem öffentlichen Issue.",
+        "button": "Vertraulich melden"
+      },
+      "other": {
+        "title": "Etwas anderes",
+        "text": "Presse, Partnerschaften, eine Übersetzung zum Korrigieren oder einfach ein Dankeschön: Schreiben Sie an {email}.",
+        "button": "E-Mail schreiben"
+      }
+    },
+    "beforeTitle": "Bevor Sie schreiben",
+    "before": {
+      "reader": "Um zu sehen, was ein Code enthält oder ob er aufhören könnte zu funktionieren, öffnen Sie ihn im <link>QR-Code-Scanner</link>.",
+      "print": "Aus der Ferne zu klein zum Scannen? Lesen Sie, <link>in welcher Größe man einen QR-Code druckt</link>.",
+      "expire": "Unsere Codes laufen nie ab: <link>warum statische Codes weiter funktionieren</link>."
+    },
+    "privacy": "Ihre E-Mail wird nur für die Antwort verwendet und nie weitergegeben. Bitte senden Sie den Inhalt Ihrer QR-Codes nicht, wenn er privat ist: Ihr WLAN-Passwort brauchen wir nie."
   },
   "consent": {
     "message": "{name} verwendet Cookies von Google Analytics, nur wenn Sie zustimmen, um zu sehen, welche Seiten und Funktionen hilfreich sind. Ihre QR-Codes, Links und WLAN-Passwörter werden nie gesendet.",
@@ -481,7 +605,48 @@
           "title": "Dieser Code funktioniert für immer",
           "text": "Alles steckt im Code selbst: kein Link, kein Dienst, nichts, was ablaufen kann."
         }
+      },
+      "safety": {
+        "danger": "Vorsicht: Dieser Link sieht nach Phishing aus",
+        "caution": "Prüfen Sie diesen Link vor dem Öffnen",
+        "note": "Auf Ihrem Gerät mit einfachen Regeln geprüft: Keine Prüfung garantiert, dass ein Link sicher ist. Geben Sie nie ein Passwort auf einer Seite ein, die Sie über einen unerwarteten QR-Code geöffnet haben.",
+        "signs": {
+          "scheme": "Er führt ein Skript aus oder öffnet eine Datei statt einer Webseite.",
+          "userinfo": "Die Adresse versteckt ihr wahres Ziel hinter einem „@“.",
+          "ip": "Er führt zu einer numerischen Adresse (IP) statt zu einem Seitennamen.",
+          "punycode": "Sein Name nutzt Buchstaben anderer Alphabete, die eine bekannte Seite nachahmen können.",
+          "brand": "Er nennt {brand}, liegt aber nicht auf der offiziellen Website von {brand}.",
+          "lookalike": "Sein Name weicht nur um einen Buchstaben von {brand} ab: eine typische Fälschung.",
+          "insecure": "Die Verbindung ist nicht verschlüsselt (http).",
+          "tld": "Diese Domain-Endung wird oft für Wegwerfseiten genutzt.",
+          "subdomains": "Er hat viele verschachtelte Subdomains, die die echte Seite verbergen können."
+        }
       }
     }
+  },
+  "batch": {
+    "tool": {
+      "label": "QR-Codes in großer Menge erstellen",
+      "list": "Links oder CSV, ein Code pro Zeile",
+      "hint": "Fügen Sie Links oder Text ein, einen pro Zeile, oder eine CSV mit den Spalten url, name und beschriftung. Bis zu {max} Zeilen.",
+      "file": "CSV-Datei öffnen",
+      "example": "Beispiel laden",
+      "fileTooBig": "Diese Datei ist zu groß: Eine Linkliste wiegt viel weniger als 2 MB.",
+      "style": "Stil",
+      "presets": "Unsere Stile",
+      "format": "Format",
+      "caption": "Text unter jedem Code (Spalte „beschriftung“ oder der Link)",
+      "summary": "{count, plural, =0 {Noch kein Code bereit.} one {# Code bereit.} other {# Codes bereit.}}",
+      "skipped": "{count, plural, one {# Zeile wurde ausgelassen} other {# Zeilen wurden ausgelassen}}: höchstens {max}.",
+      "rowError": "Zeile {line}: {reason}",
+      "moreErrors": "…und {count} weitere.",
+      "previews": "Erste Codes",
+      "download": "{count, plural, =0 {ZIP herunterladen} one {ZIP herunterladen (# Code)} other {ZIP herunterladen (# Codes)}}",
+      "progress": "Codes werden erstellt: {done} / {total}",
+      "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen."
+    }
+  },
+  "offline": {
+    "banner": "Sie sind offline. Generator, Scanner und Massen-Tool funktionieren auf diesem Gerät weiter."
   }
 }

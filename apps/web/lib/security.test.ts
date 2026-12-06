@@ -19,7 +19,7 @@ describe('security headers', () => {
   it('locks scripts to our origin, with no WebAssembly, workers or eval in production', () => {
     const csp = contentSecurityPolicy(production);
     expect(directive(csp, 'script-src')).toEqual(["'self'", "'unsafe-inline'"]);
-    expect(directive(csp, 'worker-src')).toEqual(["'none'"]);
+    expect(directive(csp, 'worker-src')).toEqual(["'self'"]);
     expect(directive(csp, 'media-src')).toEqual(["'none'"]);
     expect(directive(csp, 'object-src')).toEqual(["'none'"]);
     expect(directive(csp, 'base-uri')).toEqual(["'none'"]);

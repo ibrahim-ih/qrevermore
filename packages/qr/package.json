@@ -7,7 +7,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./print": "./src/print.ts"
+    "./print": "./src/print.ts",
+    "./kits": "./src/kits.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -6,6 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Design: diamond and bar dots, leaf corners, a line of text under the code, 8 trade templates
+  (restaurant, café, hotel, shop, event, real estate, salon, reviews) and styles saved on the
+  device.
+- Print kits: Wi-Fi card, table tent, business card and A4 sheet with cut lines, as vector PDFs
+  made on the device, with print size guidance (cm, scanning distance, pixels at 300 DPI).
+- Bulk generator (`/batch`, six languages): a CSV file or a pasted list to a ZIP of up to 500
+  codes in PNG, SVG or PDF.
+- Robustness test (far away, blurred, dim light, damaged) and removal of tracking parameters.
+- Phishing warning in the reader: look-alike names, brands on other domains, hidden
+  destinations, risky domain endings; checked on the device.
+- Offline mode: a service worker keeps the site's scripts and the tool pages.
+- Contact page by reason (scan problem, bug, idea, security, other), README screenshots,
+  contributing guide and code of conduct.
+
+### Changed
+
+- The content security policy allows a worker from the site itself (`worker-src 'self'`).
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

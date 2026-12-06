@@ -1,6 +1,14 @@
 import type { QrContentType } from '@qrevermore/qr';
 
-export const GUIDE_SLUGS = ['print-size', 'colors', 'static-vs-dynamic', 'wifi-security'] as const;
+export const GUIDE_SLUGS = [
+  'print-size',
+  'colors',
+  'static-vs-dynamic',
+  'wifi-security',
+  'qr-code-not-working',
+  'restaurant-menu-qr-code',
+  'qr-code-with-logo',
+] as const;
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 export interface GuideSection {

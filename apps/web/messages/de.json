@@ -64,6 +64,13 @@
       "forever": "Statische Codes, die nie ablaufen: keine Weiterleitung, keine Testphase, die gedruckte Codes abschaltet.",
       "private": "Privat by Design: Ihre Links, WLAN-Passwörter und Kontakte verlassen nie Ihr Gerät.",
       "checked": "Vor dem Download geprüft: Jeder Code wird nachgelesen, mit einer Korrektur per Klick, falls ein Design nicht scannbar sein könnte."
+    },
+    "tools": {
+      "title": "Weitere kostenlose Tools",
+      "batch": "Viele Codes auf einmal? Der <link>Massen-QR-Code-Generator</link> macht aus einer CSV-Datei oder Liste ein ZIP mit bis zu 500 Codes.",
+      "reader": "Unsicher bei einem gefundenen Code? Der <link>QR-Code-Scanner</link> zeigt, was er enthält, ob er ablaufen kann, und warnt vor Phishing-Links.",
+      "print": "Druckvorlagen setzen Ihren Code auf eine WLAN-Karte, einen Tischaufsteller, eine Visitenkarte oder einen A4-Bogen, in der passenden Größe.",
+      "offline": "Nach dem ersten Besuch funktionieren Generator, Scanner und Massen-Tool auch offline."
     }
   },
   "generator": {

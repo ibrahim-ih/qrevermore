@@ -165,5 +165,131 @@ export const pt: GuidesContent = {
       ],
       cta: { type: 'wifi', label: 'Criar um código QR de Wi-Fi' },
     },
+    'qr-code-not-working': {
+      title: 'Por que meu QR code parou de funcionar?',
+      description:
+        'Um QR code que para de funcionar geralmente era dinâmico: o serviço cortou o redirecionamento. Como verificar o seu e trocá-lo por um que nunca expira.',
+      h1: 'Por que meu QR code parou de funcionar?',
+      intro:
+        'Na maioria das vezes o código era dinâmico: passava por um serviço de QR code que redirecionava para sua página, e o redirecionamento parou quando o teste ou a assinatura acabou. Um código estático contém o próprio link: ninguém pode desligá-lo.',
+      sections: [
+        {
+          title: 'Meu código era dinâmico?',
+          paragraphs: [
+            'Escaneie-o, ou abra uma foto num leitor de QR code, e veja o endereço antes de abrir. Se ele começa pelo domínio de um serviço de QR ou de um encurtador, e não pelo seu site, cada leitura depende desse serviço.',
+          ],
+          list: [
+            'Um código dinâmico mostra um endereço curto no domínio de outra empresa.',
+            'Um código estático mostra seu próprio endereço, ou diretamente a rede Wi-Fi, o contato ou o texto.',
+          ],
+        },
+        {
+          title: 'O que mais pode impedir o código de funcionar?',
+          paragraphs: ['Se o endereço está certo, o problema está na página ou na impressão.'],
+          list: [
+            'A página mudou ou foi apagada: o código ainda abre o endereço antigo.',
+            'O código é pequeno demais para a distância de leitura.',
+            'Pouco contraste, margem cortada ou um logo que cobre demais.',
+          ],
+        },
+        {
+          title: 'Como resolver sem reimprimir tudo?',
+          paragraphs: [
+            'Se você ainda controla o endereço do código, redirecione-o para a página certa. Se o código passa por um serviço que você não paga mais, ele não pode ser alterado: crie um código estático com o endereço final e troque as impressões, começando pelas mais escaneadas.',
+          ],
+        },
+        {
+          title: 'Como garantir que o novo código dure?',
+          paragraphs: [
+            'Faça-o estático, para um endereço seu, e teste antes de imprimir: o QRevermore lê cada código no seu dispositivo e pode simular uma leitura de longe, desfocada ou danificada.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Criar um código estático substituto',
+      },
+    },
+    'restaurant-menu-qr-code': {
+      title: 'QR code para cardápio de restaurante',
+      description:
+        'Coloque seu cardápio online, crie um QR code grátis que nunca expira, imprima num display de mesa e teste. Passo a passo, com tamanhos e dicas.',
+      h1: 'Como criar um QR code para o cardápio do meu restaurante?',
+      intro:
+        'Coloque o cardápio online (uma página do seu site ou um PDF que você hospeda), crie um QR code estático com o endereço, imprima num display de mesa com pelo menos 3 cm e escaneie uma vez sentado antes de imprimir o resto.',
+      sections: [
+        {
+          title: 'Onde deve ficar o cardápio?',
+          paragraphs: [
+            'Num endereço que você controla: uma página do seu site ou um PDF no seu próprio armazenamento com link estável. Assim você muda o cardápio sem mexer no código, que funciona enquanto o endereço existir.',
+          ],
+        },
+        {
+          title: 'Como o código deve ficar?',
+          paragraphs: [
+            'Pontos escuros em fundo claro, suas cores na moldura e uma chamada como “Escaneie para ver o cardápio”. O modelo Restaurante do QRevermore faz tudo isso num clique, e o texto sob o código mostra o endereço para quem não consegue escanear.',
+          ],
+        },
+        {
+          title: 'Em que tamanho imprimir?',
+          paragraphs: [
+            'Na mesa se escaneia de 30 a 50 cm, então o código precisa de 3 a 5 cm. Um display dobrado mostra o código dos dois lados da mesa; um adesivo de vitrine lido da rua precisa de 15 cm ou mais.',
+          ],
+          list: [
+            'Display de mesa ou cardápio: 3–5 cm.',
+            'Balcão ou cartaz de parede: 10 cm.',
+            'Vitrine: 15–30 cm.',
+          ],
+        },
+        {
+          title: 'O que verificar antes de imprimir?',
+          paragraphs: [
+            'Escaneie uma impressão de teste com dois celulares diferentes, na luz do restaurante. Salão escuro é a armadilha comum: mantenha bom contraste e evite plastificação brilhante, que reflete.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Criar QR code do cardápio',
+      },
+    },
+    'qr-code-with-logo': {
+      title: 'Como criar um QR code com logo',
+      description:
+        'Adicione um logo a um QR code sem estragá-lo: menos de 30 % da largura, correção de erros alta, fundo claro e um teste. Grátis e privado.',
+      h1: 'Como adicionar um logo a um QR code?',
+      intro:
+        'Mantenha o logo abaixo de cerca de 30 % da largura do código, aumente a correção de erros para H, coloque um fundo claro atrás e confira se o código ainda escaneia. O QRevermore ajusta a correção e faz a verificação por você.',
+      sections: [
+        {
+          title: 'Por que um QR code pode perder pontos e ainda funcionar?',
+          paragraphs: [
+            'QR codes têm dados redundantes, a correção de erros. No nível H, até cerca de 30 % do código pode faltar e o leitor reconstrói o conteúdo. O logo usa parte dessa margem, por isso deve ser pequeno.',
+          ],
+        },
+        {
+          title: 'Onde colocar o logo?',
+          paragraphs: [
+            'No centro. Nunca cubra os três quadrados grandes dos cantos, que o leitor usa para achar o código, e deixe a margem ao redor vazia.',
+          ],
+        },
+        {
+          title: 'Qual arquivo de logo funciona melhor?',
+          paragraphs: [
+            'Uma versão quadrada, simples e legível em tamanho pequeno: um símbolo ou iniciais em vez do nome completo. SVG ou PNG com fundo transparente dá o resultado mais nítido na impressão.',
+          ],
+        },
+        {
+          title: 'Como saber se ainda escaneia?',
+          paragraphs: [
+            'Teste antes de imprimir. O QRevermore lê o código no seu dispositivo após cada mudança, e o teste de robustez simula uma leitura de longe, desfocada, com pouca luz ou danificada. Se tiver dificuldade, diminua o logo ou encurte o conteúdo.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Adicionar logo a um QR code',
+      },
+    },
   },
 };

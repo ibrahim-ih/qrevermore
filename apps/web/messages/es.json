@@ -64,6 +64,13 @@
       "forever": "Códigos estáticos que nunca caducan: sin redirección ni pruebas que apaguen tus códigos impresos.",
       "private": "Privado por diseño: tus enlaces, contraseñas wifi y contactos nunca salen de tu dispositivo.",
       "checked": "Comprobado antes de descargar: cada código se lee de nuevo, con un arreglo de un clic si un diseño podría no escanearse."
+    },
+    "tools": {
+      "title": "Más herramientas gratis",
+      "batch": "¿Muchos códigos a la vez? El <link>generador masivo de códigos QR</link> convierte un CSV o una lista en un ZIP de hasta 500 códigos.",
+      "reader": "¿Dudas sobre un código que encontraste? El <link>lector de códigos QR</link> muestra qué contiene, si puede caducar, y avisa de enlaces de phishing.",
+      "print": "Los kits de impresión colocan tu código en una tarjeta Wi-Fi, un expositor de mesa, una tarjeta de visita o una hoja A4, al tamaño adecuado.",
+      "offline": "Tras una primera visita, el generador, el lector y la herramienta masiva funcionan sin conexión."
     }
   },
   "generator": {

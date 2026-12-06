@@ -126,3 +126,17 @@ test('guides answer first, link to each other and to the generator', async ({ pa
   expect(sitemap).toContain('<loc>http://localhost:3000/ar/guides/static-vs-dynamic</loc>');
   expect((await request.get('/guides/nope')).status()).toBe(404);
 });
+
+test('the home page links to the other tools, and the new guides answer first', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'bulk QR code generator' }).click();
+  await expect(page).toHaveURL(/\/batch$/);
+  await page.goto('/fr/guides/qr-code-not-working');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Pourquoi mon QR code ne fonctionne plus ?',
+  );
+  await page.goto('/guides');
+  await expect(page.getByRole('link', { name: 'How do I add a logo to a QR code?' })).toBeVisible();
+});

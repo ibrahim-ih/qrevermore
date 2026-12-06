@@ -2,6 +2,7 @@ import type {
   LocationFormat,
   QrContent,
   QrContentType,
+  SocialNetwork,
   VCardContent,
   WifiContent,
   WifiSecurity,
@@ -54,6 +55,9 @@ export interface GeneratorState {
     location: string;
     description: string;
   };
+  social: { network: SocialNetwork; handle: string };
+  review: { placeId: string };
+  sepa: { name: string; iban: string; bic: string; amount: string; reference: string };
 }
 
 export type FormValues<T extends QrContentType> = GeneratorState[T];
@@ -94,6 +98,9 @@ export const INITIAL_STATE: GeneratorState = {
   whatsapp: { number: '', message: '' },
   location: { query: '', format: 'maps' },
   event: { title: '', start: '', end: '', allDay: false, location: '', description: '' },
+  social: { network: 'instagram', handle: '' },
+  review: { placeId: '' },
+  sepa: { name: '', iban: '', bic: '', amount: '', reference: '' },
 };
 
 export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
@@ -127,7 +134,7 @@ export function restoreState(saved: GeneratorState): GeneratorState {
 /** True while the current form has nothing typed in it: no code, no error to show yet. */
 export function isBlank(state: GeneratorState): boolean {
   const values = Object.entries(state[state.type]).filter(
-    ([key]) => !['security', 'hidden', 'format', 'allDay'].includes(key),
+    ([key]) => !['security', 'hidden', 'format', 'allDay', 'network'].includes(key),
   );
   return values.every(([, value]) => typeof value !== 'string' || !value.trim());
 }
@@ -173,5 +180,11 @@ export function contentOf(state: GeneratorState): QrContent {
       return { type: 'location', ...state.location };
     case 'event':
       return { type: 'event', ...state.event };
+    case 'social':
+      return { type: 'social', ...state.social };
+    case 'review':
+      return { type: 'review', ...state.review };
+    case 'sepa':
+      return { type: 'sepa', ...state.sepa };
   }
 }

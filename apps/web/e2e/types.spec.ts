@@ -116,3 +116,40 @@ test('the new forms and the frame have no accessibility violations (RTL)', async
     results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
   ).toEqual([]);
 });
+
+test('a social profile, a Google review and a SEPA transfer scan as expected', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Social media' }).check();
+  await page.getByRole('combobox', { name: 'Network' }).selectOption('tiktok');
+  await page.getByRole('textbox', { name: 'Username or profile link' }).fill('@marie.dupont');
+  expect(await scan(page, await downloadPng(page))).toBe('https://www.tiktok.com/@marie.dupont');
+
+  await page.getByRole('radio', { name: 'Google review' }).check();
+  await page
+    .getByRole('textbox', { name: 'Place ID or review link' })
+    .fill('ChIJN1t_tDeuEmsRUsoyG83frY4');
+  expect(await scan(page, await downloadPng(page))).toBe(
+    'https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4',
+  );
+
+  await page.getByRole('radio', { name: 'SEPA payment' }).check();
+  await page.getByRole('textbox', { name: 'Beneficiary' }).fill('Red Cross');
+  const iban = page.getByRole('textbox', { name: 'IBAN' });
+  await iban.fill('FR76 3000 6000 0112 3456 7890 188');
+  await iban.blur();
+  await expect(iban).toHaveAttribute('aria-invalid', 'true');
+  await iban.fill('FR76 3000 6000 0112 3456 7890 189');
+  await page.getByRole('textbox', { name: 'Amount in euros (optional)' }).fill('25,50');
+  expect(await scan(page, await downloadPng(page))).toBe(
+    'BCD\n002\n1\nSCT\n\nRed Cross\nFR7630006000011234567890189\nEUR25.50',
+  );
+});
+
+test('the payment form has no accessibility violations (RTL)', async ({ page }) => {
+  await page.goto('/ar/sepa');
+  await expect(page.getByRole('textbox', { name: 'IBAN' })).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+});

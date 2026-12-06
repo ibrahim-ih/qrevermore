@@ -397,5 +397,122 @@ export const en: TypePagesContent = {
         },
       ],
     },
+    social: {
+      title: 'Free QR code for Instagram, TikTok and more',
+      description:
+        'Make a QR code that opens your Instagram, TikTok, Facebook, YouTube, LinkedIn, X or Telegram profile. Free, no sign-up, never expires.',
+      h1: 'QR code for social media',
+      name: 'Social media QR code',
+      intro:
+        'A social media QR code opens your profile in the Instagram, TikTok, Facebook, YouTube, LinkedIn, X or Telegram app, so people can follow you in one scan instead of searching for your name.',
+      how: {
+        title: 'How do I make a QR code for my social media?',
+        steps: [
+          'Choose the network, then type your username, with or without @.',
+          'Check the preview, and add the network’s logo or a “Follow us” frame if you like.',
+          'Download it as PNG, SVG or PDF and put it on your shop window, flyers or packaging.',
+        ],
+      },
+      tips: {
+        title: 'Tips for social media codes',
+        items: [
+          'Scan the code with your phone before printing: it should open your own profile.',
+          'If you change your username, the old code stops finding you: make a new one.',
+          'One code per network keeps things simple. For several profiles, link to a page that lists them.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Does a social media QR code expire?',
+          a: 'No. The code holds the link to your profile itself, with no service in between. It works as long as your profile exists under that username.',
+        },
+        {
+          q: 'Does it open the app or the website?',
+          a: 'On a phone with the app installed, Instagram, TikTok, YouTube and the others open the profile in their app. Otherwise the profile opens in the browser.',
+        },
+        {
+          q: 'Can I use it for a page, a channel or a group?',
+          a: 'Yes. Paste the link of the page, the channel or the group instead of a username, and the code opens it.',
+        },
+      ],
+    },
+    review: {
+      title: 'Free Google review QR code',
+      description:
+        'Get more Google reviews: a QR code that opens the review box of your business on Google. Free, no sign-up, no subscription, never expires.',
+      h1: 'QR code for Google reviews',
+      name: 'Google review QR code',
+      intro:
+        'A Google review QR code opens the “write a review” box of your business on Google, with the stars ready to tap. Customers leave a review in a few seconds, without searching for you.',
+      how: {
+        title: 'How do I make a QR code for Google reviews?',
+        steps: [
+          'Find the Place ID of your business with Google’s Place ID Finder, or copy the review link from your Google Business Profile.',
+          'Paste it here: the preview shows the code at once.',
+          'Add a “Leave a review” frame, download it, and put it on the counter, the receipt or the table.',
+        ],
+      },
+      tips: {
+        title: 'Tips to get more reviews',
+        items: [
+          'Ask at the right moment: on the bill, the receipt, or the bag at checkout.',
+          'Scan the code once yourself: it should open the review box of your business.',
+          'Google doesn’t allow rewards for reviews: just ask, and reply to the reviews you get.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Where do I find my Place ID?',
+          a: 'Search for your business in Google’s Place ID Finder: the ID starts with ChIJ. You can also use the “Ask for reviews” link from your Google Business Profile.',
+        },
+        {
+          q: 'Will the review code stop working?',
+          a: 'No. It holds Google’s own review link, with no redirect from us or anyone else. It works as long as your business is listed on Google.',
+        },
+        {
+          q: 'Do customers need a Google account?',
+          a: 'Yes, Google asks people to be signed in to leave a review. Most Android phones and many iPhones already are.',
+        },
+      ],
+    },
+    sepa: {
+      title: 'Free SEPA payment QR code (EPC, GiroCode)',
+      description:
+        'Make an EPC QR code for SEPA transfers: banking apps fill in the IBAN, the name, the amount and the reference. Free, private, never expires.',
+      h1: 'QR code for a SEPA payment',
+      name: 'SEPA payment QR code',
+      intro:
+        'A SEPA payment QR code (the EPC standard, also called GiroCode) fills in a bank transfer in the payer’s banking app: your name, your IBAN, the amount and the reference. Nobody types an IBAN by hand.',
+      how: {
+        title: 'How do I make a QR code for a bank transfer?',
+        steps: [
+          'Type the beneficiary’s name and IBAN. The IBAN is checked as you type.',
+          'Add the amount and a reference if you know them, or leave them for the payer.',
+          'Download the code and put it on your invoice, your donation flyer or your door.',
+        ],
+      },
+      tips: {
+        title: 'Tips for payment codes',
+        items: [
+          'Test it with your own banking app before you print it on invoices.',
+          'Many banking apps in Germany, Austria, the Netherlands and Belgium read it; elsewhere support varies by bank.',
+          'Leave the amount empty for donations, so people choose what to give.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Is a SEPA QR code safe?',
+          a: 'Scanning it pays nothing: it only fills in the transfer, and the payer checks and confirms it in their banking app. Your IBAN stays on your device while you make the code.',
+        },
+        {
+          q: 'Which banks read the EPC QR code?',
+          a: 'It is a European Payments Council standard. Most banking apps in Germany, Austria, the Netherlands, Belgium and Finland read it, and more banks add it every year.',
+        },
+        {
+          q: 'Can I use it for payments in another currency?',
+          a: 'No. The EPC QR code is for SEPA transfers in euros. For other payments, a link code to your payment page works better.',
+        },
+      ],
+    },
   },
 };

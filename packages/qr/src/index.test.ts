@@ -10,7 +10,7 @@ describe('buildPayload', () => {
       'WIFI:T:nopass;S:A;;',
     );
     expect(buildPayload({ type: 'vcard', firstName: 'Tom' })).toContain('FN:Tom');
-    expect(CONTENT_TYPES).toHaveLength(10);
+    expect(CONTENT_TYPES).toHaveLength(13);
     expect(buildPayload({ type: 'phone', number: '112' })).toBe('tel:112');
   });
 });

@@ -6,7 +6,17 @@ import type { Design, DesignPatch } from '@/lib/generator/design.ts';
 import { Field, inputClass, TextField } from '../forms/Field.tsx';
 import { ColorField } from './ColorField.tsx';
 
-const CTAS = ['scanMe', 'menu', 'wifi', 'contact', 'event', 'call'] as const;
+const CTAS = [
+  'scanMe',
+  'menu',
+  'wifi',
+  'contact',
+  'event',
+  'call',
+  'follow',
+  'review',
+  'pay',
+] as const;
 type Cta = (typeof CTAS)[number];
 
 /** The call to action that fits the content best, used when the frame is turned on. */
@@ -16,6 +26,9 @@ const SUGGESTED: Partial<Record<QrContentType, Cta>> = {
   event: 'event',
   phone: 'call',
   whatsapp: 'call',
+  social: 'follow',
+  review: 'review',
+  sepa: 'pay',
 };
 
 interface FrameFieldProps {

@@ -12,7 +12,13 @@ export type QrErrorCode =
   | 'INVALID_PHONE'
   | 'INVALID_COORDINATES'
   | 'MISSING_TITLE'
-  | 'INVALID_DATE';
+  | 'INVALID_DATE'
+  | 'MISSING_PAYEE'
+  | 'INVALID_IBAN'
+  | 'INVALID_BIC'
+  | 'INVALID_AMOUNT'
+  | 'INVALID_PLACE_ID'
+  | 'INVALID_HANDLE';
 
 export class QrError extends Error {
   readonly code: QrErrorCode;

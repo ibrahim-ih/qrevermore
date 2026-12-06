@@ -46,6 +46,7 @@ describe('analyze', () => {
     ['tel:+33123456789', 'phone'],
     ['SMSTO:+33612345678:Hi', 'sms'],
     ['geo:48.85,2.29', 'geo'],
+    ['BCD\n002\n1\nSCT\n\nRed Cross\nFR7630006000011234567890189', 'payment'],
     ['Table 12, menu du jour', 'text'],
     ['hello', 'text'],
   ])('keeps %j in the code itself (%s)', (text, kind) => {

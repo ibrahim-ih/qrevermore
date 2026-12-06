@@ -76,6 +76,22 @@ const CONTENTS: Record<string, QrContent> = {
     description: 'Free entry; drinks at the bar.',
   },
   'event (all day)': { type: 'event', title: 'Fair', start: '2026-06-01', allDay: true },
+  sepa: {
+    type: 'sepa',
+    name: 'Association Élan',
+    iban: 'FR76 3000 6000 0112 3456 7890 189',
+    bic: 'BNPAFRPP',
+    amount: '25,50',
+    reference: 'Cotisation 2027 — Marie',
+  },
+  'sepa (creditor reference)': {
+    type: 'sepa',
+    name: 'Red Cross',
+    iban: 'DE89370400440532013000',
+    reference: 'RF18539007547034',
+  },
+  review: { type: 'review', placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4' },
+  social: { type: 'social', network: 'tiktok', handle: '@marie.dupont' },
 };
 
 const STYLES: Record<string, SvgOptions & { errorCorrection?: ErrorCorrection }> = {

@@ -78,7 +78,10 @@
       "phone": "Telefon",
       "whatsapp": "WhatsApp",
       "location": "Ort",
-      "event": "Termin"
+      "event": "Termin",
+      "social": "Social Media",
+      "review": "Google-Bewertung",
+      "sepa": "SEPA-Zahlung"
     },
     "url": {
       "label": "Website oder Link",
@@ -130,7 +133,13 @@
       "INVALID_PHONE": "Geben Sie eine gültige Nummer ein (WhatsApp braucht die Ländervorwahl, z. B. +49).",
       "INVALID_COORDINATES": "Der Breitengrad liegt zwischen -90 und 90, der Längengrad zwischen -180 und 180.",
       "MISSING_TITLE": "Geben Sie dem Termin einen Namen.",
-      "INVALID_DATE": "Prüfen Sie die Daten: Der Termin muss nach seinem Beginn enden."
+      "INVALID_DATE": "Prüfen Sie die Daten: Der Termin muss nach seinem Beginn enden.",
+      "MISSING_PAYEE": "Geben Sie den Namen des Empfängers ein.",
+      "INVALID_IBAN": "Diese IBAN ist ungültig. Prüfen Sie sie anhand Ihrer Bankdaten.",
+      "INVALID_BIC": "Eine BIC hat 8 oder 11 Buchstaben und Ziffern, z. B. COBADEFF.",
+      "INVALID_AMOUNT": "Geben Sie einen Betrag in Euro ein, z. B. 25,00.",
+      "INVALID_PLACE_ID": "Fügen Sie eine Place ID (beginnt mit ChIJ…) oder den Bewertungslink Ihres Google-Unternehmensprofils ein.",
+      "INVALID_HANDLE": "Geben Sie einen Benutzernamen ohne Leerzeichen oder einen Link zum Profil in diesem Netzwerk ein."
     },
     "preview": {
       "blank": "Ihr QR-Code erscheint hier, während Sie tippen.",
@@ -146,7 +155,10 @@
         "phone": "QR-Code, um {value} anzurufen",
         "whatsapp": "QR-Code für eine WhatsApp-Nachricht an {value}",
         "location": "QR-Code für den Ort {value}",
-        "event": "QR-Code für den Termin {value}"
+        "event": "QR-Code für den Termin {value}",
+        "social": "QR-Code für das Profil {value}",
+        "review": "QR-Code für eine Bewertung auf {value}",
+        "sepa": "QR-Code für eine SEPA-Überweisung an {value}"
       }
     },
     "download": {
@@ -272,7 +284,10 @@
           "wifi": "Scannen für das WLAN",
           "contact": "Scannen für meinen Kontakt",
           "event": "Scannen für den Termin",
-          "call": "Scannen, um uns anzurufen"
+          "call": "Scannen, um uns anzurufen",
+          "follow": "Scannen und folgen",
+          "review": "Scannen und bewerten",
+          "pay": "Scannen und bezahlen"
         }
       }
     },
@@ -323,6 +338,35 @@
       "endHint": "Leer lassen für eine Stunde (oder einen Tag).",
       "location": "Ort",
       "description": "Details"
+    },
+    "social": {
+      "network": "Netzwerk",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Benutzername oder Profillink",
+      "hint": "Mit oder ohne @. Ein Link zu einer Seite, einem Kanal oder einer Gruppe geht auch."
+    },
+    "review": {
+      "placeId": "Place ID oder Bewertungslink",
+      "hint": "Die Place ID Ihres Unternehmens oder der Link „Nach Rezensionen fragen“ aus Ihrem Google-Unternehmensprofil.",
+      "finder": "Ihre Place ID bei Google finden"
+    },
+    "sepa": {
+      "name": "Empfänger",
+      "iban": "IBAN",
+      "bic": "BIC (optional)",
+      "bicHint": "Nur bei manchen Banken außerhalb des EWR nötig.",
+      "amount": "Betrag in Euro (optional)",
+      "amountHint": "Leer lassen, damit der Zahler ihn eingibt.",
+      "reference": "Verwendungszweck (optional)",
+      "referenceHint": "Eine RF-Gläubigerreferenz oder bis zu 140 Zeichen für den Kontoauszug des Zahlers."
     },
     "share": {
       "share": "Teilen",
@@ -417,6 +461,7 @@
         "phone": "eine Telefonnummer",
         "sms": "eine SMS",
         "geo": "einen Ort",
+        "payment": "eine SEPA-Zahlung",
         "text": "Text"
       },
       "durability": {

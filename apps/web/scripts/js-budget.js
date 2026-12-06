@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-const BUDGET_KB = 220;
+const BUDGET_KB = 225;
 // Landing pages: the home page in 3 languages, two type pages (they carry the tool too), and a
 // content page.
 const PAGES = ['en.html', 'fr.html', 'ar.html', 'en/wifi.html', 'ar/event.html', 'en/privacy.html'];

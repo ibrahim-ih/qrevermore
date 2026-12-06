@@ -397,5 +397,122 @@ export const es: TypePagesContent = {
         },
       ],
     },
+    social: {
+      title: 'Código QR gratis para Instagram, TikTok y más',
+      description:
+        'Crea un código QR que abre tu perfil de Instagram, TikTok, Facebook, YouTube, LinkedIn, X o Telegram. Gratis, sin registro y sin caducidad.',
+      h1: 'Código QR para redes sociales',
+      name: 'Código QR de redes sociales',
+      intro:
+        'Un código QR de redes sociales abre tu perfil en la app de Instagram, TikTok, Facebook, YouTube, LinkedIn, X o Telegram: te siguen con un escaneo, sin buscar tu nombre.',
+      how: {
+        title: '¿Cómo creo un código QR para mis redes sociales?',
+        steps: [
+          'Elige la red y escribe tu nombre de usuario, con o sin @.',
+          'Revisa la vista previa y añade el logo de la red o un marco «Síguenos» si quieres.',
+          'Descárgalo en PNG, SVG o PDF para tu escaparate, tus folletos o tus envases.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para códigos de redes sociales',
+        items: [
+          'Escanea el código con tu móvil antes de imprimir: debe abrir tu propio perfil.',
+          'Si cambias de nombre de usuario, el código antiguo ya no te encuentra: crea uno nuevo.',
+          'Un código por red es lo más sencillo. Para varios perfiles, enlaza a una página que los reúna.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Caduca un código QR de redes sociales?',
+          a: 'No. El código lleva el enlace a tu perfil, sin ningún servicio en medio. Funciona mientras tu perfil exista con ese nombre de usuario.',
+        },
+        {
+          q: '¿Abre la app o la web?',
+          a: 'En un móvil con la app instalada, Instagram, TikTok, YouTube y las demás abren el perfil en su app. Si no, se abre en el navegador.',
+        },
+        {
+          q: '¿Sirve para una página, un canal o un grupo?',
+          a: 'Sí. Pega el enlace de la página, el canal o el grupo en lugar del nombre de usuario y el código lo abrirá.',
+        },
+      ],
+    },
+    review: {
+      title: 'Código QR gratis para reseñas de Google',
+      description:
+        'Consigue más reseñas en Google: un código QR que abre la ventana de reseñas de tu negocio. Gratis, sin registro ni suscripción, sin caducidad.',
+      h1: 'Código QR para reseñas de Google',
+      name: 'Código QR de reseñas de Google',
+      intro:
+        'Un código QR de reseñas de Google abre la ventana «Escribir una reseña» de tu negocio en Google, con las estrellas listas para tocar. Tus clientes opinan en segundos, sin buscarte.',
+      how: {
+        title: '¿Cómo creo un código QR para reseñas de Google?',
+        steps: [
+          'Busca el ID de lugar (Place ID) de tu negocio con la herramienta de Google, o copia el enlace de reseñas de tu Perfil de Empresa.',
+          'Pégalo aquí: la vista previa muestra el código al momento.',
+          'Añade un marco «Deja una reseña», descárgalo y ponlo en el mostrador, el ticket o la mesa.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para conseguir más reseñas',
+        items: [
+          'Pide la reseña en el momento justo: en la cuenta, el ticket o la bolsa al pagar.',
+          'Escanea tú el código una vez: debe abrir la ventana de reseñas de tu negocio.',
+          'Google no permite premiar las reseñas: pídelas sin más y responde a las que recibas.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Dónde encuentro mi ID de lugar?',
+          a: 'Busca tu negocio en el Place ID Finder de Google: el ID empieza por ChIJ. También puedes usar el enlace «Pedir reseñas» de tu Perfil de Empresa en Google.',
+        },
+        {
+          q: '¿Puede dejar de funcionar el código de reseñas?',
+          a: 'No. Lleva el enlace de reseñas oficial de Google, sin redirecciones nuestras ni de nadie. Funciona mientras tu negocio aparezca en Google.',
+        },
+        {
+          q: '¿Los clientes necesitan una cuenta de Google?',
+          a: 'Sí, Google pide iniciar sesión para dejar una reseña. La mayoría de los Android y muchos iPhone ya la tienen abierta.',
+        },
+      ],
+    },
+    sepa: {
+      title: 'Código QR de pago SEPA gratis (EPC)',
+      description:
+        'Crea un código QR EPC para transferencias SEPA: la app del banco rellena el IBAN, el nombre, el importe y el concepto. Gratis, privado, no caduca.',
+      h1: 'Código QR para un pago SEPA',
+      name: 'Código QR de pago SEPA',
+      intro:
+        'Un código QR de pago SEPA (estándar EPC, también llamado GiroCode) rellena una transferencia en la app del banco de quien paga: tu nombre, tu IBAN, el importe y el concepto. Nadie copia un IBAN a mano.',
+      how: {
+        title: '¿Cómo creo un código QR para una transferencia?',
+        steps: [
+          'Escribe el nombre del beneficiario y el IBAN. El IBAN se comprueba mientras escribes.',
+          'Añade el importe y una referencia si los sabes, o déjalos para quien paga.',
+          'Descarga el código y ponlo en tu factura, tu campaña de donativos o tu puerta.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para códigos de pago',
+        items: [
+          'Pruébalo con tu propia app bancaria antes de imprimirlo en las facturas.',
+          'Muchas apps bancarias de Alemania, Austria, Países Bajos y Bélgica lo leen; en otros países depende del banco.',
+          'Deja el importe vacío para donativos, así cada cual elige cuánto da.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Es seguro un código QR SEPA?',
+          a: 'Escanearlo no paga nada: solo rellena la transferencia, que quien paga revisa y confirma en su app bancaria. Tu IBAN se queda en tu dispositivo mientras creas el código.',
+        },
+        {
+          q: '¿Qué bancos leen el código QR EPC?',
+          a: 'Es un estándar del Consejo Europeo de Pagos. La mayoría de las apps bancarias de Alemania, Austria, Países Bajos, Bélgica y Finlandia lo leen, y cada año se suman más bancos.',
+        },
+        {
+          q: '¿Sirve para pagos en otra moneda?',
+          a: 'No. El código QR EPC es para transferencias SEPA en euros. Para otros pagos, va mejor un código con el enlace a tu página de pago.',
+        },
+      ],
+    },
   },
 };

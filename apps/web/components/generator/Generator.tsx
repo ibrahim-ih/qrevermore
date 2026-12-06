@@ -64,6 +64,15 @@ const WhatsAppForm = dynamic(() => import('./forms/MessageForms.tsx').then((m) =
 const LocationForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.LocationForm), {
   loading: placeholder('h-[204px] sm:h-[184px]'),
 });
+const SocialForm = dynamic(() => import('./forms/BusinessForms.tsx').then((m) => m.SocialForm), {
+  loading: placeholder('h-[184px]'),
+});
+const ReviewForm = dynamic(() => import('./forms/BusinessForms.tsx').then((m) => m.ReviewForm), {
+  loading: placeholder('h-[160px]'),
+});
+const SepaForm = dynamic(() => import('./forms/BusinessForms.tsx').then((m) => m.SepaForm), {
+  loading: placeholder('h-[476px]'),
+});
 const EventForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.EventForm), {
   loading: placeholder('h-[558px] sm:h-[470px]'),
 });
@@ -114,6 +123,12 @@ function subject(content: QrContent, payload: string): string {
       return content.query.trim();
     case 'event':
       return content.title.trim();
+    case 'social':
+      return content.handle.trim();
+    case 'review':
+      return 'Google';
+    case 'sepa':
+      return content.name.trim();
   }
 }
 
@@ -263,6 +278,15 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           )}
           {state.type === 'event' && (
             <EventForm values={state.event} onChange={update('event')} {...formProps} />
+          )}
+          {state.type === 'social' && (
+            <SocialForm values={state.social} onChange={update('social')} {...formProps} />
+          )}
+          {state.type === 'review' && (
+            <ReviewForm values={state.review} onChange={update('review')} {...formProps} />
+          )}
+          {state.type === 'sepa' && (
+            <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
           )}
           <details
             ref={customizeRef}

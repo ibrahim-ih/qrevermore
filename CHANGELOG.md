@@ -6,6 +6,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- Design: gradient on the dots (linear at 0°, 45°, 90° or 135°, or radial), and separate
+  shapes and colors for the corner frames and their centers.
+- PDF and EPS downloads that keep the full design (colors, gradient, shapes, logo, frame and its
+  text, Arabic included), vector and with no dependency, for print shops.
+- QR code reader (`/qr-code-reader`, six languages): reads a photo, a pasted screenshot or the
+  camera on the device, says what the code holds, and warns when it goes through a dynamic QR
+  service or a link shortener that can stop it working, with a way to make a static
+  replacement.
+- Three content types, each with its page in six languages: SEPA payment (EPC QR code,
+  "GiroCode", IBAN checked), Google review (from a Place ID or a review link) and social media
+  profiles (Instagram, Facebook, TikTok, YouTube, LinkedIn, X, Telegram).
+- Frame calls to action to follow, review and pay; the reader link in the header and footer.
+
+### Changed
+
+- The camera is allowed on this site only (`Permissions-Policy: camera=(self)`), for the reader.
+- The initial JavaScript budget of the landing pages is 225 KB gzipped (was 220 KB).
+
 ## [1.1.0] - 2026-12-04
 
 ### Added
@@ -63,6 +85,7 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.1.0...develop
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.2.0...develop
+[1.2.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ibrahim-ih/qrevermore/releases/tag/v1.0.0

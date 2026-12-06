@@ -58,6 +58,7 @@ test('a link that imitates a brand is flagged as phishing', async ({ page }) => 
   const safety = page.getByTestId('reader-safety');
   await expect(safety).toHaveAttribute('data-level', 'danger');
   await expect(safety).toContainText('paypal');
+  await expect(page.getByRole('link', { name: 'Make a static copy of this code' })).toHaveCount(0);
 });
 
 test('an image without a code says so', async ({ page }) => {

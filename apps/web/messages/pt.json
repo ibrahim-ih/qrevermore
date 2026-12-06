@@ -482,17 +482,46 @@
     }
   },
   "contact": {
-    "title": "Fale conosco",
-    "description": "Uma dúvida, uma ideia ou um código QR que não funciona? Escreva por e-mail ou relate um bug no GitHub. Respondemos todas as mensagens.",
-    "h1": "Fale conosco",
-    "intro": "Uma dúvida, uma ideia ou um código QR que não lê? Lemos todas as mensagens e respondemos assim que possível.",
-    "emailTitle": "Por e-mail",
-    "emailText": "Escreva para {email}. Conte o que você tentou e, se for um problema de leitura, qual celular usou.",
-    "emailButton": "Escrever um e-mail",
-    "issuesTitle": "Bugs e ideias",
-    "issuesText": "O {name} é código aberto. Você pode relatar um bug ou sugerir um recurso publicamente no GitHub.",
-    "issuesButton": "Abrir uma issue no GitHub",
-    "privacy": "Seu e-mail só é usado para responder e nunca é compartilhado. Não envie o conteúdo dos seus códigos QR se for privado: nunca precisamos da sua senha do Wi-Fi."
+    "title": "Contato",
+    "description": "Dúvidas, ideias ou um QR code que não escaneia? Escreva para nós por e-mail ou no GitHub: lemos todas as mensagens.",
+    "h1": "Contato",
+    "intro": "Uma dúvida, uma ideia ou um QR code que não escaneia? Aqui não há formulário: escreva por e-mail ou no GitHub, como preferir. Lemos todas as mensagens.",
+    "topicsTitle": "Como podemos ajudar?",
+    "topics": {
+      "scan": {
+        "title": "Um código que não escaneia",
+        "text": "Diga qual celular e aplicativo você usou, o tamanho impresso e, se puder, anexe uma foto do código.",
+        "button": "Escrever sobre um problema de leitura",
+        "subject": "Um QR code que não escaneia"
+      },
+      "bug": {
+        "title": "Um erro no site",
+        "text": "Algo não funciona? Relate publicamente no GitHub, onde você pode acompanhar a correção.",
+        "button": "Relatar um erro"
+      },
+      "idea": {
+        "title": "Uma ideia ou um recurso",
+        "text": "Sente falta de um tipo de conteúdo, um modelo ou um formato? Sugira no GitHub: outras pessoas podem apoiar.",
+        "button": "Sugerir um recurso"
+      },
+      "security": {
+        "title": "Um problema de segurança",
+        "text": "Encontrou uma vulnerabilidade? Relate em privado pelos avisos de segurança do GitHub, não em uma issue pública.",
+        "button": "Relatar em privado"
+      },
+      "other": {
+        "title": "Outro assunto",
+        "text": "Imprensa, parcerias, uma tradução a corrigir ou só um obrigado: escreva para {email}.",
+        "button": "Escrever um e-mail"
+      }
+    },
+    "beforeTitle": "Antes de escrever",
+    "before": {
+      "reader": "Para ver o que um código contém, ou se ele pode parar de funcionar, abra-o no <link>leitor de QR code</link>.",
+      "print": "Pequeno demais para escanear de longe? Veja <link>em que tamanho imprimir um QR code</link>.",
+      "expire": "Nossos códigos nunca expiram: <link>por que os códigos estáticos continuam funcionando</link>."
+    },
+    "privacy": "Seu e-mail só é usado para responder a você e nunca é compartilhado. Não envie o conteúdo dos seus QR codes se for privado: nunca precisamos da sua senha de Wi-Fi."
   },
   "consent": {
     "message": "O {name} usa cookies do Google Analytics, só se você aceitar, para saber quais páginas e funções são úteis. Seus códigos QR, links e senhas de Wi-Fi nunca são enviados.",

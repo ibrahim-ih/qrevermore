@@ -63,7 +63,9 @@ export default function CodeHealth({ result, design, url, onUrl }: CodeHealthPro
       const { default: jsQR } = await import('jsqr');
       const outcome = await testRobustness(result.matrix, result.payload, svgOptionsOf(design), {
         rasterize,
-        decode: (r) => jsQR(r.data, r.width, r.height)?.data ?? null,
+        // Printed codes are dark on light: skipping the inverted pass halves the work.
+        decode: (r) =>
+          jsQR(r.data, r.width, r.height, { inversionAttempts: 'dontInvert' })?.data ?? null,
       });
       setReport({ for: result, report: outcome });
     } finally {

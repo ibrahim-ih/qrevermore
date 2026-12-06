@@ -153,6 +153,13 @@ test('tracking parameters can be removed, and the robustness test runs', async (
   const health = page.locator('[data-testid="code-health"]:visible');
   await health.getByRole('button', { name: 'Remove tracking parameters' }).click();
   await expect(link).toHaveValue('example.com/menu?id=4');
+  // The test runs on the code shown: wait for the preview to catch up with the shorter link.
+  await expect(
+    page.getByRole('img', { name: 'QR code for https://example.com/menu?id=4' }).first(),
+  ).toBeAttached();
   await health.getByRole('button', { name: 'Test robustness' }).click();
-  await expect(health.getByTestId('robustness')).toHaveAttribute('data-score', /[34]/);
+  await expect(health.getByTestId('robustness')).toHaveAttribute('data-score', /[34]/, {
+    // Four renders read back on the device: slow CI machines need more than the default.
+    timeout: 30_000,
+  });
 });

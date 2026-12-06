@@ -416,6 +416,41 @@
       "hint": "Vos 10 derniers téléchargements, gardés sur cet appareil uniquement.",
       "restore": "Rouvrir : {label}",
       "clear": "Effacer l’historique"
+    },
+    "print": {
+      "open": "Kit à imprimer",
+      "title": "Kit à imprimer",
+      "close": "Fermer",
+      "kit": "Mise en page",
+      "headline": "Grand texte",
+      "subline": "Petit texte (facultatif)",
+      "defaultHeadline": "Scannez-moi",
+      "showPassword": "Imprimer le mot de passe",
+      "sheetSize": "Taille de chaque code",
+      "sheetSizeValue": "{cm, number} cm de large",
+      "guideTitle": "Taille d’impression",
+      "guide": "Le code s’imprime sur {cm, number} cm de large : il se scanne jusqu’à environ {meters, number} m. Un PNG de cette taille demande {pixels, number} px à 300 DPI.",
+      "tooSmall": "Chaque point ne mesure que {mm, number} mm : il risque d’être flou à l’impression. Choisissez une taille plus grande ou moins de contenu.",
+      "download": "Télécharger le PDF",
+      "error": "Le PDF n’a pas pu être créé. Réessayez.",
+      "local": "PDF vectoriel créé sur votre appareil : imprimez à 100 % (taille réelle).",
+      "preview": "Aperçu : {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Scannez pour vous connecter",
+      "network": "Réseau",
+      "password": "Mot de passe",
+      "kits": {
+        "wifi-card": "Carte Wi-Fi",
+        "table-tent": "Chevalet de table",
+        "business-card": "Carte de visite",
+        "sheet": "Planche A4"
+      },
+      "about": {
+        "wifi-card": "Une carte A6 pour le frigo ou l’accueil, avec le nom du réseau et le mot de passe sous le code.",
+        "table-tent": "Une feuille A4 à l’italienne : pliez-la au milieu et elle tient debout sur une table, lisible des deux côtés.",
+        "business-card": "Une carte de 85 × 55 mm avec votre nom et vos coordonnées à côté du code, prête pour l’imprimeur.",
+        "sheet": "Une page A4 remplie du même code, avec des pointillés pour découper."
+      }
     }
   },
   "cloud": {

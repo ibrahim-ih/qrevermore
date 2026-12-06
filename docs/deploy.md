@@ -140,14 +140,15 @@ months. Cookies last 13 months at most.
 Events (in GA4: **Reports → Engagement → Events**; register the properties as custom dimensions
 in **Admin → Custom definitions** to break them down):
 
-| Event               | Properties                                                      | When                                                    |
-| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
-| `page_view`         | page without `#…` and with `utm_*` only, referrer, language     | every page                                              |
-| `qr_type_selected`  | `type`                                                          | a content type is picked                                |
-| `qr_downloaded`     | `type`, `format` (`png` / `svg`), `has_logo`, `preset`          | a code is downloaded                                    |
-| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable` | the scan check warns about a design                     |
-| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                      | language menu, or the automatic redirect on first visit |
-| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                       | a server job ends (server features on, v2)              |
+| Event               | Properties                                                             | When                                                    |
+| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------- |
+| `page_view`         | page without `#…` and with `utm_*` only, referrer, language            | every page                                              |
+| `qr_type_selected`  | `type`                                                                 | a content type is picked                                |
+| `qr_downloaded`     | `type`, `format` (`png` / `svg` / `pdf` / `eps`), `has_logo`, `preset` | a code is downloaded                                    |
+| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable`        | the scan check warns about a design                     |
+| `kit_downloaded`    | `kit` (`wifi-card` / `table-tent` / `business-card` / `sheet`), `type` | a printable kit is downloaded                           |
+| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                             | language menu, or the automatic redirect on first visit |
+| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                              | a server job ends (server features on, v2)              |
 
 Mark `qr_downloaded` as a **key event** (Admin → Events): it is the site's conversion. Add your
 own events to the `AnalyticsEvent` type in `apps/web/lib/analytics.ts`: names, counts and codes

@@ -83,6 +83,9 @@ const ShareActions = dynamic(() => import('./ShareActions.tsx').then((m) => m.Sh
   ssr: false,
 });
 
+/** Printable kits: their layouts and PDF writer load with the button, after the page. */
+const PrintKit = dynamic(() => import('./PrintKit.tsx'), { ssr: false });
+
 /** The device's recent codes, read from IndexedDB after the page has loaded. */
 const RecentCodes = dynamic(() => import('./RecentCodes.tsx'), { ssr: false });
 
@@ -288,10 +291,14 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           <div className="mt-5 hidden flex-col gap-3 lg:flex">
             <DownloadBar result={result} latest={latestWithSave} />
             <ShareActions result={result} latest={latest} link={link} />
+            <div className="flex justify-center">
+              <PrintKit result={result} state={debounced} />
+            </div>
           </div>
         </div>
-        <div className="lg:hidden">
+        <div className="flex flex-col items-center gap-1 lg:hidden">
           <ShareActions result={result} latest={latest} link={link} />
+          <PrintKit result={result} state={debounced} />
         </div>
         {/* Mobile: the download bar sticks to the bottom while the generator is on screen, and
           stops at its end so it never covers the content below. */}

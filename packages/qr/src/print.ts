@@ -1,6 +1,13 @@
 import type { QrMatrix } from './encode.ts';
 import { parsePath, type Segment } from './path.ts';
-import { drawQr, FRAME_FONT, type Paint, type SceneItem, type SvgOptions } from './svg.ts';
+import {
+  drawQr,
+  FRAME_FONT,
+  type Paint,
+  type Scene,
+  type SceneItem,
+  type SvgOptions,
+} from './svg.ts';
 
 /** Pixels of an image, 4 bytes (RGBA) per pixel, rows from the top. */
 export interface RasterImage {
@@ -194,8 +201,7 @@ async function rasterText(
 }
 
 /** Prepares what both writers need: the scene, the logo pixels and the text images. */
-async function prepare(matrix: QrMatrix, options: PrintOptions, env: PrintEnv) {
-  const scene = drawQr(matrix, options);
+async function prepare(scene: Scene, pageWidth: number | undefined, env: PrintEnv) {
   const images = new Map<string, RasterImage>();
   const texts = new Map<SceneItem, PlacedText | null>();
   const visit = async (items: SceneItem[]) => {
@@ -208,7 +214,7 @@ async function prepare(matrix: QrMatrix, options: PrintOptions, env: PrintEnv) {
     }
   };
   await visit(scene.items);
-  const width = options.width ?? DEFAULT_PRINT_WIDTH;
+  const width = pageWidth ?? DEFAULT_PRINT_WIDTH;
   const scale = width / scene.width;
   return { scene, images, texts, width, height: scene.height * scale, scale };
 }
@@ -255,12 +261,25 @@ function shadingDict(paint: Exclude<Paint, string>): string {
  * image with its transparency, and the frame text in Helvetica Bold (or as a sharp stencil for
  * other scripts). The page is the size of the code, frame included.
  */
-export async function renderPdf(
+export function renderPdf(
   matrix: QrMatrix,
   options: PrintOptions = {},
   env: PrintEnv = browserPrintEnv(),
 ): Promise<Uint8Array> {
-  const { scene, images, texts, width, height, scale } = await prepare(matrix, options, env);
+  return renderScenePdf(drawQr(matrix, options), options.width, options.label ?? 'QR code', env);
+}
+
+/**
+ * Any scene (a code, a printable kit) as a one-page vector PDF `width` points wide (1/72 inch),
+ * the height following the scene's proportions.
+ */
+export async function renderScenePdf(
+  source: Scene,
+  pageWidth: number | undefined,
+  title: string,
+  env: PrintEnv = browserPrintEnv(),
+): Promise<Uint8Array> {
+  const { scene, images, texts, width, height, scale } = await prepare(source, pageWidth, env);
 
   // Objects are numbered from 1; 1 catalog, 2 pages, 3 page, 4 content, 5 info, then resources.
   const objects: Array<Uint8Array | null> = [null, null, null, null, null];
@@ -354,9 +373,15 @@ export async function renderPdf(
           );
           break;
         }
-        case 'group':
-          ops.push(`q 1 0 0 1 ${f(item.dx)} ${f(item.dy)} cm`, ...(await draw(item.items)), 'Q');
+        case 'group': {
+          const s = (item.scale ?? 1) * (item.flip ? -1 : 1);
+          ops.push(
+            `q ${f(s)} 0 0 ${f(s)} ${f(item.dx)} ${f(item.dy)} cm`,
+            ...(await draw(item.items)),
+            'Q',
+          );
           break;
+        }
       }
     }
     return ops;
@@ -384,9 +409,7 @@ export async function renderPdf(
     `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(width)} ${f(height)}] /Resources << ${resources} >> /Contents 4 0 R >>`,
   );
   objects[3] = await stream('', text(content));
-  objects[4] = text(
-    `<< /Title ${pdfInfoString(options.label ?? 'QR code')} /Producer (QRevermore) >>`,
-  );
+  objects[4] = text(`<< /Title ${pdfInfoString(title)} /Producer (QRevermore) >>`);
 
   const parts: Uint8Array[] = [
     text('%PDF-1.4\n%'),
@@ -487,7 +510,11 @@ export async function renderEps(
   options: PrintOptions = {},
   env: PrintEnv = browserPrintEnv(),
 ): Promise<Uint8Array> {
-  const { scene, images, texts, width, height, scale } = await prepare(matrix, options, env);
+  const { scene, images, texts, width, height, scale } = await prepare(
+    drawQr(matrix, options),
+    options.width,
+    env,
+  );
   const background = options.background === null ? '#ffffff' : (options.background ?? '#ffffff');
 
   const prolog: string[] = [];
@@ -560,7 +587,7 @@ export async function renderEps(
         }
         case 'group':
           ops.push(
-            `gsave ${f(item.dx)} ${f(item.dy)} translate`,
+            `gsave ${f(item.dx)} ${f(item.dy)} translate ${f((item.scale ?? 1) * (item.flip ? -1 : 1))} dup scale`,
             ...(await draw(item.items)),
             'grestore',
           );

@@ -115,7 +115,8 @@ export type SceneItem =
   | { kind: 'image'; x: number; y: number; width: number; height: number; src: string }
   /** One line of bold text, centered on (x, y) both ways. */
   | { kind: 'text'; x: number; y: number; size: number; text: string; fill: string }
-  | { kind: 'group'; dx: number; dy: number; items: SceneItem[] };
+  /** Items moved by (dx, dy), scaled by `scale` (1) and turned upside down when `flip`. */
+  | { kind: 'group'; dx: number; dy: number; scale?: number; flip?: boolean; items: SceneItem[] };
 
 export interface Scene {
   width: number;
@@ -188,7 +189,14 @@ const circleReversed = (cx: number, cy: number, r: number): string =>
   `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 1 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 1 ${n(-2 * r)} 0z`;
 
 /** A rounded rectangle; `reverse` draws it counter-clockwise (to cut a hole with nonzero fill). */
-function roundedRect(x: number, y: number, w: number, h: number, r: number, reverse = false) {
+export function roundedRect(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  reverse = false,
+) {
   if (!r)
     return reverse
       ? `M${n(x)} ${n(y)}v${n(h)}h${n(w)}v${n(-h)}z`
@@ -496,6 +504,14 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
   return { width, height, items, crisp };
 }
 
+/** The SVG transform of a group: its translation, then its scale and half turn. */
+function groupTransform(item: Extract<SceneItem, { kind: 'group' }>): string {
+  const s = (item.scale ?? 1) * (item.flip ? -1 : 1);
+  return s === 1
+    ? `translate(${n(item.dx)} ${n(item.dy)})`
+    : `matrix(${n(s)} 0 0 ${n(s)} ${n(item.dx)} ${n(item.dy)})`;
+}
+
 /** Writes a paint as a fill attribute, adding its gradient definition to `defs` when needed. */
 function svgFill(paint: Paint, defs: string[]): string {
   if (typeof paint === 'string') return paint;
@@ -522,7 +538,7 @@ function svgItems(items: SceneItem[], defs: string[]): string {
         case 'text':
           return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${FRAME_FONT}" font-size="${n(item.size)}" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeXml(item.text)}</text>`;
         case 'group':
-          return `<g transform="translate(${n(item.dx)} ${n(item.dy)})">${svgItems(item.items, defs)}</g>`;
+          return `<g transform="${groupTransform(item)}">${svgItems(item.items, defs)}</g>`;
       }
     })
     .join('');
@@ -530,7 +546,12 @@ function svgItems(items: SceneItem[], defs: string[]): string {
 
 /** The code as a standalone SVG document. */
 export function renderSvg(matrix: QrMatrix, options: SvgOptions = {}): string {
-  const { width, height, items, crisp } = drawQr(matrix, options);
+  return sceneToSvg(drawQr(matrix, options), options);
+}
+
+/** Any scene (a code, a printable kit) as a standalone SVG document. */
+export function sceneToSvg(scene: Scene, options: Pick<SvgOptions, 'size' | 'label'> = {}): string {
+  const { width, height, items, crisp } = scene;
   const defs: string[] = [];
   const body = svgItems(items, defs);
   const pixels = options.size !== undefined ? Math.round(options.size) : null;

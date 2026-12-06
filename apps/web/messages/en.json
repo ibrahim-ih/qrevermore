@@ -32,7 +32,8 @@
     "contact": "Contact",
     "guides": "Guides",
     "cookies": "Cookie settings",
-    "reader": "QR code reader"
+    "reader": "QR code reader",
+    "batch": "Bulk generator"
   },
   "home": {
     "hero": {
@@ -416,6 +417,41 @@
       "hint": "Your last 10 downloads, kept on this device only.",
       "restore": "Open again: {label}",
       "clear": "Clear history"
+    },
+    "print": {
+      "open": "Print kit",
+      "title": "Print kit",
+      "close": "Close",
+      "kit": "Layout",
+      "headline": "Big text",
+      "subline": "Small text (optional)",
+      "defaultHeadline": "Scan me",
+      "showPassword": "Print the password",
+      "sheetSize": "Size of each code",
+      "sheetSizeValue": "{cm, number} cm wide",
+      "guideTitle": "Print size",
+      "guide": "The code prints {cm, number} cm wide: it scans from about {meters, number} m. A PNG of this size needs {pixels, number} px at 300 DPI.",
+      "tooSmall": "Each dot is only {mm, number} mm: it may blur when printed. Choose a bigger size or less content.",
+      "download": "Download PDF",
+      "error": "The PDF couldn’t be made. Please try again.",
+      "local": "Vector PDF made on your device: print at 100 % (actual size).",
+      "preview": "Preview of the {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Scan to connect",
+      "network": "Network",
+      "password": "Password",
+      "kits": {
+        "wifi-card": "Wi-Fi card",
+        "table-tent": "Table tent",
+        "business-card": "Business card",
+        "sheet": "A4 sheet"
+      },
+      "about": {
+        "wifi-card": "An A6 card for the fridge or the front desk, with the network name and password under the code.",
+        "table-tent": "An A4 sheet in landscape: fold it in the middle and it stands on a table, readable from both sides.",
+        "business-card": "An 85 × 55 mm card with your name and details next to the code, ready for a printer.",
+        "sheet": "An A4 page filled with the same code, with dashed lines to cut along."
+      }
     }
   },
   "cloud": {
@@ -515,6 +551,28 @@
           "text": "Everything is stored in the code itself: no link, no service, nothing that can expire."
         }
       }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "Bulk QR code generator",
+      "list": "Links or CSV, one code per row",
+      "hint": "Paste links or text, one per line, or a CSV with url, name and caption columns. Up to {max} rows.",
+      "file": "Open a CSV file",
+      "example": "Load an example",
+      "fileTooBig": "This file is too large: a list of links weighs much less than 2 MB.",
+      "style": "Style",
+      "presets": "Our styles",
+      "format": "Format",
+      "caption": "Text under each code (the caption column, or the link)",
+      "summary": "{count, plural, =0 {No code ready yet.} one {# code ready.} other {# codes ready.}}",
+      "skipped": "{count, plural, one {# row was left out} other {# rows were left out}}: {max} at most.",
+      "rowError": "Line {line}: {reason}",
+      "moreErrors": "…and {count} more.",
+      "previews": "First codes",
+      "download": "{count, plural, =0 {Download ZIP} one {Download ZIP (# code)} other {Download ZIP (# codes)}}",
+      "progress": "Making codes: {done} / {total}",
+      "local": "Made on your device: nothing is uploaded."
     }
   }
 }

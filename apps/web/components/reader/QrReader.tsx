@@ -6,6 +6,7 @@ import {
   CameraOff,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
   ImageUp,
@@ -299,35 +300,6 @@ export function QrReader() {
               )}
             </div>
 
-            <div
-              className={`flex items-start gap-3 rounded-(--radius-input) p-4 ${
-                warn
-                  ? 'bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100'
-                  : 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100'
-              }`}
-            >
-              {warn ? (
-                <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-              ) : (
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-              )}
-              <div className="flex flex-col gap-1">
-                <p className="font-semibold" data-testid="reader-verdict">
-                  {t(`reader.tool.durability.${durability.status}.title`)}
-                </p>
-                <p className="text-sm">
-                  {durability.status === 'dynamic' || durability.status === 'shortener'
-                    ? t(`reader.tool.durability.${durability.status}.text`, {
-                        service: durability.service,
-                        host: durability.host,
-                      })
-                    : durability.status === 'link'
-                      ? t('reader.tool.durability.link.text', { host: durability.host })
-                      : t('reader.tool.durability.self-contained.text')}
-                </p>
-              </div>
-            </div>
-
             {result.safety.level !== 'ok' && (
               <div
                 role="alert"
@@ -355,6 +327,40 @@ export function QrReader() {
                 </div>
               </div>
             )}
+
+            <div
+              className={`flex items-start gap-3 rounded-(--radius-input) p-4 ${
+                warn
+                  ? 'bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100'
+                  : result.safety.level !== 'ok'
+                    ? // Lasting doesn't make it safe: no reassuring green next to a phishing sign.
+                      'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+                    : 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100'
+              }`}
+            >
+              {warn ? (
+                <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              ) : result.safety.level !== 'ok' ? (
+                <Clock className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              ) : (
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              )}
+              <div className="flex flex-col gap-1">
+                <p className="font-semibold" data-testid="reader-verdict">
+                  {t(`reader.tool.durability.${durability.status}.title`)}
+                </p>
+                <p className="text-sm">
+                  {durability.status === 'dynamic' || durability.status === 'shortener'
+                    ? t(`reader.tool.durability.${durability.status}.text`, {
+                        service: durability.service,
+                        host: durability.host,
+                      })
+                    : durability.status === 'link'
+                      ? t('reader.tool.durability.link.text', { host: durability.host })
+                      : t('reader.tool.durability.self-contained.text')}
+                </p>
+              </div>
+            </div>
 
             {warn ? (
               <form

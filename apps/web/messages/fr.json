@@ -32,7 +32,8 @@
     "contact": "Contact",
     "guides": "Guides",
     "cookies": "Gestion des cookies",
-    "reader": "Lecteur de QR code"
+    "reader": "Lecteur de QR code",
+    "batch": "Génération en masse"
   },
   "home": {
     "hero": {
@@ -550,6 +551,28 @@
           "text": "Tout est enregistré dans le code lui-même : pas de lien, pas de service, rien qui puisse expirer."
         }
       }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "Générateur de QR codes en masse",
+      "list": "Liens ou CSV, un code par ligne",
+      "hint": "Collez des liens ou du texte, un par ligne, ou un CSV avec les colonnes url, nom et légende. Jusqu’à {max} lignes.",
+      "file": "Ouvrir un fichier CSV",
+      "example": "Charger un exemple",
+      "fileTooBig": "Ce fichier est trop lourd : une liste de liens pèse bien moins de 2 Mo.",
+      "style": "Style",
+      "presets": "Nos styles",
+      "format": "Format",
+      "caption": "Texte sous chaque code (la colonne légende, ou le lien)",
+      "summary": "{count, plural, =0 {Aucun code prêt pour l’instant.} one {# code prêt.} other {# codes prêts.}}",
+      "skipped": "{count, plural, one {# ligne a été ignorée} other {# lignes ont été ignorées}} : {max} au maximum.",
+      "rowError": "Ligne {line} : {reason}",
+      "moreErrors": "…et {count} de plus.",
+      "previews": "Premiers codes",
+      "download": "{count, plural, =0 {Télécharger le ZIP} one {Télécharger le ZIP (# code)} other {Télécharger le ZIP (# codes)}}",
+      "progress": "Création des codes : {done} / {total}",
+      "local": "Créé sur votre appareil : rien n’est envoyé."
     }
   }
 }

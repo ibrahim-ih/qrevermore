@@ -32,7 +32,8 @@
     "contact": "Contato",
     "guides": "Guias",
     "cookies": "Configurar cookies",
-    "reader": "Leitor de QR code"
+    "reader": "Leitor de QR code",
+    "batch": "Geração em massa"
   },
   "home": {
     "hero": {
@@ -550,6 +551,28 @@
           "text": "Tudo está guardado no próprio código: sem link, sem serviço, nada que possa expirar."
         }
       }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "Gerador de QR codes em massa",
+      "list": "Links ou CSV, um código por linha",
+      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas.",
+      "file": "Abrir um arquivo CSV",
+      "example": "Carregar um exemplo",
+      "fileTooBig": "Este arquivo é grande demais: uma lista de links pesa bem menos de 2 MB.",
+      "style": "Estilo",
+      "presets": "Nossos estilos",
+      "format": "Formato",
+      "caption": "Texto sob cada código (a coluna legenda, ou o link)",
+      "summary": "{count, plural, =0 {Nenhum código pronto ainda.} one {# código pronto.} other {# códigos prontos.}}",
+      "skipped": "{count, plural, one {# linha ficou de fora} other {# linhas ficaram de fora}}: no máximo {max}.",
+      "rowError": "Linha {line}: {reason}",
+      "moreErrors": "…e mais {count}.",
+      "previews": "Primeiros códigos",
+      "download": "{count, plural, =0 {Baixar ZIP} one {Baixar ZIP (# código)} other {Baixar ZIP (# códigos)}}",
+      "progress": "Criando códigos: {done} / {total}",
+      "local": "Criado no seu aparelho: nada é enviado."
     }
   }
 }

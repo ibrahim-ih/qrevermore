@@ -32,7 +32,8 @@
     "contact": "Kontakt",
     "guides": "Ratgeber",
     "cookies": "Cookie-Einstellungen",
-    "reader": "QR-Code-Leser"
+    "reader": "QR-Code-Leser",
+    "batch": "Massenerstellung"
   },
   "home": {
     "hero": {
@@ -550,6 +551,28 @@
           "text": "Alles steckt im Code selbst: kein Link, kein Dienst, nichts, was ablaufen kann."
         }
       }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "QR-Codes in großer Menge erstellen",
+      "list": "Links oder CSV, ein Code pro Zeile",
+      "hint": "Fügen Sie Links oder Text ein, einen pro Zeile, oder eine CSV mit den Spalten url, name und beschriftung. Bis zu {max} Zeilen.",
+      "file": "CSV-Datei öffnen",
+      "example": "Beispiel laden",
+      "fileTooBig": "Diese Datei ist zu groß: Eine Linkliste wiegt viel weniger als 2 MB.",
+      "style": "Stil",
+      "presets": "Unsere Stile",
+      "format": "Format",
+      "caption": "Text unter jedem Code (Spalte „beschriftung“ oder der Link)",
+      "summary": "{count, plural, =0 {Noch kein Code bereit.} one {# Code bereit.} other {# Codes bereit.}}",
+      "skipped": "{count, plural, one {# Zeile wurde ausgelassen} other {# Zeilen wurden ausgelassen}}: höchstens {max}.",
+      "rowError": "Zeile {line}: {reason}",
+      "moreErrors": "…und {count} weitere.",
+      "previews": "Erste Codes",
+      "download": "{count, plural, =0 {ZIP herunterladen} one {ZIP herunterladen (# Code)} other {ZIP herunterladen (# Codes)}}",
+      "progress": "Codes werden erstellt: {done} / {total}",
+      "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen."
     }
   }
 }

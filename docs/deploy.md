@@ -147,6 +147,7 @@ in **Admin → Custom definitions** to break them down):
 | `qr_downloaded`     | `type`, `format` (`png` / `svg` / `pdf` / `eps`), `has_logo`, `preset` | a code is downloaded                                    |
 | `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable`        | the scan check warns about a design                     |
 | `kit_downloaded`    | `kit` (`wifi-card` / `table-tent` / `business-card` / `sheet`), `type` | a printable kit is downloaded                           |
+| `batch_downloaded`  | `count`, `format` (`png` / `svg` / `pdf`)                              | a ZIP of codes is downloaded from `/batch`              |
 | `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                             | language menu, or the automatic redirect on first visit |
 | `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                              | a server job ends (server features on, v2)              |
 

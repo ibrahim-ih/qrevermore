@@ -7,7 +7,8 @@
     "skipToContent": "Skip to content"
   },
   "header": {
-    "home": "{name} home"
+    "home": "{name} home",
+    "reader": "QR code reader"
   },
   "language": {
     "label": "Language: {language}. Change language",
@@ -30,7 +31,8 @@
     "github": "Source code",
     "contact": "Contact",
     "guides": "Guides",
-    "cookies": "Cookie settings"
+    "cookies": "Cookie settings",
+    "reader": "QR code reader"
   },
   "home": {
     "hero": {
@@ -42,7 +44,7 @@
       "title": "How does it work?",
       "step1": "Choose what the code opens: a link, a Wi-Fi network, a contact card or text.",
       "step2": "Fill in the form: the preview updates as you type.",
-      "step3": "Download it as PNG or SVG, then print it or share it anywhere."
+      "step3": "Download it as PNG, SVG, PDF or EPS, then print it or share it anywhere."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -52,12 +54,12 @@
       "a2": "No. The code is made in your browser. Your links, Wi-Fi password and contact details never leave your device.",
       "q3": "Is it really free?",
       "a3": "Yes: free, with no sign-up, no watermark, no ads and no limit, including for commercial use.",
-      "q4": "PNG or SVG?",
-      "a4": "PNG works everywhere, on screens and for most printing. SVG stays sharp at any size: best for print shops and large formats."
+      "q4": "Which format: PNG, SVG, PDF or EPS?",
+      "a4": "PNG works everywhere, on screens and for most printing. SVG, PDF and EPS are vector files that stay sharp at any size, with your colors, gradient, logo and frame: best for print shops and large formats."
     },
     "why": {
       "title": "Why make your QR code with QRevermore?",
-      "free": "Free for real: no sign-up, no watermark, no ads, PNG and SVG at any size.",
+      "free": "Free for real: no sign-up, no watermark, no ads, PNG, SVG, PDF and EPS at any size.",
       "forever": "Static codes that never expire: no redirect, no trial that switches your printed codes off.",
       "private": "Private by design: your links, Wi-Fi passwords and contacts never leave your device.",
       "checked": "Checked before you download: every code is read back, with a one-click fix if a design might not scan."
@@ -162,6 +164,9 @@
     "download": {
       "png": "Download PNG",
       "svg": "Download SVG",
+      "pdf": "Download PDF (vector, for print)",
+      "eps": "Download EPS (vector, for print)",
+      "more": "Other formats",
       "done": "Downloaded",
       "error": "The download failed. Please try again.",
       "local": "Made on your device: nothing is uploaded."
@@ -426,5 +431,57 @@
     "refuse": "Refuse",
     "more": "Privacy policy",
     "label": "Cookie consent"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Drop a photo or a screenshot of a QR code here",
+      "choose": "Choose an image",
+      "camera": "Use the camera",
+      "stopCamera": "Stop the camera",
+      "cameraHint": "Point the camera at the QR code.",
+      "cameraError": "The camera isn’t available. Allow it in your browser’s settings, or choose a photo.",
+      "paste": "You can also paste a screenshot (Ctrl+V or ⌘V).",
+      "reading": "Reading the code…",
+      "notFound": "No QR code found in this image. Try a sharper photo, closer to the code.",
+      "resultTitle": "This code holds {kind}",
+      "copy": "Copy the content",
+      "copied": "Copied",
+      "open": "Open the link",
+      "finalUrl": "Final address",
+      "finalUrlHint": "Open the link once to see where it leads, then paste that address here.",
+      "makeStatic": "Make a static code",
+      "makeCopy": "Make a static copy of this code",
+      "privacy": "The image is read on your device: nothing is uploaded.",
+      "kinds": {
+        "url": "a link",
+        "wifi": "a Wi-Fi network",
+        "contact": "a contact card",
+        "event": "an event",
+        "email": "an email",
+        "phone": "a phone number",
+        "sms": "a text message",
+        "geo": "a location",
+        "payment": "a SEPA payment",
+        "text": "text"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "This code may stop working",
+          "text": "It goes through {service} ({host}), a dynamic QR code service. It only works while its owner’s account is active: when the trial or subscription ends, visitors see the service’s page instead."
+        },
+        "shortener": {
+          "title": "This code depends on a link shortener",
+          "text": "It goes through {service} ({host}). Whoever owns the short link can change where it leads, and it stops working if the link is deleted."
+        },
+        "link": {
+          "title": "This code won’t expire",
+          "text": "It points straight to {host}, with no QR service in between. It works as long as that website does."
+        },
+        "self-contained": {
+          "title": "This code works forever",
+          "text": "Everything is stored in the code itself: no link, no service, nothing that can expire."
+        }
+      }
+    }
   }
 }

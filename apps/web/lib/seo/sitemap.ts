@@ -1,6 +1,7 @@
 import { CONTENT_TYPES } from '@qrevermore/qr';
 
 import { GUIDE_SLUGS, GUIDES_UPDATED } from '@/content/guides/index.ts';
+import { READER_PATH, READER_UPDATED } from '@/content/reader/index.ts';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 
 import { localizedPath } from '../alternates.ts';
@@ -30,6 +31,7 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
       locales: [...LOCALE_CODES],
       lastModified: SITE_UPDATED,
     })),
+    { path: READER_PATH, locales: [...LOCALE_CODES], lastModified: READER_UPDATED },
     { path: '/guides', locales: [...LOCALE_CODES], lastModified: GUIDES_UPDATED },
     ...GUIDE_SLUGS.map((slug) => ({
       path: `/guides/${slug}`,

@@ -170,3 +170,26 @@ test('a gradient and two-part corners give a code that scans', async ({ page }) 
   expect(await svg()).toContain('fill="#b91c1c"');
   expect(await scan(page, await downloadPng(page))).toBe('https://qrevermore.com/menu');
 });
+
+test('PDF and EPS downloads keep the design, with any frame text', async ({ page }) => {
+  await page.goto('/ar');
+  await page.getByRole('textbox').first().fill('qrevermore.com/menu');
+  await page.getByText('تخصيص', { exact: true }).click();
+  await expect(page.getByTestId('customize-panel')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'إضافة إطار مع دعوة لاتخاذ إجراء' }).check();
+
+  for (const format of ['pdf', 'eps'] as const) {
+    const pending = page.waitForEvent('download');
+    await page.getByRole('button', { name: new RegExp(format.toUpperCase()) }).click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toMatch(new RegExp(`^qrevermore-url-.+\\.${format}$`));
+    const file = await readFile((await download.path()) as string, 'latin1');
+    if (format === 'pdf') {
+      expect(file.startsWith('%PDF-1.4')).toBe(true);
+      expect(file).toContain('/ImageMask true');
+    } else {
+      expect(file.startsWith('%!PS-Adobe-3.0 EPSF-3.0')).toBe(true);
+      expect(file).toContain('imagemask');
+    }
+  }
+});

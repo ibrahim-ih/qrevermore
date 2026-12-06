@@ -7,7 +7,8 @@
     "skipToContent": "Ir al contenido"
   },
   "header": {
-    "home": "Inicio de {name}"
+    "home": "Inicio de {name}",
+    "reader": "Lector de QR"
   },
   "language": {
     "label": "Idioma: {language}. Cambiar idioma",
@@ -30,7 +31,8 @@
     "github": "Código fuente",
     "contact": "Contacto",
     "guides": "Guías",
-    "cookies": "Configurar cookies"
+    "cookies": "Configurar cookies",
+    "reader": "Lector de QR"
   },
   "home": {
     "hero": {
@@ -42,7 +44,7 @@
       "title": "¿Cómo funciona?",
       "step1": "Elige qué abre el código: un enlace, una red wifi, una tarjeta de contacto o un texto.",
       "step2": "Rellena el formulario: la vista previa se actualiza mientras escribes.",
-      "step3": "Descárgalo en PNG o SVG y luego imprímelo o compártelo donde quieras."
+      "step3": "Descárgalo en PNG, SVG, PDF o EPS y luego imprímelo o compártelo donde quieras."
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -52,12 +54,12 @@
       "a2": "No. El código se crea en tu navegador. Tus enlaces, tu contraseña wifi y tus datos de contacto nunca salen de tu dispositivo.",
       "q3": "¿De verdad es gratis?",
       "a3": "Sí: gratis, sin registro, sin marca de agua, sin anuncios y sin límites, también para uso comercial.",
-      "q4": "¿PNG o SVG?",
-      "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. El SVG se ve nítido a cualquier tamaño: ideal para imprentas y grandes formatos."
+      "q4": "¿Qué formato: PNG, SVG, PDF o EPS?",
+      "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. SVG, PDF y EPS son archivos vectoriales que se ven nítidos a cualquier tamaño, con tus colores, degradado, logo y marco: ideales para imprentas y grandes formatos."
     },
     "why": {
       "title": "¿Por qué crear tu código QR con QRevermore?",
-      "free": "Gratis de verdad: sin registro, sin marca de agua, sin anuncios, en PNG y SVG a cualquier tamaño.",
+      "free": "Gratis de verdad: sin registro, sin marca de agua, sin anuncios, en PNG, SVG, PDF y EPS a cualquier tamaño.",
       "forever": "Códigos estáticos que nunca caducan: sin redirección ni pruebas que apaguen tus códigos impresos.",
       "private": "Privado por diseño: tus enlaces, contraseñas wifi y contactos nunca salen de tu dispositivo.",
       "checked": "Comprobado antes de descargar: cada código se lee de nuevo, con un arreglo de un clic si un diseño podría no escanearse."
@@ -162,6 +164,9 @@
     "download": {
       "png": "Descargar PNG",
       "svg": "Descargar SVG",
+      "pdf": "Descargar en PDF (vectorial, para imprimir)",
+      "eps": "Descargar en EPS (vectorial, para imprimir)",
+      "more": "Otros formatos",
       "done": "Descargado",
       "error": "La descarga ha fallado. Inténtalo de nuevo.",
       "local": "Hecho en tu dispositivo: no se sube nada."
@@ -426,5 +431,57 @@
     "refuse": "Rechazar",
     "more": "Política de privacidad",
     "label": "Consentimiento de cookies"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Suelta aquí una foto o una captura de un código QR",
+      "choose": "Elegir una imagen",
+      "camera": "Usar la cámara",
+      "stopCamera": "Detener la cámara",
+      "cameraHint": "Apunta la cámara al código QR.",
+      "cameraError": "La cámara no está disponible. Permítela en los ajustes del navegador o elige una foto.",
+      "paste": "También puedes pegar una captura (Ctrl+V o ⌘V).",
+      "reading": "Leyendo el código…",
+      "notFound": "No se encontró ningún código QR en esta imagen. Prueba con una foto más nítida y más cerca del código.",
+      "resultTitle": "Este código contiene {kind}",
+      "copy": "Copiar el contenido",
+      "copied": "Copiado",
+      "open": "Abrir el enlace",
+      "finalUrl": "Dirección final",
+      "finalUrlHint": "Abre el enlace una vez para ver adónde lleva y pega aquí esa dirección.",
+      "makeStatic": "Crear un código estático",
+      "makeCopy": "Crear una copia estática de este código",
+      "privacy": "La imagen se lee en tu dispositivo: no se sube nada.",
+      "kinds": {
+        "url": "un enlace",
+        "wifi": "una red wifi",
+        "contact": "una tarjeta de contacto",
+        "event": "un evento",
+        "email": "un correo",
+        "phone": "un número de teléfono",
+        "sms": "un SMS",
+        "geo": "una ubicación",
+        "payment": "un pago SEPA",
+        "text": "texto"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Este código puede dejar de funcionar",
+          "text": "Pasa por {service} ({host}), un servicio de códigos QR dinámicos. Solo funciona mientras la cuenta de su dueño esté activa: cuando termina la prueba o la suscripción, los visitantes ven la página del servicio."
+        },
+        "shortener": {
+          "title": "Este código depende de un acortador de enlaces",
+          "text": "Pasa por {service} ({host}). Quien controla el enlace corto puede cambiar su destino, y deja de funcionar si el enlace se borra."
+        },
+        "link": {
+          "title": "Este código no caducará",
+          "text": "Apunta directamente a {host}, sin ningún servicio de QR en medio. Funciona mientras exista esa web."
+        },
+        "self-contained": {
+          "title": "Este código funciona para siempre",
+          "text": "Todo está guardado en el propio código: sin enlace, sin servicio, nada que pueda caducar."
+        }
+      }
+    }
   }
 }

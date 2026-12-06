@@ -70,7 +70,7 @@ apps/
   web/        Next.js app (static export) and the Pages Function for languages
   api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
 packages/
-  qr/         QR engine: payload builders, encoding, SVG rendering, PNG export
+  qr/         QR engine: payload builders, encoding, SVG rendering, PNG, PDF and EPS export
   types/      shared API types and error codes
   config/     tsconfig and ESLint presets
 docker/       API image, local compose stack and smoke test

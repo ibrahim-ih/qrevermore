@@ -4,6 +4,7 @@ import {
   EYE_STYLES,
   GRADIENT_ANGLES,
   GRADIENT_TYPES,
+  MAX_CAPTION,
   PNG_SIZES,
   PRESETS,
   type QrContentType,
@@ -106,6 +107,14 @@ export function decodeDesign(
       : d.frame === null
         ? null
         : undefined;
+  const caption =
+    d.caption === null
+      ? null
+      : d.caption &&
+          typeof d.caption === 'object' &&
+          typeof (d.caption as { text?: unknown }).text === 'string'
+        ? { text: (d.caption as { text: string }).text.slice(0, MAX_CAPTION) }
+        : undefined;
   let gradient: DesignGradient | null | undefined;
   if (d.gradient === null) gradient = null;
   else if (d.gradient && typeof d.gradient === 'object') {
@@ -135,6 +144,7 @@ export function decodeDesign(
       quietZone: typeof d.quietZone === 'number' ? d.quietZone : undefined,
       pngSize: oneOf(PNG_SIZES, d.pngSize),
       frame,
+      caption,
     }).filter(([, value]) => value !== undefined),
   );
   let design = updateDesign(completeDesign({ ...base.design, logo: null }), patch);

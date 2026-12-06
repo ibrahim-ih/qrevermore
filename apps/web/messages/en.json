@@ -249,12 +249,16 @@
           "square": "Square",
           "rounded": "Rounded",
           "dots": "Dots",
-          "classy": "Classy"
+          "classy": "Classy",
+          "diamond": "Diamonds",
+          "vertical": "Vertical bars",
+          "horizontal": "Horizontal bars"
         },
         "eyeStyle": {
           "square": "Square",
           "rounded": "Rounded",
-          "circle": "Circle"
+          "circle": "Circle",
+          "leaf": "Leaf"
         }
       },
       "advanced": {
@@ -287,8 +291,37 @@
           "call": "Scan to call us",
           "follow": "Scan to follow us",
           "review": "Scan to leave a review",
-          "pay": "Scan to pay"
+          "pay": "Scan to pay",
+          "shop": "Scan to shop",
+          "listing": "Scan for the listing",
+          "book": "Scan to book"
         }
+      },
+      "templates": {
+        "title": "Templates",
+        "hint": "A look and a call to action for your trade, in one click.",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hotel": "Hotel",
+        "shop": "Shop",
+        "event": "Event",
+        "realEstate": "Real estate",
+        "salon": "Salon",
+        "reviews": "Reviews"
+      },
+      "saved": {
+        "title": "My styles",
+        "name": "Style {number}",
+        "remove": "Remove {name}",
+        "save": "Save this style",
+        "failed": "Your browser didn’t let us save the style (private mode or storage full).",
+        "hint": "Kept on this device only, up to {max} styles."
+      },
+      "caption": {
+        "title": "Text under the code",
+        "enable": "Show a line of text under the code",
+        "text": "Text",
+        "hint": "Left empty, it shows what the code opens, for people who can’t scan it."
       }
     },
     "scan": {

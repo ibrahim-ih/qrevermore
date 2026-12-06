@@ -249,12 +249,16 @@
           "square": "Quadrados",
           "rounded": "Arredondados",
           "dots": "Círculos",
-          "classy": "Elegantes"
+          "classy": "Elegantes",
+          "diamond": "Losangos",
+          "vertical": "Barras verticais",
+          "horizontal": "Barras horizontais"
         },
         "eyeStyle": {
           "square": "Quadrados",
           "rounded": "Arredondados",
-          "circle": "Círculos"
+          "circle": "Círculos",
+          "leaf": "Folha"
         }
       },
       "advanced": {
@@ -287,8 +291,37 @@
           "call": "Escaneie para nos ligar",
           "follow": "Escaneie para nos seguir",
           "review": "Escaneie para avaliar",
-          "pay": "Escaneie para pagar"
+          "pay": "Escaneie para pagar",
+          "shop": "Escaneie para comprar",
+          "listing": "Escaneie para ver o anúncio",
+          "book": "Escaneie para reservar"
         }
+      },
+      "templates": {
+        "title": "Modelos",
+        "hint": "Um visual e uma chamada para ação para o seu negócio, em um clique.",
+        "restaurant": "Restaurante",
+        "cafe": "Café",
+        "hotel": "Hotel",
+        "shop": "Loja",
+        "event": "Evento",
+        "realEstate": "Imobiliária",
+        "salon": "Salão",
+        "reviews": "Avaliações"
+      },
+      "saved": {
+        "title": "Meus estilos",
+        "name": "Estilo {number}",
+        "remove": "Remover {name}",
+        "save": "Salvar este estilo",
+        "failed": "Seu navegador não permitiu salvar o estilo (modo privado ou armazenamento cheio).",
+        "hint": "Guardados só neste dispositivo, até {max} estilos."
+      },
+      "caption": {
+        "title": "Texto sob o código",
+        "enable": "Mostrar uma linha de texto sob o código",
+        "text": "Texto",
+        "hint": "Se ficar vazio, mostra o que o código abre, para quem não consegue escanear."
       }
     },
     "scan": {

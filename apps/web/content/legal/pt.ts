@@ -33,7 +33,7 @@ const pt: LegalContent = {
         heading: 'Cookies e armazenamento no seu navegador',
         body: [
           'O {name} usa um cookie funcional, NEXT_LOCALE, só se você escolher um idioma pelo botão de idioma; ele guarda essa escolha por um ano. Os cookies do Google Analytics (_ga e _ga_…) só são gravados se você os aceitar no aviso exibido na sua primeira visita, e duram no máximo 13 meses. Recusar é tão fácil quanto aceitar e não muda nada na ferramenta. Sua resposta fica guardada no seu navegador por seis meses, e você pode mudá-la a qualquer momento em “Configurar cookies”, no rodapé de cada página. Não há cookies de publicidade.',
-          'Seu navegador também guarda seu tema claro ou escuro, só no seu aparelho. Você pode apagá-lo quando quiser nas configurações do navegador. Ele também guarda os 10 últimos códigos que você baixa, para você poder reabri-los; eles nunca saem do seu aparelho, e o botão “Limpar histórico” os apaga.',
+          'Seu navegador também guarda seu tema claro ou escuro, só no seu aparelho. Você pode apagá-lo quando quiser nas configurações do navegador. Ele também guarda os 10 últimos códigos que você baixa, para você poder reabri-los; eles nunca saem do seu aparelho, e o botão “Limpar histórico” os apaga. Os estilos que você salva em “Meus estilos” também ficam lá, e você pode remover cada um.',
           'Quando você copia o link de um design, o conteúdo e o estilo ficam depois do # do endereço. Os navegadores nunca enviam essa parte a um servidor, e o link deixa de fora senhas de Wi-Fi e logos.',
         ],
       },

@@ -16,6 +16,9 @@ const CTAS = [
   'follow',
   'review',
   'pay',
+  'shop',
+  'listing',
+  'book',
 ] as const;
 type Cta = (typeof CTAS)[number];
 

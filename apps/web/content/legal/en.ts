@@ -33,7 +33,7 @@ const en: LegalContent = {
         heading: 'Cookies and storage in your browser',
         body: [
           '{name} sets one functional cookie, NEXT_LOCALE, only if you choose a language with the language button; it remembers that choice for one year. Google Analytics cookies (_ga and _ga_…) are set only if you accept them in the banner shown on your first visit, and last 13 months at most. Refusing is as easy as accepting and changes nothing in the tool. Your answer is kept in your browser for six months, and you can change it at any time with “Cookie settings” at the bottom of every page. There are no advertising cookies.',
-          'Your browser also keeps your light or dark theme on your device only. You can clear it at any time from your browser settings. The last 10 codes you download are also kept there, so you can reopen them; they never leave your device, and the “Clear history” button removes them.',
+          'Your browser also keeps your light or dark theme on your device only. You can clear it at any time from your browser settings. The last 10 codes you download are also kept there, so you can reopen them; they never leave your device, and the “Clear history” button removes them. The styles you save under “My styles” are kept there too, and you can remove each one.',
           'When you copy a link to a design, the content and style are written after the # in the address. Browsers never send that part to any server, and the link leaves out Wi-Fi passwords and logos.',
         ],
       },

@@ -249,12 +249,16 @@
           "square": "Carrés",
           "rounded": "Arrondis",
           "dots": "Ronds",
-          "classy": "Élégants"
+          "classy": "Élégants",
+          "diamond": "Losanges",
+          "vertical": "Barres verticales",
+          "horizontal": "Barres horizontales"
         },
         "eyeStyle": {
           "square": "Carrés",
           "rounded": "Arrondis",
-          "circle": "Ronds"
+          "circle": "Ronds",
+          "leaf": "Feuille"
         }
       },
       "advanced": {
@@ -287,8 +291,37 @@
           "call": "Scannez pour nous appeler",
           "follow": "Scannez pour nous suivre",
           "review": "Scannez pour laisser un avis",
-          "pay": "Scannez pour payer"
+          "pay": "Scannez pour payer",
+          "shop": "Scannez pour acheter",
+          "listing": "Scannez pour voir l’annonce",
+          "book": "Scannez pour réserver"
         }
+      },
+      "templates": {
+        "title": "Modèles",
+        "hint": "Un style et un appel à l’action pour votre métier, en un clic.",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hotel": "Hôtel",
+        "shop": "Boutique",
+        "event": "Événement",
+        "realEstate": "Immobilier",
+        "salon": "Salon",
+        "reviews": "Avis"
+      },
+      "saved": {
+        "title": "Mes styles",
+        "name": "Style {number}",
+        "remove": "Supprimer {name}",
+        "save": "Enregistrer ce style",
+        "failed": "Votre navigateur n’a pas permis d’enregistrer le style (navigation privée ou stockage plein).",
+        "hint": "Gardés sur cet appareil uniquement, jusqu’à {max} styles."
+      },
+      "caption": {
+        "title": "Texte sous le code",
+        "enable": "Afficher une ligne de texte sous le code",
+        "text": "Texte",
+        "hint": "Laissé vide, il affiche ce que le code ouvre, pour ceux qui ne peuvent pas le scanner."
       }
     },
     "scan": {

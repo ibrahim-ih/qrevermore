@@ -20,6 +20,7 @@ const DYNAMIC_PREFIXES = [
   'generator.vcard.',
   'generator.wifi.security',
   'generator.customize.presets.',
+  'generator.customize.templates.',
   'generator.customize.contrast.',
   'generator.customize.logo.errors.',
   'generator.customize.logo.icon.',

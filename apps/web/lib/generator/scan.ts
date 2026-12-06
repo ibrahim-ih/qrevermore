@@ -135,13 +135,17 @@ export async function checkScan(
   payload: string,
   design: Design,
   decode: Decoder,
+  /** What an empty caption shows (`captionOf`). */
+  caption = '',
 ): Promise<ScanReport> {
   const passes = async (d: Design) =>
     colorIssue(d) === null &&
-    (await decode(renderSvg(matrix, { ...svgOptionsOf(d), size: CHECK_SIZE }))) === payload;
+    (await decode(renderSvg(matrix, { ...svgOptionsOf(d, caption), size: CHECK_SIZE }))) ===
+      payload;
 
   const readable =
-    (await decode(renderSvg(matrix, { ...svgOptionsOf(design), size: CHECK_SIZE }))) === payload;
+    (await decode(renderSvg(matrix, { ...svgOptionsOf(design, caption), size: CHECK_SIZE }))) ===
+    payload;
   const issue: ScanIssue | null = readable ? colorIssue(design) : 'unreadable';
   if (issue === null) return { issue: null, fix: null };
 

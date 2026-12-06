@@ -249,12 +249,16 @@
           "square": "Eckig",
           "rounded": "Abgerundet",
           "dots": "Rund",
-          "classy": "Elegant"
+          "classy": "Elegant",
+          "diamond": "Rauten",
+          "vertical": "Senkrechte Balken",
+          "horizontal": "Waagerechte Balken"
         },
         "eyeStyle": {
           "square": "Eckig",
           "rounded": "Abgerundet",
-          "circle": "Rund"
+          "circle": "Rund",
+          "leaf": "Blatt"
         }
       },
       "advanced": {
@@ -287,8 +291,37 @@
           "call": "Scannen, um uns anzurufen",
           "follow": "Scannen und folgen",
           "review": "Scannen und bewerten",
-          "pay": "Scannen und bezahlen"
+          "pay": "Scannen und bezahlen",
+          "shop": "Zum Shop scannen",
+          "listing": "Zum Exposé scannen",
+          "book": "Zum Buchen scannen"
         }
+      },
+      "templates": {
+        "title": "Vorlagen",
+        "hint": "Ein Look und ein Aufruf zum Handeln für Ihre Branche, mit einem Klick.",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hotel": "Hotel",
+        "shop": "Laden",
+        "event": "Veranstaltung",
+        "realEstate": "Immobilien",
+        "salon": "Salon",
+        "reviews": "Bewertungen"
+      },
+      "saved": {
+        "title": "Meine Stile",
+        "name": "Stil {number}",
+        "remove": "{name} entfernen",
+        "save": "Diesen Stil speichern",
+        "failed": "Ihr Browser hat das Speichern verhindert (privater Modus oder Speicher voll).",
+        "hint": "Nur auf diesem Gerät gespeichert, bis zu {max} Stile."
+      },
+      "caption": {
+        "title": "Text unter dem Code",
+        "enable": "Eine Textzeile unter dem Code anzeigen",
+        "text": "Text",
+        "hint": "Leer gelassen, zeigt er, was der Code öffnet, für alle, die ihn nicht scannen können."
       }
     },
     "scan": {

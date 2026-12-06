@@ -12,9 +12,11 @@ const wifi: GeneratorState = {
     ...DEFAULT_DESIGN,
     preset: null,
     foreground: '#064e3b',
-    dotStyle: 'dots',
     logo: newLogo('data:image/png;base64,AAAA', 'logo.png'),
     frame: { text: 'Scan for Wi-Fi', color: null },
+    caption: { text: 'Wi-Fi: Home' },
+    dotStyle: 'diamond',
+    eyeStyle: 'leaf',
     pngSize: 2048,
   },
 };
@@ -26,8 +28,10 @@ describe('design links', () => {
     expect(restored?.wifi).toMatchObject({ ssid: 'Café ; Home', security: 'WPA', hidden: true });
     expect(restored?.design).toMatchObject({
       foreground: '#064e3b',
-      dotStyle: 'dots',
+      dotStyle: 'diamond',
+      eyeStyle: 'leaf',
       frame: { text: 'Scan for Wi-Fi', color: null },
+      caption: { text: 'Wi-Fi: Home' },
       pngSize: 2048,
     });
   });

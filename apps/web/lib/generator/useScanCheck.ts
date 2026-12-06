@@ -6,6 +6,7 @@ import { decodeSvg } from './decode.ts';
 import type { Design } from './design.ts';
 import type { GenerateResult } from './result.ts';
 import { checkScan, type ScanReport } from './scan.ts';
+import { captionOf } from './subject.ts';
 
 export type ScanState =
   { status: 'idle' } | { status: 'checking' } | { status: 'done'; report: ScanReport };
@@ -24,16 +25,18 @@ export function useScanCheck(result: GenerateResult, design: Design): ScanState 
   useEffect(() => {
     if (result.status !== 'ready') return;
     let current = true;
-    void checkScan(result.matrix, result.payload, design, decodeSvg).then((report) => {
-      if (!current) return;
-      setState({ for: result, scan: { status: 'done', report } });
-      if (report.issue) {
-        track({
-          name: 'scan_check_failed',
-          props: { reason: report.issue, fixable: report.fix !== null },
-        });
-      }
-    });
+    void checkScan(result.matrix, result.payload, design, decodeSvg, captionOf(result)).then(
+      (report) => {
+        if (!current) return;
+        setState({ for: result, scan: { status: 'done', report } });
+        if (report.issue) {
+          track({
+            name: 'scan_check_failed',
+            props: { reason: report.issue, fixable: report.fix !== null },
+          });
+        }
+      },
+    );
     return () => {
       current = false;
     };

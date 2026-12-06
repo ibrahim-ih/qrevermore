@@ -193,3 +193,47 @@ test('PDF and EPS downloads keep the design, with any frame text', async ({ page
     }
   }
 });
+
+test('a template, a caption and a saved style', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
+  await openCustomize(page);
+  await page.getByRole('button', { name: 'Restaurant' }).click();
+  await expect(page.getByRole('textbox', { name: 'Frame text' })).toHaveValue('Scan for the menu');
+  await page.getByRole('checkbox', { name: 'Show a line of text under the code' }).check();
+  const svg = async () =>
+    decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
+  await expect.poll(svg).toContain('>qrevermore.com/menu</text>');
+  expect(await svg()).toContain('fill="#7c2d12"');
+
+  // The PNG is taller than wide: read it at its own proportions.
+  const download = await downloadPng(page);
+  const base64 = (await readFile(await download.path())).toString('base64');
+  const { pixels, width, height } = await page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const width = 600;
+    const height = Math.round((600 * image.naturalHeight) / image.naturalWidth);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+    context.drawImage(image, 0, 0, width, height);
+    return { pixels: Array.from(context.getImageData(0, 0, width, height).data), width, height };
+  }, base64);
+  expect(height).toBeGreaterThan(width);
+  expect(jsQR(new Uint8ClampedArray(pixels), width, height)?.data).toBe(
+    'https://qrevermore.com/menu',
+  );
+
+  await page.getByRole('button', { name: 'Save this style' }).click();
+  await page.getByRole('radio', { name: 'Classic' }).check();
+  await expect.poll(svg).not.toContain('fill="#7c2d12"');
+  await page.getByRole('button', { name: 'Style 1', exact: true }).click();
+  await expect.poll(svg).toContain('fill="#7c2d12"');
+  await page.reload();
+  await openCustomize(page);
+  await page.getByRole('button', { name: 'Remove Style 1' }).click();
+  await expect(page.getByRole('button', { name: 'Style 1', exact: true })).toHaveCount(0);
+});

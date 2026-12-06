@@ -1,6 +1,6 @@
 'use client';
 
-import { type QrContent, type QrContentType, renderSvg } from '@qrevermore/qr';
+import { type QrContentType, renderSvg } from '@qrevermore/qr';
 import { ChevronDown, Palette } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
@@ -24,6 +24,7 @@ import {
   INITIAL_STATE,
   isBlank,
 } from '@/lib/generator/state.ts';
+import { captionOf, subject } from '@/lib/generator/subject.ts';
 import { useScanCheck } from '@/lib/generator/useScanCheck.ts';
 import { useDebounced } from '@/lib/useDebounced.ts';
 
@@ -96,42 +97,6 @@ const noSubscribe = () => () => {};
 /** The preview follows the typing after this pause, so it doesn't flicker on every key. */
 const PREVIEW_DELAY_MS = 150;
 
-/** Short, human description of what a code holds, for its text alternative. */
-function subject(content: QrContent, payload: string): string {
-  switch (content.type) {
-    case 'url':
-      return payload;
-    case 'text':
-      return payload.length > 80 ? `${payload.slice(0, 80)}…` : payload;
-    case 'wifi':
-      return content.ssid;
-    case 'vcard':
-      return (
-        [content.firstName, content.lastName]
-          .map((s) => s?.trim())
-          .filter(Boolean)
-          .join(' ') ||
-        (content.organization?.trim() ?? '')
-      );
-    case 'email':
-      return content.to.trim();
-    case 'sms':
-    case 'phone':
-    case 'whatsapp':
-      return content.number.trim();
-    case 'location':
-      return content.query.trim();
-    case 'event':
-      return content.title.trim();
-    case 'social':
-      return content.handle.trim();
-    case 'review':
-      return 'Google';
-    case 'sepa':
-      return content.name.trim();
-  }
-}
-
 /**
  * The QR generator: pick a type, fill the form, the code updates live, download it. Everything
  * happens on the device; analytics only ever see the type and the format.
@@ -154,7 +119,10 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     () => generate(contentOf(debounced), isBlank(debounced), errorCorrectionOf(debounced.design)),
     [debounced],
   );
-  const svgOptions = useMemo(() => svgOptionsOf(debounced.design), [debounced.design]);
+  const svgOptions = useMemo(
+    () => svgOptionsOf(debounced.design, captionOf(result)),
+    [debounced.design, result],
+  );
   const scan = useScanCheck(result, debounced.design);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const customizeRef = useRef<HTMLDetailsElement>(null);
@@ -218,7 +186,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
       saved: () => {
         const ready = current.result;
         if (ready.status !== 'ready') return;
-        const options = { ...svgOptionsOf(current.design), size: 96 };
+        const options = { ...svgOptionsOf(current.design, captionOf(ready)), size: 96 };
         const thumbnail = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderSvg(ready.matrix, options))}`;
         void import('@/lib/generator/history.ts')
           .then(({ addRecent }) =>
@@ -307,6 +275,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
                 type={state.type}
                 onChange={(patch) => dispatch({ kind: 'design', patch })}
                 onPreset={(id) => dispatch({ kind: 'preset', id })}
+                autoCaption={captionOf(result)}
               />
             )}
           </details>

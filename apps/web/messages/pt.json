@@ -7,7 +7,8 @@
     "skipToContent": "Ir para o conteúdo"
   },
   "header": {
-    "home": "Início do {name}"
+    "home": "Início do {name}",
+    "reader": "Leitor de QR code"
   },
   "language": {
     "label": "Idioma: {language}. Mudar de idioma",
@@ -30,7 +31,8 @@
     "github": "Código-fonte",
     "contact": "Contato",
     "guides": "Guias",
-    "cookies": "Configurar cookies"
+    "cookies": "Configurar cookies",
+    "reader": "Leitor de QR code"
   },
   "home": {
     "hero": {
@@ -42,7 +44,7 @@
       "title": "Como funciona?",
       "step1": "Escolha o que o código abre: um link, uma rede Wi-Fi, um cartão de contato ou um texto.",
       "step2": "Preencha o formulário: a prévia é atualizada enquanto você digita.",
-      "step3": "Baixe em PNG ou SVG e depois imprima ou compartilhe onde quiser."
+      "step3": "Baixe em PNG, SVG, PDF ou EPS e depois imprima ou compartilhe onde quiser."
     },
     "faq": {
       "title": "Perguntas frequentes",
@@ -52,12 +54,12 @@
       "a2": "Não. O código é criado no seu navegador. Seus links, sua senha do Wi-Fi e seus dados de contato nunca saem do seu dispositivo.",
       "q3": "É grátis mesmo?",
       "a3": "Sim: grátis, sem cadastro, sem marca d’água, sem anúncios e sem limites, inclusive para uso comercial.",
-      "q4": "PNG ou SVG?",
-      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. O SVG fica nítido em qualquer tamanho: ideal para gráficas e grandes formatos."
+      "q4": "Qual formato: PNG, SVG, PDF ou EPS?",
+      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. SVG, PDF e EPS são arquivos vetoriais que ficam nítidos em qualquer tamanho, com suas cores, degradê, logo e moldura: ideais para gráficas e grandes formatos."
     },
     "why": {
       "title": "Por que criar seu código QR com o QRevermore?",
-      "free": "Grátis de verdade: sem cadastro, sem marca d’água, sem anúncios, em PNG e SVG em qualquer tamanho.",
+      "free": "Grátis de verdade: sem cadastro, sem marca d’água, sem anúncios, em PNG, SVG, PDF e EPS em qualquer tamanho.",
       "forever": "Códigos estáticos que nunca expiram: sem redirecionamento, sem teste que desliga seus códigos impressos.",
       "private": "Privado por concepção: seus links, senhas de Wi-Fi e contatos nunca saem do seu dispositivo.",
       "checked": "Verificado antes do download: cada código é lido de novo, com correção em um clique se um design puder não ser lido."
@@ -76,7 +78,10 @@
       "phone": "Telefone",
       "whatsapp": "WhatsApp",
       "location": "Local",
-      "event": "Evento"
+      "event": "Evento",
+      "social": "Redes sociais",
+      "review": "Avaliação Google",
+      "sepa": "Pagamento SEPA"
     },
     "url": {
       "label": "Site ou link",
@@ -128,7 +133,13 @@
       "INVALID_PHONE": "Digite um número válido (o WhatsApp precisa do código do país, como +55).",
       "INVALID_COORDINATES": "A latitude vai de -90 a 90 e a longitude de -180 a 180.",
       "MISSING_TITLE": "Dê um nome ao evento.",
-      "INVALID_DATE": "Confira as datas: o evento precisa terminar depois de começar."
+      "INVALID_DATE": "Confira as datas: o evento precisa terminar depois de começar.",
+      "MISSING_PAYEE": "Digite o nome do beneficiário.",
+      "INVALID_IBAN": "Este IBAN não é válido. Confira com os dados do seu banco.",
+      "INVALID_BIC": "Um BIC tem 8 ou 11 letras e algarismos, como BCOMPTPL.",
+      "INVALID_AMOUNT": "Digite um valor em euros, como 25,00.",
+      "INVALID_PLACE_ID": "Cole um ID de local (começa com ChIJ…) ou o link de avaliações do seu Perfil da Empresa no Google.",
+      "INVALID_HANDLE": "Digite um nome de usuário sem espaços ou um link para o perfil nesta rede."
     },
     "preview": {
       "blank": "Seu código QR aparece aqui enquanto você digita.",
@@ -144,12 +155,18 @@
         "phone": "Código QR para ligar para {value}",
         "whatsapp": "Código QR para mandar mensagem para {value} no WhatsApp",
         "location": "Código QR do local {value}",
-        "event": "Código QR do evento {value}"
+        "event": "Código QR do evento {value}",
+        "social": "QR code do perfil {value}",
+        "review": "QR code para avaliar o seu local no {value}",
+        "sepa": "QR code para pagar {value} por transferência SEPA"
       }
     },
     "download": {
       "png": "Baixar PNG",
       "svg": "Baixar SVG",
+      "pdf": "Baixar em PDF (vetorial, para impressão)",
+      "eps": "Baixar em EPS (vetorial, para impressão)",
+      "more": "Outros formatos",
       "done": "Baixado",
       "error": "O download falhou. Tente de novo.",
       "local": "Feito no seu dispositivo: nada é enviado."
@@ -172,9 +189,24 @@
         "title": "Cores",
         "foreground": "Pontos",
         "background": "Fundo",
-        "eyes": "Cantos",
+        "eyes": "Contorno dos cantos",
         "hex": "Código hexadecimal: {name}",
-        "transparent": "Fundo transparente"
+        "transparent": "Fundo transparente",
+        "eyeCenters": "Centro dos cantos",
+        "gradient": "Degradê nos pontos",
+        "gradientEnd": "Fim do degradê",
+        "gradientType": "Tipo de degradê",
+        "gradientTypes": {
+          "linear": "Linear",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Direção",
+        "gradientAngles": {
+          "a0": "Horizontal",
+          "a45": "Diagonal",
+          "a90": "Vertical",
+          "a135": "Diagonal inversa"
+        }
       },
       "contrast": {
         "good": "Contraste {ratio}:1, lê bem.",
@@ -211,7 +243,8 @@
       "shape": {
         "title": "Forma",
         "dots": "Pontos",
-        "eyes": "Cantos",
+        "eyes": "Contorno dos cantos",
+        "eyeCenters": "Centro dos cantos",
         "dotStyle": {
           "square": "Quadrados",
           "rounded": "Arredondados",
@@ -251,7 +284,10 @@
           "wifi": "Escaneie para o Wi-Fi",
           "contact": "Escaneie para salvar meu contato",
           "event": "Escaneie para o evento",
-          "call": "Escaneie para nos ligar"
+          "call": "Escaneie para nos ligar",
+          "follow": "Escaneie para nos seguir",
+          "review": "Escaneie para avaliar",
+          "pay": "Escaneie para pagar"
         }
       }
     },
@@ -302,6 +338,35 @@
       "endHint": "Deixe vazio para uma hora (ou um dia).",
       "location": "Local",
       "description": "Detalhes"
+    },
+    "social": {
+      "network": "Rede",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Nome de usuário ou link do perfil",
+      "hint": "Com ou sem @. Um link para uma página, canal ou grupo também funciona."
+    },
+    "review": {
+      "placeId": "ID do local ou link de avaliação",
+      "hint": "O ID do local (Place ID) do seu negócio, ou o link “Pedir avaliações” do seu Perfil da Empresa no Google.",
+      "finder": "Encontrar seu ID de local no Google"
+    },
+    "sepa": {
+      "name": "Beneficiário",
+      "iban": "IBAN",
+      "bic": "BIC (opcional)",
+      "bicHint": "Só é pedido por alguns bancos fora do EEE.",
+      "amount": "Valor em euros (opcional)",
+      "amountHint": "Deixe vazio para quem paga digitar.",
+      "reference": "Referência ou mensagem (opcional)",
+      "referenceHint": "Uma referência de credor RF, ou até 140 caracteres para o extrato de quem paga."
     },
     "share": {
       "share": "Compartilhar",
@@ -366,5 +431,57 @@
     "refuse": "Recusar",
     "more": "Política de privacidade",
     "label": "Consentimento de cookies"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Solte aqui uma foto ou captura de tela de um QR code",
+      "choose": "Escolher uma imagem",
+      "camera": "Usar a câmera",
+      "stopCamera": "Parar a câmera",
+      "cameraHint": "Aponte a câmera para o QR code.",
+      "cameraError": "A câmera não está disponível. Permita-a nas configurações do navegador ou escolha uma foto.",
+      "paste": "Você também pode colar uma captura de tela (Ctrl+V ou ⌘V).",
+      "reading": "Lendo o código…",
+      "notFound": "Nenhum QR code encontrado nesta imagem. Tente uma foto mais nítida, mais perto do código.",
+      "resultTitle": "Este código contém {kind}",
+      "copy": "Copiar o conteúdo",
+      "copied": "Copiado",
+      "open": "Abrir o link",
+      "finalUrl": "Endereço final",
+      "finalUrlHint": "Abra o link uma vez para ver aonde ele leva e cole esse endereço aqui.",
+      "makeStatic": "Criar um código estático",
+      "makeCopy": "Criar uma cópia estática deste código",
+      "privacy": "A imagem é lida no seu dispositivo: nada é enviado.",
+      "kinds": {
+        "url": "um link",
+        "wifi": "uma rede Wi-Fi",
+        "contact": "um cartão de contato",
+        "event": "um evento",
+        "email": "um e-mail",
+        "phone": "um número de telefone",
+        "sms": "um SMS",
+        "geo": "um local",
+        "payment": "um pagamento SEPA",
+        "text": "texto"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Este código pode parar de funcionar",
+          "text": "Ele passa pelo {service} ({host}), um serviço de QR codes dinâmicos. Só funciona enquanto a conta do dono estiver ativa: quando o teste ou a assinatura termina, os visitantes veem a página do serviço."
+        },
+        "shortener": {
+          "title": "Este código depende de um encurtador de links",
+          "text": "Ele passa pelo {service} ({host}). Quem controla o link curto pode mudar o destino, e o código para de funcionar se o link for apagado."
+        },
+        "link": {
+          "title": "Este código não vai expirar",
+          "text": "Ele aponta direto para {host}, sem serviço de QR no meio. Funciona enquanto o site existir."
+        },
+        "self-contained": {
+          "title": "Este código funciona para sempre",
+          "text": "Tudo está guardado no próprio código: sem link, sem serviço, nada que possa expirar."
+        }
+      }
+    }
   }
 }

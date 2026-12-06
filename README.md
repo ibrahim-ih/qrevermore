@@ -32,7 +32,7 @@ Spanish, German, Portuguese and Arabic.
   image. Off in the web app until `NEXT_PUBLIC_CLOUD_ENABLED=true`; until then the UI says server
   features are coming soon.
 - **Quality**: TypeScript 6 strict, ESLint 9 (with an RTL-safe Tailwind rule), Prettier,
-  Vitest with coverage thresholds, Playwright e2e and axe accessibility checks, a 220 KB gzipped
+  Vitest with coverage thresholds, Playwright e2e and axe accessibility checks, a 225 KB gzipped
   JS budget, Husky, commitlint and lint-staged.
 - **GitHub**: CI workflow, Dependabot, issue and pull request templates, labels and a setup script
   (`scripts/github-setup.sh`).
@@ -58,7 +58,7 @@ pnpm dev:all        # site + API (server features, v2) → http://localhost:4000
 | `pnpm typecheck`               | `tsc --noEmit` in every package                                                     |
 | `pnpm test`                    | Vitest unit and API integration tests (`test:coverage` with thresholds)             |
 | `pnpm i18n:check`              | Same keys and arguments in every language, no unused key                            |
-| `pnpm js-budget`               | Initial JavaScript of the landing pages under 220 KB gzipped (after `build`)        |
+| `pnpm js-budget`               | Initial JavaScript of the landing pages under 225 KB gzipped (after `build`)        |
 | `pnpm test:e2e`                | Playwright on the built site, served like Cloudflare Pages (after `build`)          |
 
 Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md).
@@ -70,7 +70,7 @@ apps/
   web/        Next.js app (static export) and the Pages Function for languages
   api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
 packages/
-  qr/         QR engine: payload builders, encoding, SVG rendering, PNG export
+  qr/         QR engine: payload builders, encoding, SVG rendering, PNG, PDF and EPS export
   types/      shared API types and error codes
   config/     tsconfig and ESLint presets
 docker/       API image, local compose stack and smoke test

@@ -38,6 +38,9 @@ export async function Footer() {
             )}
           </ul>
         </nav>
+        <Link href="/qr-code-reader" className={linkClass}>
+          {t('footer.reader')}
+        </Link>
         <Link href="/guides" className={linkClass}>
           {t('footer.guides')}
         </Link>

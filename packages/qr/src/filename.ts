@@ -43,11 +43,20 @@ function hint(content: QrContent): string {
       return content.query.trim().split(/\s+/).slice(0, 3).join(' ');
     case 'event':
       return content.title;
+    case 'sepa':
+      return content.name;
+    case 'review':
+      return 'google';
+    case 'social':
+      return `${content.network} ${content.handle.replace(/^.*\//, '').replace(/^@/, '')}`;
   }
 }
 
+/** Download formats. */
+export type QrFileFormat = 'png' | 'svg' | 'pdf' | 'eps';
+
 /** `qrevermore-<type>-<short-slug>.<ext>`, or `qrevermore-<type>.<ext>` when nothing fits a slug. */
-export function qrFileName(content: QrContent, extension: 'png' | 'svg'): string {
+export function qrFileName(content: QrContent, extension: QrFileFormat): string {
   const slug = slugify(hint(content));
   return `qrevermore-${content.type}${slug ? `-${slug}` : ''}.${extension}`;
 }

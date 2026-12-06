@@ -7,7 +7,8 @@
     "skipToContent": "Aller au contenu"
   },
   "header": {
-    "home": "Accueil de {name}"
+    "home": "Accueil de {name}",
+    "reader": "Lecteur de QR code"
   },
   "language": {
     "label": "Langue : {language}. Changer de langue",
@@ -30,7 +31,8 @@
     "github": "Code source",
     "contact": "Contact",
     "guides": "Guides",
-    "cookies": "Gestion des cookies"
+    "cookies": "Gestion des cookies",
+    "reader": "Lecteur de QR code"
   },
   "home": {
     "hero": {
@@ -42,7 +44,7 @@
       "title": "Comment ça marche ?",
       "step1": "Choisissez ce que le code ouvre : un lien, un réseau Wi-Fi, une fiche contact ou un texte.",
       "step2": "Remplissez le formulaire : l’aperçu se met à jour pendant que vous tapez.",
-      "step3": "Téléchargez-le en PNG ou en SVG, puis imprimez-le ou partagez-le où vous voulez."
+      "step3": "Téléchargez-le en PNG, SVG, PDF ou EPS, puis imprimez-le ou partagez-le où vous voulez."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -52,12 +54,12 @@
       "a2": "Non. Le code est créé dans votre navigateur. Vos liens, votre mot de passe Wi-Fi et vos coordonnées ne quittent jamais votre appareil.",
       "q3": "C’est vraiment gratuit ?",
       "a3": "Oui : gratuit, sans inscription, sans filigrane, sans publicité et sans limite, y compris pour un usage commercial.",
-      "q4": "PNG ou SVG ?",
-      "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG reste net à toutes les tailles : idéal pour les imprimeurs et les grands formats."
+      "q4": "Quel format : PNG, SVG, PDF ou EPS ?",
+      "a4": "Le PNG marche partout, à l’écran comme pour la plupart des impressions. Le SVG, le PDF et l’EPS sont des fichiers vectoriels qui restent nets à toutes les tailles, avec vos couleurs, votre dégradé, votre logo et votre cadre : idéal pour les imprimeurs et les grands formats."
     },
     "why": {
       "title": "Pourquoi créer votre QR code avec QRevermore ?",
-      "free": "Vraiment gratuit : sans inscription, sans filigrane, sans publicité, en PNG et SVG à toutes les tailles.",
+      "free": "Vraiment gratuit : sans inscription, sans filigrane, sans publicité, en PNG, SVG, PDF et EPS à toutes les tailles.",
       "forever": "Des codes statiques qui n’expirent jamais : pas de redirection, pas d’essai qui coupe vos codes imprimés.",
       "private": "Privé par conception : vos liens, mots de passe Wi-Fi et coordonnées ne quittent jamais votre appareil.",
       "checked": "Vérifié avant le téléchargement : chaque code est relu, avec une correction en un clic si un design risque de ne pas se scanner."
@@ -76,7 +78,10 @@
       "phone": "Téléphone",
       "whatsapp": "WhatsApp",
       "location": "Lieu",
-      "event": "Événement"
+      "event": "Événement",
+      "social": "Réseaux sociaux",
+      "review": "Avis Google",
+      "sepa": "Paiement SEPA"
     },
     "url": {
       "label": "Site web ou lien",
@@ -128,7 +133,13 @@
       "INVALID_PHONE": "Saisissez un numéro valide (WhatsApp demande l’indicatif, comme +33).",
       "INVALID_COORDINATES": "La latitude va de -90 à 90 et la longitude de -180 à 180.",
       "MISSING_TITLE": "Donnez un nom à l’événement.",
-      "INVALID_DATE": "Vérifiez les dates : l’événement doit finir après son début."
+      "INVALID_DATE": "Vérifiez les dates : l’événement doit finir après son début.",
+      "MISSING_PAYEE": "Saisissez le nom du bénéficiaire.",
+      "INVALID_IBAN": "Cet IBAN n’est pas valide. Vérifiez-le sur votre RIB.",
+      "INVALID_BIC": "Un BIC fait 8 ou 11 lettres et chiffres, comme BNPAFRPP.",
+      "INVALID_AMOUNT": "Saisissez un montant en euros, comme 25,00.",
+      "INVALID_PLACE_ID": "Collez un identifiant de lieu (il commence par ChIJ…) ou le lien d’avis de votre fiche Google Business Profile.",
+      "INVALID_HANDLE": "Saisissez un nom d’utilisateur sans espace, ou un lien vers le profil sur ce réseau."
     },
     "preview": {
       "blank": "Votre QR code apparaît ici pendant que vous tapez.",
@@ -144,12 +155,18 @@
         "phone": "QR code pour appeler le {value}",
         "whatsapp": "QR code pour écrire au {value} sur WhatsApp",
         "location": "QR code du lieu {value}",
-        "event": "QR code de l’événement {value}"
+        "event": "QR code de l’événement {value}",
+        "social": "QR code du profil {value}",
+        "review": "QR code pour laisser un avis sur {value}",
+        "sepa": "QR code pour payer {value} par virement SEPA"
       }
     },
     "download": {
       "png": "Télécharger en PNG",
       "svg": "Télécharger en SVG",
+      "pdf": "Télécharger en PDF (vectoriel, pour l’impression)",
+      "eps": "Télécharger en EPS (vectoriel, pour l’impression)",
+      "more": "Autres formats",
       "done": "Téléchargé",
       "error": "Le téléchargement a échoué. Réessayez.",
       "local": "Créé sur votre appareil : rien n’est envoyé."
@@ -172,9 +189,24 @@
         "title": "Couleurs",
         "foreground": "Points",
         "background": "Fond",
-        "eyes": "Coins",
+        "eyes": "Contour des coins",
         "hex": "Code hexadécimal : {name}",
-        "transparent": "Fond transparent"
+        "transparent": "Fond transparent",
+        "eyeCenters": "Centre des coins",
+        "gradient": "Dégradé sur les points",
+        "gradientEnd": "Fin du dégradé",
+        "gradientType": "Type de dégradé",
+        "gradientTypes": {
+          "linear": "Linéaire",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Direction",
+        "gradientAngles": {
+          "a0": "Horizontale",
+          "a45": "Diagonale",
+          "a90": "Verticale",
+          "a135": "Diagonale inverse"
+        }
       },
       "contrast": {
         "good": "Contraste {ratio}:1, se scanne bien.",
@@ -211,7 +243,8 @@
       "shape": {
         "title": "Forme",
         "dots": "Points",
-        "eyes": "Coins",
+        "eyes": "Contour des coins",
+        "eyeCenters": "Centre des coins",
         "dotStyle": {
           "square": "Carrés",
           "rounded": "Arrondis",
@@ -251,7 +284,10 @@
           "wifi": "Scannez pour le Wi-Fi",
           "contact": "Scannez pour mon contact",
           "event": "Scannez pour l’événement",
-          "call": "Scannez pour nous appeler"
+          "call": "Scannez pour nous appeler",
+          "follow": "Scannez pour nous suivre",
+          "review": "Scannez pour laisser un avis",
+          "pay": "Scannez pour payer"
         }
       }
     },
@@ -302,6 +338,35 @@
       "endHint": "Laissez vide pour une heure (ou une journée).",
       "location": "Lieu",
       "description": "Détails"
+    },
+    "social": {
+      "network": "Réseau",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Nom d’utilisateur ou lien du profil",
+      "hint": "Avec ou sans @. Un lien vers une page, une chaîne ou un groupe marche aussi."
+    },
+    "review": {
+      "placeId": "Identifiant de lieu ou lien d’avis",
+      "hint": "L’identifiant de lieu (Place ID) de votre établissement, ou le lien « Demander des avis » de votre fiche Google Business Profile.",
+      "finder": "Trouver votre identifiant sur Google"
+    },
+    "sepa": {
+      "name": "Bénéficiaire",
+      "iban": "IBAN",
+      "bic": "BIC (facultatif)",
+      "bicHint": "Utile seulement pour certaines banques hors EEE.",
+      "amount": "Montant en euros (facultatif)",
+      "amountHint": "Laissez vide pour que le payeur le saisisse.",
+      "reference": "Référence ou message (facultatif)",
+      "referenceHint": "Une référence créancier RF, ou jusqu’à 140 caractères pour le relevé du payeur."
     },
     "share": {
       "share": "Partager",
@@ -366,5 +431,57 @@
     "refuse": "Refuser",
     "more": "Politique de confidentialité",
     "label": "Consentement aux cookies"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Déposez ici une photo ou une capture d’écran de QR code",
+      "choose": "Choisir une image",
+      "camera": "Utiliser la caméra",
+      "stopCamera": "Arrêter la caméra",
+      "cameraHint": "Pointez la caméra vers le QR code.",
+      "cameraError": "La caméra n’est pas disponible. Autorisez-la dans les réglages du navigateur, ou choisissez une photo.",
+      "paste": "Vous pouvez aussi coller une capture d’écran (Ctrl+V ou ⌘V).",
+      "reading": "Lecture du code…",
+      "notFound": "Aucun QR code trouvé dans cette image. Essayez une photo plus nette, plus près du code.",
+      "resultTitle": "Ce code contient {kind}",
+      "copy": "Copier le contenu",
+      "copied": "Copié",
+      "open": "Ouvrir le lien",
+      "finalUrl": "Adresse finale",
+      "finalUrlHint": "Ouvrez le lien une fois pour voir où il mène, puis collez cette adresse ici.",
+      "makeStatic": "Créer un code statique",
+      "makeCopy": "Créer une copie statique de ce code",
+      "privacy": "L’image est lue sur votre appareil : rien n’est envoyé.",
+      "kinds": {
+        "url": "un lien",
+        "wifi": "un réseau Wi-Fi",
+        "contact": "une fiche contact",
+        "event": "un événement",
+        "email": "un e-mail",
+        "phone": "un numéro de téléphone",
+        "sms": "un SMS",
+        "geo": "un lieu",
+        "payment": "un paiement SEPA",
+        "text": "du texte"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Ce code peut cesser de fonctionner",
+          "text": "Il passe par {service} ({host}), un service de QR codes dynamiques. Il ne marche que tant que le compte de son propriétaire est actif : à la fin de l’essai ou de l’abonnement, les visiteurs voient la page du service à la place."
+        },
+        "shortener": {
+          "title": "Ce code dépend d’un raccourcisseur de liens",
+          "text": "Il passe par {service} ({host}). Le propriétaire du lien court peut changer sa destination, et le code cesse de marcher si le lien est supprimé."
+        },
+        "link": {
+          "title": "Ce code n’expirera pas",
+          "text": "Il pointe directement vers {host}, sans service de QR code au milieu. Il fonctionne tant que ce site existe."
+        },
+        "self-contained": {
+          "title": "Ce code fonctionne pour toujours",
+          "text": "Tout est enregistré dans le code lui-même : pas de lien, pas de service, rien qui puisse expirer."
+        }
+      }
+    }
   }
 }

@@ -2,6 +2,7 @@ import { CONTENT_TYPES, type QrContentType } from '@qrevermore/qr';
 import {
   CalendarDays,
   Contact,
+  Euro,
   Link,
   type LucideIcon,
   Mail,
@@ -9,6 +10,8 @@ import {
   MessageCircle,
   MessageSquareText,
   Phone,
+  Share2,
+  Star,
   Type,
   Wifi,
 } from 'lucide-react';
@@ -25,6 +28,9 @@ const ICONS: Record<QrContentType, LucideIcon> = {
   whatsapp: MessageCircle,
   location: MapPin,
   event: CalendarDays,
+  social: Share2,
+  review: Star,
+  sepa: Euro,
 };
 
 interface TypePickerProps {

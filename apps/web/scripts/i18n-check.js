@@ -25,14 +25,19 @@ const DYNAMIC_PREFIXES = [
   'generator.customize.logo.icon.',
   'generator.customize.shape.dotStyle.',
   'generator.customize.shape.eyeStyle.',
+  'generator.customize.colors.gradientTypes.',
+  'generator.customize.colors.gradientAngles.',
   'generator.customize.advanced.ec',
   'generator.scan.issue.',
   'generator.scan.fix.',
   'generator.customize.frame.cta.',
   'generator.errors.',
+  'generator.social.networks.',
   'generator.preview.label.',
   'home.faq.q',
   'home.faq.a',
+  'reader.tool.kinds.',
+  'reader.tool.durability.',
 ];
 
 function flatten(tree, prefix = '', out = new Map()) {

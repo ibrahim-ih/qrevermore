@@ -1,4 +1,11 @@
-import { qrFileName, renderSvg, svgToPng } from '@qrevermore/qr';
+import {
+  type QrFileFormat,
+  qrFileName,
+  type QrMatrix,
+  renderSvg,
+  type SvgOptions,
+  svgToPng,
+} from '@qrevermore/qr';
 import { Check, Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -8,7 +15,21 @@ import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
 import { saveFile } from '@/lib/generator/download.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
 
-type Format = 'png' | 'svg';
+type Format = QrFileFormat;
+
+const MIME: Record<Format, string> = {
+  png: 'image/png',
+  svg: 'image/svg+xml',
+  pdf: 'application/pdf',
+  eps: 'application/postscript',
+};
+
+/** Vector formats for printers, written on demand: their code stays out of the landing page. */
+async function printFile(format: 'pdf' | 'eps', matrix: QrMatrix, options: SvgOptions) {
+  const { renderPdf, renderEps } = await import('@qrevermore/qr/print');
+  const { size: _size, ...print } = options;
+  return (format === 'pdf' ? renderPdf : renderEps)(matrix, print);
+}
 
 interface DownloadBarProps {
   /** The (debounced) result shown in the preview: enables the buttons. */
@@ -20,13 +41,18 @@ interface DownloadBarProps {
   latest: () => { result: GenerateResult; label: string; design: Design; saved?: () => void };
 }
 
-/** PNG (primary) and SVG downloads of the current code, made on the device. */
+/** PNG (primary), SVG, PDF and EPS downloads of the current code, made on the device. */
 export function DownloadBar({ result, latest }: DownloadBarProps) {
   const t = useTranslations();
   const [state, setState] = useState<{ format: Format; status: 'busy' | 'done' | 'error' } | null>(
     null,
   );
   const ready = result.status === 'ready';
+  const names = {
+    svg: t('generator.download.svg'),
+    pdf: t('generator.download.pdf'),
+    eps: t('generator.download.eps'),
+  };
 
   useEffect(() => {
     if (state?.status !== 'done') return;
@@ -40,9 +66,15 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
     setState({ format, status: 'busy' });
     try {
       const size = design.pngSize;
-      const svg = renderSvg(current.matrix, { ...svgOptionsOf(design), size, label });
-      const blob =
-        format === 'png' ? await svgToPng(svg, size) : new Blob([svg], { type: 'image/svg+xml' });
+      const options = { ...svgOptionsOf(design), size, label };
+      let blob: Blob;
+      if (format === 'pdf' || format === 'eps') {
+        const bytes = await printFile(format, current.matrix, options);
+        blob = new Blob([bytes as BlobPart], { type: MIME[format] });
+      } else {
+        const svg = renderSvg(current.matrix, options);
+        blob = format === 'png' ? await svgToPng(svg, size) : new Blob([svg], { type: MIME.svg });
+      }
       saveFile(blob, qrFileName(current.content, format));
       setState({ format, status: 'done' });
       saved?.();
@@ -81,17 +113,26 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
             ? t('generator.download.done')
             : t('generator.download.png')}
         </button>
-        <button
-          type="button"
-          onClick={() => download('svg')}
-          disabled={!ready || state?.status === 'busy'}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-(--radius-input) border border-zinc-300 bg-white px-4 font-semibold whitespace-nowrap hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
-        >
-          {icon('svg')}
-          {state?.format === 'svg' && state.status === 'done'
-            ? t('generator.download.done')
-            : t('generator.download.svg')}
-        </button>
+      </div>
+      <div
+        className="grid grid-cols-3 gap-2"
+        role="group"
+        aria-label={t('generator.download.more')}
+      >
+        {(['svg', 'pdf', 'eps'] as const).map((format) => (
+          <button
+            key={format}
+            type="button"
+            onClick={() => download(format)}
+            disabled={!ready || state?.status === 'busy'}
+            aria-label={names[format]}
+            title={names[format]}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-(--radius-input) border border-zinc-300 bg-white px-2 text-sm font-semibold whitespace-nowrap hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+          >
+            {icon(format)}
+            {format.toUpperCase()}
+          </button>
+        ))}
       </div>
       <p aria-live="polite" className="text-center text-xs text-zinc-600 dark:text-zinc-400">
         {state?.status === 'error' ? (

@@ -32,6 +32,15 @@ describe('design links', () => {
     });
   });
 
+  it('keeps a social network only when it is one we know', () => {
+    const social = (network: string) =>
+      `${LINK_PREFIX}${Buffer.from(
+        JSON.stringify({ v: 1, t: 'social', f: { network, handle: 'marie' }, d: {} }),
+      ).toString('base64url')}`;
+    expect(decodeDesign(social('tiktok'))?.social).toEqual({ network: 'tiktok', handle: 'marie' });
+    expect(decodeDesign(social('myspace'))?.social.network).toBe('instagram');
+  });
+
   it('never carries the Wi-Fi password or the logo', () => {
     const hash = encodeDesign(wifi);
     expect(
@@ -69,5 +78,47 @@ describe('design links', () => {
     });
     expect(decodeDesign(`${LINK_PREFIX}${btoa(JSON.stringify({ v: 1, t: 'nope' }))}`)).toBeNull();
     expect(decodeDesign(`${LINK_PREFIX}${btoa(JSON.stringify({ v: 9, t: 'url' }))}`)).toBeNull();
+  });
+
+  it('round-trips the gradient and both parts of the eyes', () => {
+    const state: GeneratorState = {
+      ...INITIAL_STATE,
+      url: { url: 'example.com' },
+      design: {
+        ...DEFAULT_DESIGN,
+        preset: null,
+        gradient: { type: 'linear', color: '#1d4ed8', angle: 135 },
+        eyeColor: '#064e3b',
+        eyeInnerColor: '#b91c1c',
+        eyeStyle: 'square',
+        eyeInnerStyle: 'circle',
+      },
+    };
+    expect(decodeDesign(encodeDesign(state))?.design).toMatchObject({
+      preset: null,
+      gradient: { type: 'linear', color: '#1d4ed8', angle: 135 },
+      eyeColor: '#064e3b',
+      eyeInnerColor: '#b91c1c',
+      eyeStyle: 'square',
+      eyeInnerStyle: 'circle',
+    });
+  });
+
+  it('opens links made before two-part eyes and gradients', () => {
+    const old = btoa(
+      JSON.stringify({
+        v: 1,
+        t: 'url',
+        f: { url: 'example.com' },
+        d: { eyeColor: '#a21caf', eyeStyle: 'circle', gradient: { type: 'spiral', color: '#000' } },
+      }),
+    );
+    expect(decodeDesign(`${LINK_PREFIX}${old}`)?.design).toMatchObject({
+      gradient: null,
+      eyeColor: '#a21caf',
+      eyeInnerColor: '#a21caf',
+      eyeStyle: 'circle',
+      eyeInnerStyle: 'circle',
+    });
   });
 });

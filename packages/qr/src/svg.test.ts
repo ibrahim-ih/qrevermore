@@ -151,3 +151,56 @@ describe('renderSvg frame', () => {
     );
   });
 });
+
+describe('renderSvg gradient', () => {
+  it('fills the dots with a linear gradient spread over the code', () => {
+    const svg = renderSvg(matrix, {
+      foreground: '#064e3b',
+      gradient: { type: 'linear', color: '#1D4ED8', angle: 0 },
+    });
+    // 25 modules from 4 to 29, left to right.
+    expect(svg).toContain(
+      '<defs><linearGradient id="qr-gradient-1" gradientUnits="userSpaceOnUse" x1="4" y1="16.5" x2="29" y2="16.5"><stop offset="0" stop-color="#064e3b"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>',
+    );
+    expect(svg).toContain('<path fill="url(#qr-gradient-1)" d="M');
+    // The eyes keep a flat color.
+    expect(svg).toContain('<path fill="#064e3b" d="M4 4h7v7h-7z');
+  });
+
+  it('ends a diagonal gradient on the corners', () => {
+    const svg = renderSvg(matrix, { gradient: { type: 'linear', color: '#000000', angle: 45 } });
+    expect(svg).toContain('x1="4" y1="4" x2="29" y2="29"');
+  });
+
+  it('draws a radial gradient from the center to the corners', () => {
+    const svg = renderSvg(matrix, { gradient: { type: 'radial', color: '#000000' } });
+    expect(svg).toContain(
+      '<radialGradient id="qr-gradient-1" gradientUnits="userSpaceOnUse" cx="16.5" cy="16.5" r="17.678">',
+    );
+  });
+
+  it('refuses a gradient color that is not hex', () => {
+    expect(() => renderSvg(matrix, { gradient: { type: 'radial', color: 'url(#x)' } })).toThrow(
+      expect.objectContaining({ code: 'INVALID_COLOR' }),
+    );
+  });
+});
+
+describe('renderSvg two-part eyes', () => {
+  it('gives the ring and the center their own color and shape', () => {
+    const svg = renderSvg(matrix, {
+      eyeColor: '#111111',
+      eyeInnerColor: '#e11d48',
+      eyeStyle: 'square',
+      eyeInnerStyle: 'circle',
+    });
+    expect(svg).toContain('<path fill="#111111" d="M4 4h7v7h-7zM5 5v5h5v-5z');
+    expect(svg).toMatch(/<path fill="#e11d48" d="M5\.7 7\.5a1\.8 1\.8 0 1 0 3\.6 0/);
+    expect(svg).toContain('shape-rendering="geometricPrecision"');
+  });
+
+  it('keeps one path when both parts share a color', () => {
+    const svg = renderSvg(matrix, { eyeColor: '#111111', eyeInnerStyle: 'rounded' });
+    expect(svg.match(/fill="#111111"/g)).toHaveLength(1);
+  });
+});

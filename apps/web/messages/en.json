@@ -7,7 +7,8 @@
     "skipToContent": "Skip to content"
   },
   "header": {
-    "home": "{name} home"
+    "home": "{name} home",
+    "reader": "QR code reader"
   },
   "language": {
     "label": "Language: {language}. Change language",
@@ -30,7 +31,8 @@
     "github": "Source code",
     "contact": "Contact",
     "guides": "Guides",
-    "cookies": "Cookie settings"
+    "cookies": "Cookie settings",
+    "reader": "QR code reader"
   },
   "home": {
     "hero": {
@@ -42,7 +44,7 @@
       "title": "How does it work?",
       "step1": "Choose what the code opens: a link, a Wi-Fi network, a contact card or text.",
       "step2": "Fill in the form: the preview updates as you type.",
-      "step3": "Download it as PNG or SVG, then print it or share it anywhere."
+      "step3": "Download it as PNG, SVG, PDF or EPS, then print it or share it anywhere."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -52,12 +54,12 @@
       "a2": "No. The code is made in your browser. Your links, Wi-Fi password and contact details never leave your device.",
       "q3": "Is it really free?",
       "a3": "Yes: free, with no sign-up, no watermark, no ads and no limit, including for commercial use.",
-      "q4": "PNG or SVG?",
-      "a4": "PNG works everywhere, on screens and for most printing. SVG stays sharp at any size: best for print shops and large formats."
+      "q4": "Which format: PNG, SVG, PDF or EPS?",
+      "a4": "PNG works everywhere, on screens and for most printing. SVG, PDF and EPS are vector files that stay sharp at any size, with your colors, gradient, logo and frame: best for print shops and large formats."
     },
     "why": {
       "title": "Why make your QR code with QRevermore?",
-      "free": "Free for real: no sign-up, no watermark, no ads, PNG and SVG at any size.",
+      "free": "Free for real: no sign-up, no watermark, no ads, PNG, SVG, PDF and EPS at any size.",
       "forever": "Static codes that never expire: no redirect, no trial that switches your printed codes off.",
       "private": "Private by design: your links, Wi-Fi passwords and contacts never leave your device.",
       "checked": "Checked before you download: every code is read back, with a one-click fix if a design might not scan."
@@ -76,7 +78,10 @@
       "phone": "Phone",
       "whatsapp": "WhatsApp",
       "location": "Location",
-      "event": "Event"
+      "event": "Event",
+      "social": "Social media",
+      "review": "Google review",
+      "sepa": "SEPA payment"
     },
     "url": {
       "label": "Website or link",
@@ -128,7 +133,13 @@
       "INVALID_PHONE": "Enter a valid phone number (WhatsApp needs the country code, like +33).",
       "INVALID_COORDINATES": "Latitude goes from -90 to 90 and longitude from -180 to 180.",
       "MISSING_TITLE": "Give the event a name.",
-      "INVALID_DATE": "Check the dates: the event must end after it starts."
+      "INVALID_DATE": "Check the dates: the event must end after it starts.",
+      "MISSING_PAYEE": "Enter the name of the beneficiary.",
+      "INVALID_IBAN": "This IBAN isn’t valid. Check it against your bank details.",
+      "INVALID_BIC": "A BIC has 8 or 11 letters and digits, like BNPAFRPP.",
+      "INVALID_AMOUNT": "Enter an amount in euros, like 25.00.",
+      "INVALID_PLACE_ID": "Paste a Place ID (it starts with ChIJ…) or the review link from your Google Business Profile.",
+      "INVALID_HANDLE": "Enter a username without spaces, or a link to the profile on this network."
     },
     "preview": {
       "blank": "Your QR code appears here as you type.",
@@ -144,12 +155,18 @@
         "phone": "QR code to call {value}",
         "whatsapp": "QR code to message {value} on WhatsApp",
         "location": "QR code for the place {value}",
-        "event": "QR code for the event {value}"
+        "event": "QR code for the event {value}",
+        "social": "QR code for the profile {value}",
+        "review": "QR code to review your place on {value}",
+        "sepa": "QR code to pay {value} by SEPA transfer"
       }
     },
     "download": {
       "png": "Download PNG",
       "svg": "Download SVG",
+      "pdf": "Download PDF (vector, for print)",
+      "eps": "Download EPS (vector, for print)",
+      "more": "Other formats",
       "done": "Downloaded",
       "error": "The download failed. Please try again.",
       "local": "Made on your device: nothing is uploaded."
@@ -172,9 +189,24 @@
         "title": "Colors",
         "foreground": "Dots",
         "background": "Background",
-        "eyes": "Corners",
+        "eyes": "Corner frames",
         "hex": "Hex code for {name}",
-        "transparent": "Transparent background"
+        "transparent": "Transparent background",
+        "eyeCenters": "Corner centers",
+        "gradient": "Gradient on the dots",
+        "gradientEnd": "Gradient end",
+        "gradientType": "Gradient type",
+        "gradientTypes": {
+          "linear": "Linear",
+          "radial": "Radial"
+        },
+        "gradientAngle": "Direction",
+        "gradientAngles": {
+          "a0": "Horizontal",
+          "a45": "Diagonal",
+          "a90": "Vertical",
+          "a135": "Reverse diagonal"
+        }
       },
       "contrast": {
         "good": "Contrast {ratio}:1, scans well.",
@@ -211,7 +243,8 @@
       "shape": {
         "title": "Shape",
         "dots": "Dots",
-        "eyes": "Corners",
+        "eyes": "Corner frames",
+        "eyeCenters": "Corner centers",
         "dotStyle": {
           "square": "Square",
           "rounded": "Rounded",
@@ -251,7 +284,10 @@
           "wifi": "Scan for Wi-Fi",
           "contact": "Scan to save my contact",
           "event": "Scan for the event",
-          "call": "Scan to call us"
+          "call": "Scan to call us",
+          "follow": "Scan to follow us",
+          "review": "Scan to leave a review",
+          "pay": "Scan to pay"
         }
       }
     },
@@ -302,6 +338,35 @@
       "endHint": "Leave empty for one hour (or one day).",
       "location": "Place",
       "description": "Details"
+    },
+    "social": {
+      "network": "Network",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Username or profile link",
+      "hint": "With or without @. A link to a page, channel or group works too."
+    },
+    "review": {
+      "placeId": "Place ID or review link",
+      "hint": "The Place ID of your business, or the “Ask for reviews” link from your Google Business Profile.",
+      "finder": "Find your Place ID on Google"
+    },
+    "sepa": {
+      "name": "Beneficiary",
+      "iban": "IBAN",
+      "bic": "BIC (optional)",
+      "bicHint": "Only needed for some banks outside the EEA.",
+      "amount": "Amount in euros (optional)",
+      "amountHint": "Leave it empty to let the payer type it.",
+      "reference": "Reference or message (optional)",
+      "referenceHint": "An RF creditor reference, or up to 140 characters for the payer’s statement."
     },
     "share": {
       "share": "Share",
@@ -366,5 +431,57 @@
     "refuse": "Refuse",
     "more": "Privacy policy",
     "label": "Cookie consent"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Drop a photo or a screenshot of a QR code here",
+      "choose": "Choose an image",
+      "camera": "Use the camera",
+      "stopCamera": "Stop the camera",
+      "cameraHint": "Point the camera at the QR code.",
+      "cameraError": "The camera isn’t available. Allow it in your browser’s settings, or choose a photo.",
+      "paste": "You can also paste a screenshot (Ctrl+V or ⌘V).",
+      "reading": "Reading the code…",
+      "notFound": "No QR code found in this image. Try a sharper photo, closer to the code.",
+      "resultTitle": "This code holds {kind}",
+      "copy": "Copy the content",
+      "copied": "Copied",
+      "open": "Open the link",
+      "finalUrl": "Final address",
+      "finalUrlHint": "Open the link once to see where it leads, then paste that address here.",
+      "makeStatic": "Make a static code",
+      "makeCopy": "Make a static copy of this code",
+      "privacy": "The image is read on your device: nothing is uploaded.",
+      "kinds": {
+        "url": "a link",
+        "wifi": "a Wi-Fi network",
+        "contact": "a contact card",
+        "event": "an event",
+        "email": "an email",
+        "phone": "a phone number",
+        "sms": "a text message",
+        "geo": "a location",
+        "payment": "a SEPA payment",
+        "text": "text"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "This code may stop working",
+          "text": "It goes through {service} ({host}), a dynamic QR code service. It only works while its owner’s account is active: when the trial or subscription ends, visitors see the service’s page instead."
+        },
+        "shortener": {
+          "title": "This code depends on a link shortener",
+          "text": "It goes through {service} ({host}). Whoever owns the short link can change where it leads, and it stops working if the link is deleted."
+        },
+        "link": {
+          "title": "This code won’t expire",
+          "text": "It points straight to {host}, with no QR service in between. It works as long as that website does."
+        },
+        "self-contained": {
+          "title": "This code works forever",
+          "text": "Everything is stored in the code itself: no link, no service, nothing that can expire."
+        }
+      }
+    }
   }
 }

@@ -43,7 +43,7 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 - Engine errors (`QrError` codes) are translated under `generator.errors.*` and shown next to
   their field once it has been visited, and in the preview caption.
 - Heavy code (WebAssembly, workers, large libraries) belongs in `import()` calls made on first
-  use, so it stays out of the JS budget (`pnpm js-budget`, 220 KB gzipped).
+  use, so it stays out of the JS budget (`pnpm js-budget`, 225 KB gzipped).
 
 ## Server features (cloud flag)
 

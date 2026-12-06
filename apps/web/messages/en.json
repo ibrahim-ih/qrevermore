@@ -447,15 +447,44 @@
   },
   "contact": {
     "title": "Contact us",
-    "description": "Questions, ideas or a problem with a QR code? Write to us by email, or report a bug on GitHub. We answer every message.",
+    "description": "Questions, ideas or a QR code that won’t scan? Write to us by email or on GitHub: we read every message.",
     "h1": "Contact us",
-    "intro": "A question, an idea or a QR code that won’t scan? We read every message and answer as soon as we can.",
-    "emailTitle": "By email",
-    "emailText": "Write to us at {email}. Tell us what you tried and, for a scanning problem, the phone you used.",
-    "emailButton": "Write an email",
-    "issuesTitle": "Bugs and ideas",
-    "issuesText": "{name} is open source. You can report a bug or suggest a feature publicly on GitHub.",
-    "issuesButton": "Open an issue on GitHub",
+    "intro": "A question, an idea or a QR code that won’t scan? There’s no form here: write to us by email or on GitHub, whichever suits you. We read every message.",
+    "topicsTitle": "How can we help?",
+    "topics": {
+      "scan": {
+        "title": "A code that won’t scan",
+        "text": "Tell us which phone and app you used, the printed size, and attach a photo of the code if you can.",
+        "button": "Email about a scan problem",
+        "subject": "A QR code that won’t scan"
+      },
+      "bug": {
+        "title": "A bug on the site",
+        "text": "Something broken or wrong? Report it publicly on GitHub, where you can follow the fix.",
+        "button": "Report a bug"
+      },
+      "idea": {
+        "title": "An idea or a feature",
+        "text": "A content type, a template or a format you miss? Suggest it on GitHub: others can vote for it.",
+        "button": "Suggest a feature"
+      },
+      "security": {
+        "title": "A security issue",
+        "text": "Found a vulnerability? Report it privately through GitHub’s security advisories, not in a public issue.",
+        "button": "Report privately"
+      },
+      "other": {
+        "title": "Anything else",
+        "text": "Press, partnerships, a translation to fix or just a thank-you: write to {email}.",
+        "button": "Write an email"
+      }
+    },
+    "beforeTitle": "Before you write",
+    "before": {
+      "reader": "To see what a code contains, or whether it may stop working, open it in the <link>QR code reader</link>.",
+      "print": "Too small to scan from afar? See <link>what size to print a QR code</link>.",
+      "expire": "Our codes never expire: <link>here’s why static codes keep working</link>."
+    },
     "privacy": "Your email is only used to answer you and is never shared. Please don’t send the content of your QR codes if it’s private: we never need your Wi-Fi password."
   },
   "consent": {

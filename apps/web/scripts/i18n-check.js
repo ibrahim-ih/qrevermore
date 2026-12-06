@@ -21,6 +21,7 @@ const DYNAMIC_PREFIXES = [
   'generator.wifi.security',
   'generator.customize.presets.',
   'generator.customize.templates.',
+  'contact.topics.',
   'generator.customize.contrast.',
   'generator.customize.logo.errors.',
   'generator.customize.logo.icon.',

@@ -447,16 +447,45 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Eine Frage, eine Idee oder ein QR-Code, der nicht funktioniert? Schreiben Sie uns per E-Mail oder melden Sie einen Fehler auf GitHub.",
+    "description": "Fragen, Ideen oder ein QR-Code, der sich nicht scannen lässt? Schreiben Sie uns per E-Mail oder auf GitHub: Wir lesen jede Nachricht.",
     "h1": "Kontakt",
-    "intro": "Eine Frage, eine Idee oder ein QR-Code, der sich nicht scannen lässt? Wir lesen jede Nachricht und antworten so schnell wie möglich.",
-    "emailTitle": "Per E-Mail",
-    "emailText": "Schreiben Sie uns an {email}. Sagen Sie uns, was Sie versucht haben, und bei Scanproblemen, welches Handy Sie genutzt haben.",
-    "emailButton": "E-Mail schreiben",
-    "issuesTitle": "Fehler und Ideen",
-    "issuesText": "{name} ist Open Source. Fehler und Wünsche können Sie öffentlich auf GitHub melden.",
-    "issuesButton": "Issue auf GitHub eröffnen",
-    "privacy": "Ihre E-Mail dient nur dazu, Ihnen zu antworten, und wird nie weitergegeben. Senden Sie keine privaten QR-Inhalte: Ihr WLAN-Passwort brauchen wir nie."
+    "intro": "Eine Frage, eine Idee oder ein QR-Code, der sich nicht scannen lässt? Hier gibt es kein Formular: Schreiben Sie uns per E-Mail oder auf GitHub, wie es Ihnen lieber ist. Wir lesen jede Nachricht.",
+    "topicsTitle": "Wie können wir helfen?",
+    "topics": {
+      "scan": {
+        "title": "Ein Code lässt sich nicht scannen",
+        "text": "Nennen Sie uns Telefon und App, die gedruckte Größe, und hängen Sie wenn möglich ein Foto des Codes an.",
+        "button": "E-Mail zu einem Scanproblem",
+        "subject": "Ein QR-Code lässt sich nicht scannen"
+      },
+      "bug": {
+        "title": "Ein Fehler auf der Website",
+        "text": "Etwas funktioniert nicht? Melden Sie es öffentlich auf GitHub, dort können Sie die Behebung verfolgen.",
+        "button": "Fehler melden"
+      },
+      "idea": {
+        "title": "Eine Idee oder Funktion",
+        "text": "Fehlt Ihnen ein Inhaltstyp, eine Vorlage oder ein Format? Schlagen Sie es auf GitHub vor: Andere können es unterstützen.",
+        "button": "Funktion vorschlagen"
+      },
+      "security": {
+        "title": "Ein Sicherheitsproblem",
+        "text": "Eine Schwachstelle gefunden? Melden Sie sie vertraulich über die GitHub-Sicherheitshinweise, nicht in einem öffentlichen Issue.",
+        "button": "Vertraulich melden"
+      },
+      "other": {
+        "title": "Etwas anderes",
+        "text": "Presse, Partnerschaften, eine Übersetzung zum Korrigieren oder einfach ein Dankeschön: Schreiben Sie an {email}.",
+        "button": "E-Mail schreiben"
+      }
+    },
+    "beforeTitle": "Bevor Sie schreiben",
+    "before": {
+      "reader": "Um zu sehen, was ein Code enthält oder ob er aufhören könnte zu funktionieren, öffnen Sie ihn im <link>QR-Code-Scanner</link>.",
+      "print": "Aus der Ferne zu klein zum Scannen? Lesen Sie, <link>in welcher Größe man einen QR-Code druckt</link>.",
+      "expire": "Unsere Codes laufen nie ab: <link>warum statische Codes weiter funktionieren</link>."
+    },
+    "privacy": "Ihre E-Mail wird nur für die Antwort verwendet und nie weitergegeben. Bitte senden Sie den Inhalt Ihrer QR-Codes nicht, wenn er privat ist: Ihr WLAN-Passwort brauchen wir nie."
   },
   "consent": {
     "message": "{name} verwendet Cookies von Google Analytics, nur wenn Sie zustimmen, um zu sehen, welche Seiten und Funktionen hilfreich sind. Ihre QR-Codes, Links und WLAN-Passwörter werden nie gesendet.",

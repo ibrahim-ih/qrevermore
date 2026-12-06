@@ -452,6 +452,25 @@
         "business-card": "Um cartão de 85 × 55 mm com seu nome e seus dados ao lado do código, pronto para a gráfica.",
         "sheet": "Uma página A4 cheia do mesmo código, com linhas tracejadas para recortar."
       }
+    },
+    "health": {
+      "run": "Testar a robustez",
+      "tracking": "Seu link tem parâmetros de rastreamento: sem eles fica {count, plural, one {# caractere} other {# caracteres}} mais curto, e o código fica mais simples e fácil de escanear.",
+      "removeTracking": "Remover parâmetros de rastreamento",
+      "verdict": {
+        "strong": "Robusto: lido em todos os testes.",
+        "good": "Bom: lido em 3 de 4 testes.",
+        "fragile": "Frágil: falhou em vários testes."
+      },
+      "trials": {
+        "small": "De longe",
+        "blur": "Desfocado",
+        "dim": "Pouca luz",
+        "damage": "Danificado"
+      },
+      "passed": "aprovado",
+      "failed": "reprovado",
+      "advice": "Para deixá-lo mais resistente: aumente a correção de erros, use pontos mais escuros, um logo menor, mais margem ou um link mais curto."
     }
   },
   "cloud": {
@@ -549,6 +568,22 @@
         "self-contained": {
           "title": "Este código funciona para sempre",
           "text": "Tudo está guardado no próprio código: sem link, sem serviço, nada que possa expirar."
+        }
+      },
+      "safety": {
+        "danger": "Cuidado: este link parece phishing",
+        "caution": "Confira este link antes de abrir",
+        "note": "Verificado no seu aparelho com regras simples: nenhuma verificação garante que um link é seguro. Nunca digite uma senha numa página aberta por um QR code inesperado.",
+        "signs": {
+          "scheme": "Ele executa um script ou abre um arquivo em vez de uma página web.",
+          "userinfo": "O endereço esconde o destino real depois de um “@”.",
+          "ip": "Ele aponta para um endereço numérico (IP) em vez de um nome de site.",
+          "punycode": "O nome usa letras de outros alfabetos, que podem imitar um site conhecido.",
+          "brand": "Ele menciona {brand}, mas não está no site oficial de {brand}.",
+          "lookalike": "O nome está a uma letra de {brand}: uma imitação clássica.",
+          "insecure": "A conexão não é criptografada (http).",
+          "tld": "Essa terminação de domínio é usada muitas vezes em sites descartáveis.",
+          "subdomains": "Tem muitos subdomínios aninhados, o que pode esconder o site real."
         }
       }
     }

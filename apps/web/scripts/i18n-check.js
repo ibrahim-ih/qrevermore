@@ -22,6 +22,8 @@ const DYNAMIC_PREFIXES = [
   'generator.customize.presets.',
   'generator.customize.templates.',
   'generator.print.kits.',
+  'generator.health.verdict.',
+  'generator.health.trials.',
   'generator.print.about.',
   'generator.customize.contrast.',
   'generator.customize.logo.errors.',
@@ -40,6 +42,7 @@ const DYNAMIC_PREFIXES = [
   'home.faq.q',
   'home.faq.a',
   'reader.tool.kinds.',
+  'reader.tool.safety.',
   'reader.tool.durability.',
 ];
 

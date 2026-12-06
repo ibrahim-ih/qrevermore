@@ -145,3 +145,14 @@ test('each form keeps its values when switching types', async ({ page }) => {
   await expect(page.getByRole('textbox', { name: 'Website or link' })).toHaveValue('example.com');
   await expect(page.getByRole('img', { name: 'QR code for https://example.com' })).toBeVisible();
 });
+
+test('tracking parameters can be removed, and the robustness test runs', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('textbox', { name: 'Website or link' });
+  await link.fill('example.com/menu?utm_source=flyer&utm_medium=print&id=4');
+  const health = page.locator('[data-testid="code-health"]:visible');
+  await health.getByRole('button', { name: 'Remove tracking parameters' }).click();
+  await expect(link).toHaveValue('example.com/menu?id=4');
+  await health.getByRole('button', { name: 'Test robustness' }).click();
+  await expect(health.getByTestId('robustness')).toHaveAttribute('data-score', /[34]/);
+});

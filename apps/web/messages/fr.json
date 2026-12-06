@@ -452,6 +452,25 @@
         "business-card": "Une carte de 85 × 55 mm avec votre nom et vos coordonnées à côté du code, prête pour l’imprimeur.",
         "sheet": "Une page A4 remplie du même code, avec des pointillés pour découper."
       }
+    },
+    "health": {
+      "run": "Tester la robustesse",
+      "tracking": "Votre lien contient des paramètres de suivi : sans eux il est plus court de {count, plural, one {# caractère} other {# caractères}}, le code est plus simple et se scanne mieux.",
+      "removeTracking": "Supprimer les paramètres de suivi",
+      "verdict": {
+        "strong": "Robuste : relu à chaque essai.",
+        "good": "Bon : relu dans 3 essais sur 4.",
+        "fragile": "Fragile : il a échoué à plusieurs essais."
+      },
+      "trials": {
+        "small": "De loin",
+        "blur": "Flou",
+        "dim": "Faible lumière",
+        "damage": "Abîmé"
+      },
+      "passed": "réussi",
+      "failed": "échoué",
+      "advice": "Pour le rendre plus solide : augmentez la correction d’erreurs, foncez les points, réduisez le logo, élargissez la marge ou raccourcissez le lien."
     }
   },
   "cloud": {
@@ -549,6 +568,22 @@
         "self-contained": {
           "title": "Ce code fonctionne pour toujours",
           "text": "Tout est enregistré dans le code lui-même : pas de lien, pas de service, rien qui puisse expirer."
+        }
+      },
+      "safety": {
+        "danger": "Attention : ce lien ressemble à de l’hameçonnage",
+        "caution": "Vérifiez ce lien avant de l’ouvrir",
+        "note": "Vérifié sur votre appareil avec des règles simples : aucune vérification ne garantit qu’un lien est sûr. Ne saisissez jamais de mot de passe sur une page ouverte depuis un QR code inattendu.",
+        "signs": {
+          "scheme": "Il lance un script ou ouvre un fichier au lieu d’une page web.",
+          "userinfo": "L’adresse cache sa vraie destination après un « @ ».",
+          "ip": "Il pointe vers une adresse numérique (IP) au lieu d’un nom de site.",
+          "punycode": "Son nom utilise des lettres d’autres alphabets, qui peuvent imiter un site connu.",
+          "brand": "Il mentionne {brand}, mais ce n’est pas le site officiel de {brand}.",
+          "lookalike": "Son nom est à une lettre de {brand} : une imitation classique.",
+          "insecure": "La connexion n’est pas chiffrée (http).",
+          "tld": "Son extension de domaine sert souvent à des sites jetables.",
+          "subdomains": "Il a beaucoup de sous-domaines imbriqués, ce qui peut cacher le vrai site."
         }
       }
     }

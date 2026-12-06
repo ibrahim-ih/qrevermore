@@ -452,6 +452,25 @@
         "business-card": "An 85 × 55 mm card with your name and details next to the code, ready for a printer.",
         "sheet": "An A4 page filled with the same code, with dashed lines to cut along."
       }
+    },
+    "health": {
+      "run": "Test robustness",
+      "tracking": "Your link has tracking parameters: without them it is {count, plural, one {# character} other {# characters}} shorter, so the code is simpler and easier to scan.",
+      "removeTracking": "Remove tracking parameters",
+      "verdict": {
+        "strong": "Robust: it read back in every trial.",
+        "good": "Good: it read back in 3 trials out of 4.",
+        "fragile": "Fragile: it failed several trials."
+      },
+      "trials": {
+        "small": "Far away",
+        "blur": "Blurred",
+        "dim": "Dim light",
+        "damage": "Damaged"
+      },
+      "passed": "passed",
+      "failed": "failed",
+      "advice": "To make it sturdier: raise the error correction, use darker dots, a smaller logo, a wider margin, or a shorter link."
     }
   },
   "cloud": {
@@ -549,6 +568,22 @@
         "self-contained": {
           "title": "This code works forever",
           "text": "Everything is stored in the code itself: no link, no service, nothing that can expire."
+        }
+      },
+      "safety": {
+        "danger": "Careful: this link looks like phishing",
+        "caution": "Check this link before you open it",
+        "note": "Checked on your device with simple rules: no check can promise that a link is safe. Never type a password on a page you reached from a QR code you didn’t expect.",
+        "signs": {
+          "scheme": "It runs a script or opens a file instead of a web page.",
+          "userinfo": "The address hides its real destination after an “@”.",
+          "ip": "It points to a numeric address (IP) instead of a site name.",
+          "punycode": "Its name uses letters from other alphabets, which can imitate a known site.",
+          "brand": "It mentions {brand}, but it isn’t on {brand}’s own website.",
+          "lookalike": "Its name is one letter away from {brand}: a classic imitation.",
+          "insecure": "The connection isn’t encrypted (http).",
+          "tld": "Its domain ending is often used for throwaway sites.",
+          "subdomains": "It has many nested subdomains, which can hide the real site."
         }
       }
     }

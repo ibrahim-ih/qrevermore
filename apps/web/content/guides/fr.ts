@@ -165,5 +165,133 @@ export const fr: GuidesContent = {
       ],
       cta: { type: 'wifi', label: 'Créer un QR code Wi-Fi' },
     },
+    'qr-code-not-working': {
+      title: 'Pourquoi mon QR code ne marche plus ?',
+      description:
+        'Un QR code qui ne marche plus était souvent dynamique : son service a coupé la redirection. Vérifiez le vôtre et remplacez-le par un code permanent.',
+      h1: 'Pourquoi mon QR code ne fonctionne plus ?',
+      intro:
+        'Le plus souvent, le code était dynamique : il passait par un service de QR code qui redirigeait vers votre page, et la redirection s’est arrêtée à la fin de l’essai ou de l’abonnement. Un code statique contient votre lien lui-même : personne ne peut le couper.',
+      sections: [
+        {
+          title: 'Mon code était-il dynamique ?',
+          paragraphs: [
+            'Scannez-le, ou ouvrez une photo dans un lecteur de QR code, et regardez l’adresse avant de l’ouvrir. Si elle commence par le domaine d’un service de QR code ou d’un raccourcisseur plutôt que par votre site, chaque scan dépend de ce service.',
+          ],
+          list: [
+            'Un code dynamique affiche une adresse courte sur le domaine de quelqu’un d’autre.',
+            'Un code statique affiche votre propre adresse, ou directement le réseau Wi-Fi, le contact ou le texte.',
+          ],
+        },
+        {
+          title: 'Qu’est-ce qui peut encore empêcher un code de marcher ?',
+          paragraphs: [
+            'Quand l’adresse est la bonne, le problème vient de la page ou de l’impression.',
+          ],
+          list: [
+            'La page a été déplacée ou supprimée : le code ouvre toujours l’ancienne adresse.',
+            'Le code est trop petit pour la distance de scan.',
+            'Trop peu de contraste, une marge rognée ou un logo qui cache trop.',
+          ],
+        },
+        {
+          title: 'Comment réparer sans tout réimprimer ?',
+          paragraphs: [
+            'Si vous contrôlez encore l’adresse du code, redirigez-la vers la bonne page. Si le code passe par un service que vous ne payez plus, il ne peut pas être modifié : créez un code statique avec l’adresse finale et remplacez les impressions, en commençant par les plus scannées.',
+          ],
+        },
+        {
+          title: 'Comment s’assurer que le nouveau code dure ?',
+          paragraphs: [
+            'Faites-le statique, vers une adresse qui vous appartient, et testez-le avant d’imprimer : QRevermore relit chaque code sur votre appareil et peut simuler un scan de loin, flou ou abîmé.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Créer un code statique de remplacement',
+      },
+    },
+    'restaurant-menu-qr-code': {
+      title: 'Créer un QR code pour un menu de restaurant',
+      description:
+        'Mettez votre menu en ligne, créez un QR code gratuit qui n’expire jamais, imprimez-le sur un chevalet de table et testez-le. Tailles et conseils.',
+      h1: 'Comment créer un QR code pour le menu de mon restaurant ?',
+      intro:
+        'Mettez votre menu en ligne (une page de votre site ou un PDF que vous hébergez), créez un QR code statique avec son adresse, imprimez-le sur un chevalet d’au moins 3 cm de large, et scannez-le une fois depuis une chaise avant d’imprimer le reste.',
+      sections: [
+        {
+          title: 'Où mettre le menu ?',
+          paragraphs: [
+            'Sur une adresse que vous contrôlez : une page de votre site, ou un PDF dans votre propre stockage avec un lien stable. Vous pouvez alors changer le menu sans toucher au code, qui fonctionne tant que l’adresse existe.',
+          ],
+        },
+        {
+          title: 'À quoi doit ressembler le code ?',
+          paragraphs: [
+            'Des points foncés sur fond clair, vos couleurs sur le cadre et un appel à l’action comme « Scannez pour le menu ». Le modèle Restaurant de QRevermore règle tout cela en un clic, et le texte sous le code affiche l’adresse pour qui ne peut pas scanner.',
+          ],
+        },
+        {
+          title: 'À quelle taille l’imprimer ?',
+          paragraphs: [
+            'Une table se scanne de 30 à 50 cm : le code doit faire 3 à 5 cm. Un chevalet plié en deux le montre des deux côtés de la table ; un autocollant de vitrine lu depuis la rue demande 15 cm ou plus.',
+          ],
+          list: [
+            'Chevalet ou carte de menu : 3 à 5 cm.',
+            'Comptoir ou affiche murale : 10 cm.',
+            'Vitrine : 15 à 30 cm.',
+          ],
+        },
+        {
+          title: 'Que vérifier avant d’imprimer ?',
+          paragraphs: [
+            'Scannez une impression test avec deux téléphones différents, sous la lumière du restaurant. La salle sombre est le piège classique : gardez un fort contraste et évitez les plastifications brillantes, qui font des reflets.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Créer un QR code pour le menu',
+      },
+    },
+    'qr-code-with-logo': {
+      title: 'Créer un QR code avec un logo',
+      description:
+        'Ajoutez un logo à un QR code sans le casser : moins de 30 % de la largeur, correction d’erreurs élevée, un fond clair et un test. Gratuit et privé.',
+      h1: 'Comment ajouter un logo à un QR code ?',
+      intro:
+        'Gardez le logo sous environ 30 % de la largeur du code, montez la correction d’erreurs au niveau H, placez un fond clair derrière et vérifiez que le code se scanne encore. QRevermore règle la correction et fait la vérification pour vous.',
+      sections: [
+        {
+          title: 'Pourquoi un QR code peut-il perdre des points et se scanner ?',
+          paragraphs: [
+            'Les QR codes contiennent des données redondantes : la correction d’erreurs. Au niveau H, jusqu’à environ 30 % du code peut manquer, le lecteur reconstitue le contenu. Le logo consomme une partie de cette marge, d’où l’intérêt de le garder petit.',
+          ],
+        },
+        {
+          title: 'Où placer le logo ?',
+          paragraphs: [
+            'Au centre. Ne couvrez jamais les trois grands carrés des coins, qui servent au lecteur à trouver le code, et laissez vide la marge autour.',
+          ],
+        },
+        {
+          title: 'Quel fichier de logo utiliser ?',
+          paragraphs: [
+            'Une version carrée, simple et lisible en petit : un symbole ou des initiales plutôt que le nom complet. Un SVG ou un PNG à fond transparent donne le rendu le plus net à l’impression.',
+          ],
+        },
+        {
+          title: 'Comment savoir s’il se scanne encore ?',
+          paragraphs: [
+            'Testez avant d’imprimer. QRevermore relit le code sur votre appareil après chaque changement, et son test de robustesse simule un scan de loin, flou, sous faible lumière ou abîmé. S’il peine, réduisez le logo ou raccourcissez le contenu.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Ajouter un logo à un QR code',
+      },
+    },
   },
 };

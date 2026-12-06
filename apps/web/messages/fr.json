@@ -64,6 +64,13 @@
       "forever": "Des codes statiques qui n’expirent jamais : pas de redirection, pas d’essai qui coupe vos codes imprimés.",
       "private": "Privé par conception : vos liens, mots de passe Wi-Fi et coordonnées ne quittent jamais votre appareil.",
       "checked": "Vérifié avant le téléchargement : chaque code est relu, avec une correction en un clic si un design risque de ne pas se scanner."
+    },
+    "tools": {
+      "title": "D’autres outils gratuits",
+      "batch": "Beaucoup de codes d’un coup ? Le <link>générateur de QR codes en masse</link> transforme un fichier CSV ou une liste en un ZIP de 500 codes maximum.",
+      "reader": "Un doute sur un code trouvé ? Le <link>lecteur de QR code</link> montre ce qu’il contient, s’il peut expirer, et alerte sur les liens de phishing.",
+      "print": "Les kits d’impression placent votre code sur une carte Wi-Fi, un chevalet de table, une carte de visite ou une planche A4, à la bonne taille.",
+      "offline": "Après une première visite, le générateur, le lecteur et l’outil en masse fonctionnent hors ligne."
     }
   },
   "generator": {

@@ -165,5 +165,131 @@ export const de: GuidesContent = {
       ],
       cta: { type: 'wifi', label: 'WLAN-QR-Code erstellen' },
     },
+    'qr-code-not-working': {
+      title: 'Warum funktioniert mein QR-Code nicht mehr?',
+      description:
+        'Ein QR-Code, der nicht mehr geht, war meist dynamisch: Sein Dienst hat die Weiterleitung beendet. So prüfen Sie Ihren und ersetzen ihn dauerhaft.',
+      h1: 'Warum funktioniert mein QR-Code nicht mehr?',
+      intro:
+        'Meist war der Code dynamisch: Er lief über einen QR-Dienst, der auf Ihre Seite weiterleitete, und die Weiterleitung endete mit der Testphase oder dem Abo. Ein statischer Code enthält Ihren Link selbst, niemand kann ihn abschalten.',
+      sections: [
+        {
+          title: 'War mein Code dynamisch?',
+          paragraphs: [
+            'Scannen Sie ihn oder öffnen Sie ein Foto in einem QR-Code-Scanner und sehen Sie sich die Adresse vor dem Öffnen an. Beginnt sie mit der Domain eines QR-Dienstes oder Linkkürzers statt Ihrer Website, hängt jeder Scan von diesem Dienst ab.',
+          ],
+          list: [
+            'Ein dynamischer Code zeigt eine kurze Adresse auf fremder Domain.',
+            'Ein statischer Code zeigt Ihre eigene Adresse oder direkt das WLAN, den Kontakt oder den Text.',
+          ],
+        },
+        {
+          title: 'Was kann einen Code sonst stoppen?',
+          paragraphs: ['Stimmt die Adresse, liegt das Problem an der Seite oder am Druck.'],
+          list: [
+            'Die Seite wurde verschoben oder gelöscht: Der Code öffnet weiter die alte Adresse.',
+            'Der Code ist für den Scanabstand zu klein.',
+            'Zu wenig Kontrast, ein abgeschnittener Rand oder ein Logo, das zu viel verdeckt.',
+          ],
+        },
+        {
+          title: 'Wie repariere ich das, ohne alles neu zu drucken?',
+          paragraphs: [
+            'Wenn Sie die Zieladresse noch kontrollieren, leiten Sie sie auf die richtige Seite um. Läuft der Code über einen Dienst, den Sie nicht mehr bezahlen, lässt er sich nicht ändern: Erstellen Sie einen statischen Code mit der endgültigen Adresse und ersetzen Sie die Drucke, die meistgescannten zuerst.',
+          ],
+        },
+        {
+          title: 'Wie sorge ich dafür, dass der neue Code hält?',
+          paragraphs: [
+            'Machen Sie ihn statisch, mit einer Adresse, die Ihnen gehört, und testen Sie ihn vor dem Druck: QRevermore liest jeden Code auf Ihrem Gerät zurück und kann einen Scan aus der Ferne, unscharf oder beschädigt simulieren.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Statischen Ersatzcode erstellen',
+      },
+    },
+    'restaurant-menu-qr-code': {
+      title: 'QR-Code für die Speisekarte erstellen',
+      description:
+        'Speisekarte online stellen, kostenlosen QR-Code ohne Ablauf erstellen, auf einen Tischaufsteller drucken und testen. Mit Größen und Tipps.',
+      h1: 'Wie erstelle ich einen QR-Code für meine Speisekarte?',
+      intro:
+        'Stellen Sie die Speisekarte online (eine Seite Ihrer Website oder ein selbst gehostetes PDF), erstellen Sie einen statischen QR-Code mit dieser Adresse, drucken Sie ihn mindestens 3 cm breit auf einen Tischaufsteller und scannen Sie ihn einmal vom Stuhl aus, bevor Sie den Rest drucken.',
+      sections: [
+        {
+          title: 'Wo sollte die Speisekarte liegen?',
+          paragraphs: [
+            'Unter einer Adresse, die Sie kontrollieren: eine Seite Ihrer Website oder ein PDF in Ihrem eigenen Speicher mit festem Link. So ändern Sie die Karte, ohne den Code anzufassen, und er funktioniert, solange die Adresse besteht.',
+          ],
+        },
+        {
+          title: 'Wie sollte der Code aussehen?',
+          paragraphs: [
+            'Dunkle Punkte auf hellem Grund, Ihre Farben im Rahmen und eine Aufforderung wie „Scannen für die Speisekarte“. Die Restaurant-Vorlage von QRevermore stellt das mit einem Klick ein, und der Text unter dem Code zeigt die Adresse für alle, die nicht scannen können.',
+          ],
+        },
+        {
+          title: 'Wie groß sollte ich ihn drucken?',
+          paragraphs: [
+            'Am Tisch wird aus 30 bis 50 cm gescannt, der Code braucht also 3 bis 5 cm. Ein gefalteter Tischaufsteller zeigt ihn zu beiden Tischseiten; ein Schaufensteraufkleber, der von der Straße gelesen wird, braucht 15 cm oder mehr.',
+          ],
+          list: [
+            'Tischaufsteller oder Karte: 3–5 cm.',
+            'Theke oder Wandplakat: 10 cm.',
+            'Schaufenster: 15–30 cm.',
+          ],
+        },
+        {
+          title: 'Was prüfe ich vor dem Druck?',
+          paragraphs: [
+            'Scannen Sie einen Testdruck mit zwei verschiedenen Handys im Licht des Restaurants. Ein dunkler Gastraum ist die typische Falle: hoher Kontrast, und keine glänzende Laminierung, die spiegelt.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'QR-Code für die Speisekarte',
+      },
+    },
+    'qr-code-with-logo': {
+      title: 'QR-Code mit Logo erstellen',
+      description:
+        'Logo in einen QR-Code einfügen, ohne ihn unlesbar zu machen: unter 30 % der Breite, hohe Fehlerkorrektur, heller Hintergrund und ein Test. Kostenlos.',
+      h1: 'Wie füge ich einem QR-Code ein Logo hinzu?',
+      intro:
+        'Halten Sie das Logo unter etwa 30 % der Codebreite, stellen Sie die Fehlerkorrektur auf H, legen Sie eine helle Fläche dahinter und prüfen Sie, ob der Code noch scannt. QRevermore stellt die Korrektur ein und prüft für Sie.',
+      sections: [
+        {
+          title: 'Warum scannt ein QR-Code trotz fehlender Punkte?',
+          paragraphs: [
+            'QR-Codes enthalten redundante Daten, die Fehlerkorrektur. Auf Stufe H dürfen bis zu etwa 30 % des Codes fehlen, der Scanner rekonstruiert den Inhalt. Ein Logo verbraucht einen Teil dieser Reserve, deshalb muss es klein bleiben.',
+          ],
+        },
+        {
+          title: 'Wohin gehört das Logo?',
+          paragraphs: [
+            'In die Mitte. Verdecken Sie nie die drei großen Eckquadrate, an denen der Scanner den Code erkennt, und lassen Sie den Rand frei.',
+          ],
+        },
+        {
+          title: 'Welche Logodatei eignet sich?',
+          paragraphs: [
+            'Eine quadratische, einfache und klein gut lesbare Version: ein Symbol oder Initialen statt des vollen Schriftzugs. SVG oder ein PNG mit transparentem Hintergrund ergibt im Druck das sauberste Ergebnis.',
+          ],
+        },
+        {
+          title: 'Woher weiß ich, dass er noch scannt?',
+          paragraphs: [
+            'Testen Sie vor dem Druck. QRevermore liest den Code nach jeder Änderung auf Ihrem Gerät zurück, und der Robustheitstest simuliert einen Scan aus der Ferne, unscharf, bei wenig Licht oder beschädigt. Hakt es, verkleinern Sie das Logo oder kürzen den Inhalt.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Logo in QR-Code einfügen',
+      },
+    },
   },
 };

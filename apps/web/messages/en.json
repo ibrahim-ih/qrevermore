@@ -64,6 +64,13 @@
       "forever": "Static codes that never expire: no redirect, no trial that switches your printed codes off.",
       "private": "Private by design: your links, Wi-Fi passwords and contacts never leave your device.",
       "checked": "Checked before you download: every code is read back, with a one-click fix if a design might not scan."
+    },
+    "tools": {
+      "title": "More free tools",
+      "batch": "Many codes at once? The <link>bulk QR code generator</link> turns a CSV file or a list into a ZIP of up to 500 codes.",
+      "reader": "Not sure about a code you found? The <link>QR code reader</link> shows what it holds, whether it can expire, and warns about phishing links.",
+      "print": "Print kits lay your code out on a Wi-Fi card, a table tent, a business card or an A4 sheet, with the right print size.",
+      "offline": "Once visited, the generator, the reader and the bulk tool work offline."
     }
   },
   "generator": {

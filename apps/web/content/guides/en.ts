@@ -165,5 +165,131 @@ export const en: GuidesContent = {
       ],
       cta: { type: 'wifi', label: 'Make a Wi-Fi QR code' },
     },
+    'qr-code-not-working': {
+      title: 'Why did my QR code stop working?',
+      description:
+        'A QR code that stops working was usually dynamic: its service ended the redirect. How to check yours, and how to replace it with one that never expires.',
+      h1: 'Why did my QR code stop working?',
+      intro:
+        'Most often the code was dynamic: it pointed to a QR service that redirected to your page, and the redirect stopped when the trial or subscription ended. A static code holds your link itself, so nothing can switch it off.',
+      sections: [
+        {
+          title: 'Was my code dynamic?',
+          paragraphs: [
+            'Scan it, or open a photo of it in a QR code reader, and look at the address before it opens. If it starts with the domain of a QR service or a link shortener rather than your own website, every scan depends on that service.',
+          ],
+          list: [
+            'A dynamic code shows a short address on someone else’s domain.',
+            'A static code shows your own address, or the Wi-Fi network, contact or text itself.',
+          ],
+        },
+        {
+          title: 'What else stops a code from working?',
+          paragraphs: ['When the address is right, the problem is the page or the print.'],
+          list: [
+            'The page moved or was deleted: the code still opens the old address.',
+            'The code is too small for the distance it is scanned from.',
+            'Too little contrast, a cropped margin or a logo that hides too much.',
+          ],
+        },
+        {
+          title: 'How do I fix it without reprinting everything?',
+          paragraphs: [
+            'If you still control the address the code points to, redirect it to the right page. If the code goes through a service you no longer pay for, you can’t change it: make a static code with the final address and replace the prints, starting with the most scanned ones.',
+          ],
+        },
+        {
+          title: 'How do I make sure the new code lasts?',
+          paragraphs: [
+            'Make it static, point it to an address you own, and test it before printing: QRevermore reads every code back on your device and can simulate a far, blurred or damaged scan.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Make a static replacement',
+      },
+    },
+    'restaurant-menu-qr-code': {
+      title: 'How to make a QR code for a restaurant menu',
+      description:
+        'Put your menu online, make a free QR code that never expires, print it on a table tent and test it. Step by step, with sizes and tips.',
+      h1: 'How do I make a QR code for my restaurant menu?',
+      intro:
+        'Put your menu online (a page on your website or a PDF you host), make a static QR code with its address, print it on a table tent at least 3 cm wide, and scan it once from a chair before printing the rest.',
+      sections: [
+        {
+          title: 'Where should the menu live?',
+          paragraphs: [
+            'On an address you control: a page of your website, or a PDF in your own storage with a stable link. You can then update the menu without touching the code, and the code keeps working as long as the address does.',
+          ],
+        },
+        {
+          title: 'How should the code look?',
+          paragraphs: [
+            'Dark dots on a light background, your colors on the frame, and a call to action such as “Scan for the menu”. QRevermore’s restaurant template sets all of this in one click, and the text under the code shows the address for people who can’t scan.',
+          ],
+        },
+        {
+          title: 'How big should I print it?',
+          paragraphs: [
+            'A table is scanned from 30 to 50 cm, so the code needs 3 to 5 cm. A table tent folded in two shows it to both sides of the table; a window sticker read from the street needs 15 cm or more.',
+          ],
+          list: [
+            'Table tent or menu card: 3–5 cm.',
+            'Counter or wall poster: 10 cm.',
+            'Shop window: 15–30 cm.',
+          ],
+        },
+        {
+          title: 'What should I check before printing?',
+          paragraphs: [
+            'Scan a test print with two different phones, in the restaurant’s light. A dim room is the usual trap: keep high contrast and avoid glossy lamination, which reflects.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Make a menu QR code',
+      },
+    },
+    'qr-code-with-logo': {
+      title: 'How to make a QR code with a logo',
+      description:
+        'Add a logo to a QR code without breaking it: keep it under 30 % of the width, use high error correction, add a plate and test it. Free and private.',
+      h1: 'How do I add a logo to a QR code?',
+      intro:
+        'Keep the logo under about 30 % of the code’s width, turn error correction up to H, put a light plate behind it, and check that the code still scans. QRevermore does the error correction and the check for you.',
+      sections: [
+        {
+          title: 'Why can a QR code lose dots and still scan?',
+          paragraphs: [
+            'QR codes carry redundant data, called error correction. At level H, up to about 30 % of the code can be missing and readers rebuild the content. A logo uses part of that margin, which is why it must stay small.',
+          ],
+        },
+        {
+          title: 'Where should the logo go?',
+          paragraphs: [
+            'In the center. Never cover the three big corner squares, which readers use to find the code, and leave the margin around the code empty.',
+          ],
+        },
+        {
+          title: 'Which logo file works best?',
+          paragraphs: [
+            'A square version of the logo, simple and readable at small size: a symbol or initials rather than a full wordmark. SVG or a PNG with a transparent background gives the cleanest result in print.',
+          ],
+        },
+        {
+          title: 'How do I know it still scans?',
+          paragraphs: [
+            'Test before printing. QRevermore reads the code back on your device after every change, and its robustness test simulates a far, blurred, dim or damaged scan. If it struggles, make the logo smaller or shorten the content.',
+          ],
+        },
+      ],
+      cta: {
+        type: 'url',
+        label: 'Add a logo to a QR code',
+      },
+    },
   },
 };

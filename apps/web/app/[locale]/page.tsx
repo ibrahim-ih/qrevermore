@@ -8,6 +8,7 @@ import { Faq } from '@/components/seo/Faq.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { GuideLinks } from '@/components/seo/GuideLinks.tsx';
+import { Link } from '@/i18n/navigation.ts';
 import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>): Prom
  * The home page is the tool: headline, the tool, then short answer-first content that search
  * engines and AI answers can quote (how it works, FAQ), crawlable without JavaScript.
  */
+const linkClass =
+  'font-medium text-accent underline underline-offset-2 hover:no-underline dark:text-accent-on-dark';
+
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -68,6 +72,26 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
               <li key={step}>{step}</li>
             ))}
           </ol>
+        </Section>
+        <Section id="tools" title={t('home.tools.title')}>
+          <ul className="flex list-disc flex-col gap-2 ps-5">
+            {(['batch', 'reader'] as const).map((tool) => (
+              <li key={tool}>
+                {t.rich(`home.tools.${tool}`, {
+                  link: (chunks) => (
+                    <Link
+                      href={tool === 'batch' ? '/batch' : '/qr-code-reader'}
+                      className={linkClass}
+                    >
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </li>
+            ))}
+            <li>{t('home.tools.print')}</li>
+            <li>{t('home.tools.offline')}</li>
+          </ul>
         </Section>
         <Faq title={t('home.faq.title')} items={faq} />
         <GuideLinks locale={locale as Locale} />

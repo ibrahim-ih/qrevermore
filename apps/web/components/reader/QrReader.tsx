@@ -398,7 +398,8 @@ export function QrReader() {
                   </button>
                 </div>
               </form>
-            ) : (
+            ) : result.safety.level === 'danger' ? null : (
+              // No copy offered of a link that looks like phishing.
               <a href={generatorLink(locale, result)} className={`${primaryClass} self-start`}>
                 {t('reader.tool.makeCopy')}
               </a>

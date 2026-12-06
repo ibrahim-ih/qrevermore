@@ -20,6 +20,7 @@ export type AnalyticsEvent =
       };
     }
   | { name: 'scan_check_failed'; props: { reason: string; fixable: boolean } }
+  | { name: 'kit_downloaded'; props: { kit: string; type: string } }
   | { name: 'cloud_job'; props: { task: string; status: 'done' | 'error'; ms: number } };
 
 /** Google's script host: its origin also goes into the CSP (lib/security.ts). */

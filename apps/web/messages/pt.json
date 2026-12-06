@@ -416,6 +416,41 @@
       "hint": "Seus 10 últimos downloads, guardados só neste aparelho.",
       "restore": "Abrir de novo: {label}",
       "clear": "Limpar histórico"
+    },
+    "print": {
+      "open": "Kit para imprimir",
+      "title": "Kit para imprimir",
+      "close": "Fechar",
+      "kit": "Layout",
+      "headline": "Texto grande",
+      "subline": "Texto pequeno (opcional)",
+      "defaultHeadline": "Escaneie-me",
+      "showPassword": "Imprimir a senha",
+      "sheetSize": "Tamanho de cada código",
+      "sheetSizeValue": "{cm, number} cm de largura",
+      "guideTitle": "Tamanho de impressão",
+      "guide": "O código sai com {cm, number} cm de largura: escaneia a cerca de {meters, number} m. Um PNG deste tamanho precisa de {pixels, number} px a 300 DPI.",
+      "tooSmall": "Cada ponto mede só {mm, number} mm: pode ficar borrado na impressão. Escolha um tamanho maior ou menos conteúdo.",
+      "download": "Baixar PDF",
+      "error": "Não foi possível criar o PDF. Tente de novo.",
+      "local": "PDF vetorial criado no seu aparelho: imprima a 100 % (tamanho real).",
+      "preview": "Prévia: {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Escaneie para conectar",
+      "network": "Rede",
+      "password": "Senha",
+      "kits": {
+        "wifi-card": "Cartão Wi-Fi",
+        "table-tent": "Display de mesa",
+        "business-card": "Cartão de visita",
+        "sheet": "Folha A4"
+      },
+      "about": {
+        "wifi-card": "Um cartão A6 para a geladeira ou a recepção, com o nome da rede e a senha sob o código.",
+        "table-tent": "Uma folha A4 na horizontal: dobre ao meio e ela fica de pé na mesa, legível dos dois lados.",
+        "business-card": "Um cartão de 85 × 55 mm com seu nome e seus dados ao lado do código, pronto para a gráfica.",
+        "sheet": "Uma página A4 cheia do mesmo código, com linhas tracejadas para recortar."
+      }
     }
   },
   "cloud": {

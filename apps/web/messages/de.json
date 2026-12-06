@@ -416,6 +416,41 @@
       "hint": "Ihre letzten 10 Downloads, nur auf diesem Gerät gespeichert.",
       "restore": "Wieder öffnen: {label}",
       "clear": "Verlauf löschen"
+    },
+    "print": {
+      "open": "Druckvorlage",
+      "title": "Druckvorlage",
+      "close": "Schließen",
+      "kit": "Layout",
+      "headline": "Großer Text",
+      "subline": "Kleiner Text (optional)",
+      "defaultHeadline": "Scan mich",
+      "showPassword": "Passwort mitdrucken",
+      "sheetSize": "Größe jedes Codes",
+      "sheetSizeValue": "{cm, number} cm breit",
+      "guideTitle": "Druckgröße",
+      "guide": "Der Code wird {cm, number} cm breit gedruckt: Er lässt sich aus etwa {meters, number} m scannen. Ein PNG in dieser Größe braucht {pixels, number} px bei 300 DPI.",
+      "tooSmall": "Jeder Punkt ist nur {mm, number} mm groß: Er kann im Druck verschwimmen. Wählen Sie eine größere Größe oder weniger Inhalt.",
+      "download": "PDF herunterladen",
+      "error": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
+      "local": "Vektor-PDF, auf Ihrem Gerät erstellt: mit 100 % (Originalgröße) drucken.",
+      "preview": "Vorschau: {kit}",
+      "wifiTitle": "WLAN",
+      "wifiSubtitle": "Zum Verbinden scannen",
+      "network": "Netzwerk",
+      "password": "Passwort",
+      "kits": {
+        "wifi-card": "WLAN-Karte",
+        "table-tent": "Tischaufsteller",
+        "business-card": "Visitenkarte",
+        "sheet": "A4-Bogen"
+      },
+      "about": {
+        "wifi-card": "Eine A6-Karte für den Kühlschrank oder die Rezeption, mit Netzwerkname und Passwort unter dem Code.",
+        "table-tent": "Ein A4-Blatt im Querformat: in der Mitte falten, und es steht auf dem Tisch, von beiden Seiten lesbar.",
+        "business-card": "Eine Karte mit 85 × 55 mm, mit Ihrem Namen und Ihren Daten neben dem Code, bereit für die Druckerei.",
+        "sheet": "Eine A4-Seite voller gleicher Codes, mit gestrichelten Schnittlinien."
+      }
     }
   },
   "cloud": {

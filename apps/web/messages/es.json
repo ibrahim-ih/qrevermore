@@ -416,6 +416,41 @@
       "hint": "Tus 10 últimas descargas, guardadas solo en este dispositivo.",
       "restore": "Volver a abrir: {label}",
       "clear": "Borrar el historial"
+    },
+    "print": {
+      "open": "Kit para imprimir",
+      "title": "Kit para imprimir",
+      "close": "Cerrar",
+      "kit": "Diseño",
+      "headline": "Texto grande",
+      "subline": "Texto pequeño (opcional)",
+      "defaultHeadline": "Escanéame",
+      "showPassword": "Imprimir la contraseña",
+      "sheetSize": "Tamaño de cada código",
+      "sheetSizeValue": "{cm, number} cm de ancho",
+      "guideTitle": "Tamaño de impresión",
+      "guide": "El código se imprime a {cm, number} cm de ancho: se escanea desde unos {meters, number} m. Un PNG de este tamaño necesita {pixels, number} px a 300 DPI.",
+      "tooSmall": "Cada punto mide solo {mm, number} mm: puede salir borroso al imprimir. Elige un tamaño mayor o menos contenido.",
+      "download": "Descargar PDF",
+      "error": "No se pudo crear el PDF. Inténtalo de nuevo.",
+      "local": "PDF vectorial creado en tu dispositivo: imprime al 100 % (tamaño real).",
+      "preview": "Vista previa: {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Escanea para conectarte",
+      "network": "Red",
+      "password": "Contraseña",
+      "kits": {
+        "wifi-card": "Tarjeta Wi-Fi",
+        "table-tent": "Tarjeta de mesa",
+        "business-card": "Tarjeta de visita",
+        "sheet": "Hoja A4"
+      },
+      "about": {
+        "wifi-card": "Una tarjeta A6 para la nevera o la recepción, con el nombre de la red y la contraseña bajo el código.",
+        "table-tent": "Una hoja A4 apaisada: dóblala por la mitad y se sostiene sobre la mesa, legible por ambos lados.",
+        "business-card": "Una tarjeta de 85 × 55 mm con tu nombre y tus datos junto al código, lista para la imprenta.",
+        "sheet": "Una página A4 llena del mismo código, con líneas discontinuas para recortar."
+      }
     }
   },
   "cloud": {

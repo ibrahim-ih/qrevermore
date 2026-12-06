@@ -22,6 +22,8 @@ const DYNAMIC_PREFIXES = [
   'generator.customize.presets.',
   'generator.customize.templates.',
   'contact.topics.',
+  'generator.print.kits.',
+  'generator.print.about.',
   'generator.customize.contrast.',
   'generator.customize.logo.errors.',
   'generator.customize.logo.icon.',

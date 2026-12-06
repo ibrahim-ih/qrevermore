@@ -86,6 +86,9 @@ const ShareActions = dynamic(() => import('./ShareActions.tsx').then((m) => m.Sh
 /** Printable kits: their layouts and PDF writer load with the button, after the page. */
 const PrintKit = dynamic(() => import('./PrintKit.tsx'), { ssr: false });
 
+/** Shorter-link tip and simulated field test, loaded after the page. */
+const CodeHealth = dynamic(() => import('./CodeHealth.tsx'), { ssr: false });
+
 /** The device's recent codes, read from IndexedDB after the page has loaded. */
 const RecentCodes = dynamic(() => import('./RecentCodes.tsx'), { ssr: false });
 
@@ -210,6 +213,15 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     return `${window.location.origin}${window.location.pathname}${encodeDesign(state)}`;
   };
 
+  const health = (
+    <CodeHealth
+      result={result}
+      design={debounced.design}
+      url={state.type === 'url' ? state.url.url : null}
+      onUrl={(url) => dispatch({ kind: 'update', type: 'url', patch: { url } })}
+    />
+  );
+
   return (
     <>
       <section
@@ -289,6 +301,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
             <ScanBadge scan={scan} onFix={(patch) => dispatch({ kind: 'design', patch })} />
           </div>
           <div className="mt-5 hidden flex-col gap-3 lg:flex">
+            {health}
             <DownloadBar result={result} latest={latestWithSave} />
             <ShareActions result={result} latest={latest} link={link} />
             <div className="flex justify-center">
@@ -299,6 +312,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
         <div className="flex flex-col items-center gap-1 lg:hidden">
           <ShareActions result={result} latest={latest} link={link} />
           <PrintKit result={result} state={debounced} />
+          <div className="w-full">{health}</div>
         </div>
         {/* Mobile: the download bar sticks to the bottom while the generator is on screen, and
           stops at its end so it never covers the content below. */}

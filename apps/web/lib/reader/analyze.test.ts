@@ -27,9 +27,18 @@ describe('analyze', () => {
   it('reports a plain link with its host, normalized', () => {
     expect(analyze('example.com/menu?table=4')).toEqual({
       text: 'example.com/menu?table=4',
+      safety: { level: 'ok', signs: [] },
       kind: 'url',
       url: 'https://example.com/menu?table=4',
       durability: { status: 'link', host: 'example.com' },
+    });
+  });
+
+  it('flags phishing signs, script links included', () => {
+    expect(analyze('https://paypal.secure-login.top/verify').safety.level).toBe('danger');
+    expect(analyze('javascript:alert(1)')).toMatchObject({
+      kind: 'text',
+      safety: { level: 'danger', signs: ['scheme'] },
     });
   });
 
@@ -52,6 +61,7 @@ describe('analyze', () => {
   ])('keeps %j in the code itself (%s)', (text, kind) => {
     expect(analyze(text)).toEqual({
       text,
+      safety: { level: 'ok', signs: [] },
       kind,
       url: null,
       durability: { status: 'self-contained' },

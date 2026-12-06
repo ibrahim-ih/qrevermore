@@ -452,6 +452,25 @@
         "business-card": "Eine Karte mit 85 × 55 mm, mit Ihrem Namen und Ihren Daten neben dem Code, bereit für die Druckerei.",
         "sheet": "Eine A4-Seite voller gleicher Codes, mit gestrichelten Schnittlinien."
       }
+    },
+    "health": {
+      "run": "Robustheit testen",
+      "tracking": "Ihr Link enthält Tracking-Parameter: Ohne sie ist er {count, plural, one {# Zeichen} other {# Zeichen}} kürzer, der Code wird einfacher und lässt sich leichter scannen.",
+      "removeTracking": "Tracking-Parameter entfernen",
+      "verdict": {
+        "strong": "Robust: in jedem Test gelesen.",
+        "good": "Gut: in 3 von 4 Tests gelesen.",
+        "fragile": "Anfällig: mehrere Tests fehlgeschlagen."
+      },
+      "trials": {
+        "small": "Aus der Ferne",
+        "blur": "Unscharf",
+        "dim": "Wenig Licht",
+        "damage": "Beschädigt"
+      },
+      "passed": "bestanden",
+      "failed": "fehlgeschlagen",
+      "advice": "Robuster wird er mit höherer Fehlerkorrektur, dunkleren Punkten, einem kleineren Logo, einem breiteren Rand oder einem kürzeren Link."
     }
   },
   "cloud": {
@@ -578,6 +597,22 @@
         "self-contained": {
           "title": "Dieser Code funktioniert für immer",
           "text": "Alles steckt im Code selbst: kein Link, kein Dienst, nichts, was ablaufen kann."
+        }
+      },
+      "safety": {
+        "danger": "Vorsicht: Dieser Link sieht nach Phishing aus",
+        "caution": "Prüfen Sie diesen Link vor dem Öffnen",
+        "note": "Auf Ihrem Gerät mit einfachen Regeln geprüft: Keine Prüfung garantiert, dass ein Link sicher ist. Geben Sie nie ein Passwort auf einer Seite ein, die Sie über einen unerwarteten QR-Code geöffnet haben.",
+        "signs": {
+          "scheme": "Er führt ein Skript aus oder öffnet eine Datei statt einer Webseite.",
+          "userinfo": "Die Adresse versteckt ihr wahres Ziel hinter einem „@“.",
+          "ip": "Er führt zu einer numerischen Adresse (IP) statt zu einem Seitennamen.",
+          "punycode": "Sein Name nutzt Buchstaben anderer Alphabete, die eine bekannte Seite nachahmen können.",
+          "brand": "Er nennt {brand}, liegt aber nicht auf der offiziellen Website von {brand}.",
+          "lookalike": "Sein Name weicht nur um einen Buchstaben von {brand} ab: eine typische Fälschung.",
+          "insecure": "Die Verbindung ist nicht verschlüsselt (http).",
+          "tld": "Diese Domain-Endung wird oft für Wegwerfseiten genutzt.",
+          "subdomains": "Er hat viele verschachtelte Subdomains, die die echte Seite verbergen können."
         }
       }
     }

@@ -31,8 +31,18 @@ test.describe('with clipboard access', () => {
     await expect(other.getByLabel('Password', { exact: true })).toHaveValue('');
     await expect(other).toHaveURL(/\/$/);
     await other.getByLabel('Password', { exact: true }).fill('secret123');
-    await other.getByText('Customize', { exact: true }).click();
-    await expect(other.getByRole('radio', { name: 'Ocean' })).toBeChecked();
+    await expect(other.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
+    // The restored Wi-Fi form loads late and moves the layout; on a busy machine the click can
+    // land while the panel header is still moving, so open it until it is really open.
+    const customize = other.locator('details').filter({
+      has: other.getByText('Customize', { exact: true }),
+    });
+    await expect(async () => {
+      if (!(await customize.evaluate((d) => (d as HTMLDetailsElement).open))) {
+        await other.getByText('Customize', { exact: true }).click();
+      }
+      await expect(other.getByRole('radio', { name: 'Ocean' })).toBeChecked({ timeout: 2000 });
+    }).toPass();
   });
 
   test('the image is copied to the clipboard as a PNG', async ({ page }) => {

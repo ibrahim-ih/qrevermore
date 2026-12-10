@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-10
+
+### Fixed
+
+- The language menu and the "back to English" link point at the English page itself instead of
+  a `/en/...` address that only redirects (#66).
+
 ## [1.3.0] - 2026-12-06
 
 ### Added

@@ -86,6 +86,19 @@ test('the language button keeps the same page and saves the choice', async ({ pa
   await expect(page).toHaveURL(/\/de$/);
 });
 
+test('language links point at final URLs, never at the redirected /en prefix', async ({ page }) => {
+  for (const path of ['/fr', '/de/wifi', '/ar/guides', '/es/batch', '/pt/privacy']) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator('a[href]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+    const redirected = hrefs.filter((h) => /^(https?:\/\/[^/]+)?\/en(\/|$|[?#])/.test(h));
+    expect(redirected, path).toEqual([]);
+    const english = page.locator('header a[hreflang="en"]');
+    await expect(english, path).toHaveAttribute('href', path.replace(/^\/[a-z]{2}/, '') || '/');
+  }
+});
+
 test('Arabic is right-to-left without horizontal overflow', async ({ page }) => {
   for (const path of ['/ar', '/ar/privacy']) {
     await page.goto(path);

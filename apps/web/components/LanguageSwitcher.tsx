@@ -5,13 +5,15 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
 import { LOCALES, type Locale } from '@/i18n/config.ts';
-import { Link, usePathname } from '@/i18n/navigation.ts';
+import { getPathname, usePathname } from '@/i18n/navigation.ts';
 import { track } from '@/lib/analytics.ts';
 import { saveLocaleChoice } from '@/lib/localeCookie.ts';
 
 /**
  * Globe button + list of languages. Each option is a plain link to the same page in that
  * language, so it works without JavaScript and is crawlable; with JavaScript the choice is saved.
+ * The href is the final URL (English without prefix): next-intl's Link would add `/en`, which
+ * only redirects, and search engines then report every page as linking to a redirect.
  */
 export function LanguageSwitcher({ placement = 'down' }: { placement?: 'down' | 'up' }) {
   const t = useTranslations();
@@ -58,9 +60,8 @@ export function LanguageSwitcher({ placement = 'down' }: { placement?: 'down' | 
       >
         {LOCALES.map((l) => (
           <li key={l.code}>
-            <Link
-              href={pathname}
-              locale={l.code}
+            <a
+              href={getPathname({ href: pathname, locale: l.code })}
               lang={l.code}
               hrefLang={l.code}
               dir={l.dir}
@@ -80,7 +81,7 @@ export function LanguageSwitcher({ placement = 'down' }: { placement?: 'down' | 
               {l.code === current && (
                 <Check className="size-4 text-accent dark:text-accent-on-dark" aria-hidden="true" />
               )}
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

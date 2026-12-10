@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { AUTO_SWITCH_HASH, DEFAULT_LOCALE } from '@/i18n/config.ts';
-import { Link, usePathname } from '@/i18n/navigation.ts';
+import { getPathname, usePathname } from '@/i18n/navigation.ts';
 import { track } from '@/lib/analytics.ts';
 import { saveLocaleChoice } from '@/lib/localeCookie.ts';
 
@@ -40,16 +40,16 @@ export function LanguageSuggestion({ text }: { text: LanguageSuggestionText }) {
   if (!visible) return null;
 
   const backLink = (label: string, lang?: string) => (
-    <Link
-      href={pathname}
-      locale={DEFAULT_LOCALE}
+    // Plain link to the unprefixed URL: next-intl's Link would point at /en/…, a redirect.
+    <a
+      href={getPathname({ href: pathname, locale: DEFAULT_LOCALE })}
       hrefLang={DEFAULT_LOCALE}
       lang={lang}
       onClick={() => saveLocaleChoice(DEFAULT_LOCALE)}
       className="font-medium underline underline-offset-2 hover:no-underline"
     >
       {label}
-    </Link>
+    </a>
   );
 
   return (
